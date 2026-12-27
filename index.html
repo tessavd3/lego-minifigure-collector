@@ -269,7 +269,12 @@ function imagePath(s,f){
  const folder=s===1?"Serie 1":`serie ${s}`;
  return `Images/${folder}/${f[1]}`;
 }
+
 function marvelImagePath(f,number){
+ // Moon Knight gebruikt een vast, volledig GitHub Pages-pad.
+ if(number===2 && f[0]==="Moon Knight"){
+  return "/lego-minifigure-collector/Images/marvel%20serie%202/moon-knight-transparant.png";
+ }
  return `Images/marvel serie ${number}/${f[1]}`;
 }
 
@@ -361,7 +366,14 @@ function showAlbum(){
   else image.src=imagePath(currentSeries,figure);
 
   image.alt=figure[0];
-  image.onerror=function(){this.style.visibility="hidden"};
+  image.onerror=function(){
+   if(currentSeries==="marvel2" && figure[0]==="Moon Knight"){
+    this.onerror=null;
+    this.src="/lego-minifigure-collector/Images/marvel%20serie%202/moon-knight-transparant.png";
+   }else{
+    this.style.visibility="hidden";
+   }
+  };
 
   const name=document.createElement("div");
   name.className="figureName";
