@@ -72,6 +72,7 @@ button{font-family:inherit;cursor:pointer}
 </style>
 </head>
 <body>
+
 <header class="header">
  <div class="logo">MINIFIGURE <span>COLLECTOR</span></div>
  <div class="subtitle">Your ultimate collection game</div>
@@ -124,10 +125,23 @@ button{font-family:inherit;cursor:pointer}
   <p><strong>Zakje: 100 munten</strong><br>Nieuw poppetje: geen munten terug<br>Dubbel poppetje: +50 munten</p>
   <div class="marvelStage" id="marvelStage">
    <div class="marvelBag" id="marvelBag"><div class="bagTop"></div><div class="bagBody"><div class="bagText">MARVEL · MINIFIGURE</div></div><div class="bagBottom"></div></div>
-   <img class="marvelFigure" id="marvelFigure" src="" alt="Marvel minifiguur">
+   <img class="marvelFigure" id="marvelFigure" src="" alt="Marvel Series 1 minifiguur">
   </div>
   <div id="marvelResult" class="resultText">Koop een Marvel-zakje en ontdek je superheld!</div>
-  <button id="marvelButton" class="openButton" onclick="openMarvelPack()">🦸 KOOP & OPEN · 100 🪙</button>
+  <button id="marvelButton" class="openButton" onclick="openMarvelPack(1)">🦸 KOOP & OPEN · 100 🪙</button>
+ </div>
+
+ <div class="specialCard">
+  <span class="specialIcon">🦸‍♀️</span>
+  <h3>Marvel Serie 2</h3>
+  <p>Verzamel alle 12 nieuwe Marvel-minifiguren in je eigen tweede Marvel-album!</p>
+  <p><strong>Zakje: 100 munten</strong><br>Nieuw poppetje: geen munten terug<br>Dubbel poppetje: +50 munten</p>
+  <div class="marvelStage" id="marvel2Stage">
+   <div class="marvelBag" id="marvel2Bag"><div class="bagTop"></div><div class="bagBody"><div class="bagText">MARVEL · SERIES 2</div></div><div class="bagBottom"></div></div>
+   <img class="marvelFigure" id="marvel2Figure" src="" alt="Marvel Series 2 minifiguur">
+  </div>
+  <div id="marvel2Result" class="resultText">Koop een Marvel Series 2-zakje en ontdek je superheld!</div>
+  <button id="marvel2Button" class="openButton" onclick="openMarvelPack(2)">🦸‍♀️ KOOP & OPEN · 100 🪙</button>
  </div>
 
  <div class="specialCard"><span class="specialIcon">🏰</span><h3>Disney Edition</h3><p>Een eigen zakjesreeks met Disney-figuren.</p><span class="comingSoon">BINNENKORT</span></div>
@@ -164,16 +178,36 @@ const marvelFigures=[
 ["Gamora","gamora-transparant.png"]
 ];
 
+const marvel2Figures=[
+["Agatha Harkness","agatha-harkness-transparant.png"],
+["Moon Knight","moon-knight-transparant.png"],
+["Mr. Knight","mr-knight-transparant.png"],
+["Werewolf by Night","werewolf-by-night-transparant.png"],
+["She-Hulk","she-hulk-transparant.png"],
+["Hawkeye","hawkeye-transparant.png"],
+["Kate Bishop","kate-bishop-transparant.png"],
+["Goliath","goliath-transparant.png"],
+["Echo","echo-transparant.png"],
+["Beast","beast-transparant.png"],
+["Storm","storm-transparant.png"],
+["Wolverine","wolverine-transparant.png"]
+];
+
 const STORAGE_KEY="legoCollectionV3";
 const COIN_KEY="legoCollectorCoinsV2";
 const MARVEL_KEY="legoMarvelCollectionV1";
-let collection={},marvelCollection={},coins=500;
+const MARVEL2_KEY="legoMarvelCollectionV2";
+
+let collection={},marvelCollection={},marvel2Collection={},coins=500;
 try{
  collection=JSON.parse(localStorage.getItem(STORAGE_KEY))||{};
  const savedCoins=localStorage.getItem(COIN_KEY);
  coins=savedCoins===null?500:Math.max(0,Number(savedCoins)||0);
  marvelCollection=JSON.parse(localStorage.getItem(MARVEL_KEY))||{};
-}catch(e){collection={};marvelCollection={};coins=500}
+ marvel2Collection=JSON.parse(localStorage.getItem(MARVEL2_KEY))||{};
+}catch(e){
+ collection={};marvelCollection={};marvel2Collection={};coins=500;
+}
 
 let currentSeries=1,currentPage=0,isSpinning=false;
 const figuresPerPage=6;
@@ -182,12 +216,23 @@ function saveGame(){
  localStorage.setItem(STORAGE_KEY,JSON.stringify(collection));
  localStorage.setItem(COIN_KEY,String(coins));
  localStorage.setItem(MARVEL_KEY,JSON.stringify(marvelCollection));
+ localStorage.setItem(MARVEL2_KEY,JSON.stringify(marvel2Collection));
 }
+
 function imagePath(s,f){
  const folder=s===1?"Serie 1":`serie ${s}`;
  return `Images/${folder}/${f[1]}`;
 }
-function marvelImagePath(f){return `Images/marvel serie 1/${f[1]}`}
+function marvelImagePath(f,number){
+ return `Images/marvel serie ${number}/${f[1]}`;
+}
+
+function getMarvelFigures(number){
+ return number===1?marvelFigures:marvel2Figures;
+}
+function getMarvelCollection(number){
+ return number===1?marvelCollection:marvel2Collection;
+}
 
 function showScreen(name){
  if(isSpinning)return;
@@ -198,13 +243,17 @@ function showScreen(name){
  if(name==="collection"){renderCollectionButtons();showAlbum()}
  updateProgress();
 }
+
 function renderCollectionButtons(){
- const container=document.getElementById("collectionSeriesButtons");container.innerHTML="";
+ const container=document.getElementById("collectionSeriesButtons");
+ container.innerHTML="";
  Object.keys(series).forEach(number=>{
   addSeriesButton(container,Number(number),"Serie "+number);
  });
- addSeriesButton(container,"marvel","Marvel 1");
+ addSeriesButton(container,"marvel1","Marvel 1");
+ addSeriesButton(container,"marvel2","Marvel 2");
 }
+
 function addSeriesButton(container,value,label){
  const button=document.createElement("button");
  button.className="seriesButton"+(value===currentSeries?" active":"");
@@ -216,90 +265,162 @@ function addSeriesButton(container,value,label){
  };
  container.appendChild(button);
 }
+
 function getCount(s,i){
- if(s==="marvel")return Number(marvelCollection[i]||0);
+ if(s==="marvel1")return Number(marvelCollection[i]||0);
+ if(s==="marvel2")return Number(marvel2Collection[i]||0);
  return Number(collection[s]?.[i]||0);
 }
+
+function getCurrentFigures(){
+ if(currentSeries==="marvel1")return marvelFigures;
+ if(currentSeries==="marvel2")return marvel2Figures;
+ return series[currentSeries];
+}
+
 function showAlbum(){
- const album=document.getElementById("album");album.innerHTML="";
- const figures=currentSeries==="marvel"?marvelFigures:series[currentSeries];
+ const album=document.getElementById("album");
+ album.innerHTML="";
+ const figures=getCurrentFigures();
  const start=currentPage*figuresPerPage;
+
  figures.slice(start,start+figuresPerPage).forEach((figure,localIndex)=>{
-  const index=start+localIndex,count=getCount(currentSeries,index);
+  const index=start+localIndex;
+  const count=getCount(currentSeries,index);
   const item=document.createElement("div");
   item.className="albumFigure"+(count===0?" locked":"");
   const image=document.createElement("img");
-  image.src=currentSeries==="marvel"?marvelImagePath(figure):imagePath(currentSeries,figure);
+
+  if(currentSeries==="marvel1")image.src=marvelImagePath(figure,1);
+  else if(currentSeries==="marvel2")image.src=marvelImagePath(figure,2);
+  else image.src=imagePath(currentSeries,figure);
+
   image.alt=figure[0];
   image.onerror=function(){this.style.visibility="hidden"};
-  const name=document.createElement("div");name.className="figureName";name.textContent=figure[0];
-  const amount=document.createElement("div");amount.className="figureCount";
+
+  const name=document.createElement("div");
+  name.className="figureName";
+  name.textContent=figure[0];
+
+  const amount=document.createElement("div");
+  amount.className="figureCount";
   amount.textContent=count===0?"Nog niet gevonden":"Aantal: "+count;
+
   if(count>0){
-   const label=document.createElement("span");label.className="newLabel";label.textContent="GEVONDEN";item.appendChild(label);
+   const label=document.createElement("span");
+   label.className="newLabel";
+   label.textContent="GEVONDEN";
+   item.appendChild(label);
   }
-  item.append(image,name,amount);album.appendChild(item);
+
+  item.append(image,name,amount);
+  album.appendChild(item);
  });
- document.getElementById("pageInfo").textContent=`Pagina ${currentPage+1} van ${Math.ceil(figures.length/figuresPerPage)}`;
+
+ document.getElementById("pageInfo").textContent=
+  `Pagina ${currentPage+1} van ${Math.ceil(figures.length/figuresPerPage)}`;
 }
+
 function changePage(direction){
  if(isSpinning)return;
- const figures=currentSeries==="marvel"?marvelFigures:series[currentSeries];
+ const figures=getCurrentFigures();
  const pages=Math.ceil(figures.length/figuresPerPage);
- currentPage=Math.max(0,Math.min(pages-1,currentPage+direction));showAlbum();
+ currentPage=Math.max(0,Math.min(pages-1,currentPage+direction));
+ showAlbum();
 }
 
 function updateProgress(){
  let total=0,collected=0,totalCopies=0;
- Object.keys(series).forEach(number=>series[number].forEach((figure,index)=>{
-  total++;const count=getCount(Number(number),index);
-  if(count>0)collected++;totalCopies+=count;
- }));
- marvelFigures.forEach((figure,index)=>{
-  total++;const count=getCount("marvel",index);
-  if(count>0)collected++;totalCopies+=count;
+
+ Object.keys(series).forEach(number=>{
+  series[number].forEach((figure,index)=>{
+   total++;
+   const count=getCount(Number(number),index);
+   if(count>0)collected++;
+   totalCopies+=count;
+  });
  });
+
+ [marvelFigures,marvel2Figures].forEach((figures,seriesIndex)=>{
+  const key=seriesIndex===0?"marvel1":"marvel2";
+  figures.forEach((figure,index)=>{
+   total++;
+   const count=getCount(key,index);
+   if(count>0)collected++;
+   totalCopies+=count;
+  });
+ });
+
  const percentage=total?Math.round(collected/total*100):0;
- ["progressFill","collectionProgressFill"].forEach(id=>document.getElementById(id).style.width=percentage+"%");
- ["progressNumber","collectionProgressNumber"].forEach(id=>document.getElementById(id).textContent=percentage+"%");
- document.getElementById("progressDetails").textContent=`${collected} van ${total} verschillende figuren gevonden · ${totalCopies} totaal`;
- document.getElementById("collectionProgressDetails").textContent=`${collected} van ${total} verschillende figuren gevonden`;
+ ["progressFill","collectionProgressFill"].forEach(id=>{
+  document.getElementById(id).style.width=percentage+"%";
+ });
+ ["progressNumber","collectionProgressNumber"].forEach(id=>{
+  document.getElementById(id).textContent=percentage+"%";
+ });
+
+ document.getElementById("progressDetails").textContent=
+  `${collected} van ${total} verschillende figuren gevonden · ${totalCopies} totaal`;
+ document.getElementById("collectionProgressDetails").textContent=
+  `${collected} van ${total} verschillende figuren gevonden`;
  document.getElementById("coinCount").textContent=coins;
  document.getElementById("totalOwned").textContent=totalCopies;
 }
 
 function openPack(){
  if(isSpinning)return;
+
  const button=document.getElementById("openButton");
  const image=document.getElementById("mainFigure");
  const result=document.getElementById("resultText");
  const bag=document.getElementById("packBag");
  const stage=document.getElementById("figureStage");
+
  if(coins<100){
   result.innerHTML="🪙 Je hebt niet genoeg munten!<small>Verzamel eerst meer figuren om munten te verdienen.</small>";
-  result.className="resultText";return;
+  result.className="resultText";
+  return;
  }
- isSpinning=true;coins-=100;saveGame();updateProgress();
- button.disabled=true;button.textContent="✨ ZAKJE WORDT GEOPEND...";
- result.textContent="";image.classList.remove("visible","spinning");
- bag.className="packBag visible shaking";stage.classList.remove("flash");
+
+ isSpinning=true;
+ coins-=100;
+ saveGame();
+ updateProgress();
+
+ button.disabled=true;
+ button.textContent="✨ ZAKJE WORDT GEOPEND...";
+ result.textContent="";
+ image.classList.remove("visible","spinning");
+ bag.className="packBag visible shaking";
+ stage.classList.remove("flash");
+
  const availableSeries=Object.keys(series).map(Number);
  const winningSeries=availableSeries[Math.floor(Math.random()*availableSeries.length)];
  const figures=series[winningSeries];
- const winnerIndex=Math.floor(Math.random()*figures.length),winner=figures[winnerIndex];
+ const winnerIndex=Math.floor(Math.random()*figures.length);
+ const winner=figures[winnerIndex];
  const sequence=[];
+
  for(let i=0;i<22;i++){
   const randomSeries=availableSeries[Math.floor(Math.random()*availableSeries.length)];
   const randomFigures=series[randomSeries];
   sequence.push({series:randomSeries,figure:randomFigures[Math.floor(Math.random()*randomFigures.length)]});
  }
  sequence.push({series:winningSeries,figure:winner});
+
  setTimeout(()=>{
-  bag.classList.remove("shaking");bag.classList.add("opening");stage.classList.add("flash");
+  bag.classList.remove("shaking");
+  bag.classList.add("opening");
+  stage.classList.add("flash");
+
   setTimeout(()=>{
-   bag.className="packBag";image.classList.add("visible","spinning");let step=0;
+   bag.className="packBag";
+   image.classList.add("visible","spinning");
+   let step=0;
+
    function spinStep(){
-    image.src=imagePath(sequence[step].series,sequence[step].figure);step++;
+    image.src=imagePath(sequence[step].series,sequence[step].figure);
+    step++;
     if(step<sequence.length){
      const progress=step/(sequence.length-1);
      setTimeout(spinStep,45+Math.pow(progress,2.5)*250);
@@ -308,11 +429,15 @@ function openPack(){
    spinStep();
   },650);
  },800);
+
  function finishPack(){
-  image.classList.remove("spinning");stage.classList.remove("flash");
+  image.classList.remove("spinning");
+  stage.classList.remove("flash");
+
   if(!collection[winningSeries])collection[winningSeries]={};
   const previousCount=getCount(winningSeries,winnerIndex);
   collection[winningSeries][winnerIndex]=previousCount+1;
+
   if(previousCount===0){
    coins+=100;
    result.innerHTML=`⭐ NIEUW! ⭐<br>${winner[0]}<small>Je hebt een nieuw poppetje gevonden! +100 munten</small>`;
@@ -322,42 +447,72 @@ function openPack(){
    result.innerHTML=`🔁 DUBBEL!<br>${winner[0]}<small>Je hebt er nu ${previousCount+1}! +200 munten</small>`;
    result.className="resultText";
   }
-  currentSeries=winningSeries;currentPage=Math.floor(winnerIndex/figuresPerPage);
-  saveGame();showAlbum();renderCollectionButtons();updateProgress();
-  button.disabled=false;button.textContent="✨ OPEN NOG EEN ZAKJE · 100 🪙";
+
+  currentSeries=winningSeries;
+  currentPage=Math.floor(winnerIndex/figuresPerPage);
+  saveGame();
+  showAlbum();
+  renderCollectionButtons();
+  updateProgress();
+
+  button.disabled=false;
+  button.textContent="✨ OPEN NOG EEN ZAKJE · 100 🪙";
   isSpinning=false;
  }
 }
 
-function openMarvelPack(){
+function openMarvelPack(number){
  if(isSpinning)return;
- const button=document.getElementById("marvelButton");
- const image=document.getElementById("marvelFigure");
- const result=document.getElementById("marvelResult");
- const bag=document.getElementById("marvelBag");
- const stage=document.getElementById("marvelStage");
+
+ const prefix=number===1?"marvel":"marvel2";
+ const button=document.getElementById(prefix+"Button");
+ const image=document.getElementById(prefix+"Figure");
+ const result=document.getElementById(prefix+"Result");
+ const bag=document.getElementById(prefix+"Bag");
+ const stage=document.getElementById(prefix+"Stage");
+ const figures=getMarvelFigures(number);
+ const savedCollection=getMarvelCollection(number);
+
  if(coins<100){
   result.innerHTML="🪙 Je hebt niet genoeg munten!<small>Je hebt 100 munten nodig voor een Marvel-zakje.</small>";
-  result.className="resultText";return;
+  result.className="resultText";
+  return;
  }
- isSpinning=true;coins-=100;saveGame();updateProgress();
- button.disabled=true;button.textContent="🦸 MARVEL-ZAKJE WORDT GEOPEND...";
+
+ isSpinning=true;
+ coins-=100;
+ saveGame();
+ updateProgress();
+
+ button.disabled=true;
+ button.textContent="🦸 MARVEL-ZAKJE WORDT GEOPEND...";
  result.textContent="";
- image.classList.remove("visible","spinning");bag.className="marvelBag visible shaking";
+ image.classList.remove("visible","spinning");
+ bag.className="marvelBag visible shaking";
  stage.classList.remove("flash");
- const winnerIndex=Math.floor(Math.random()*marvelFigures.length);
- const winner=marvelFigures[winnerIndex];
+
+ const winnerIndex=Math.floor(Math.random()*figures.length);
+ const winner=figures[winnerIndex];
  const sequence=[];
+
  for(let i=0;i<22;i++){
-  sequence.push(marvelFigures[Math.floor(Math.random()*marvelFigures.length)]);
+  sequence.push(figures[Math.floor(Math.random()*figures.length)]);
  }
  sequence.push(winner);
+
  setTimeout(()=>{
-  bag.classList.remove("shaking");bag.classList.add("opening");stage.classList.add("flash");
+  bag.classList.remove("shaking");
+  bag.classList.add("opening");
+  stage.classList.add("flash");
+
   setTimeout(()=>{
-   bag.className="marvelBag";image.classList.add("visible","spinning");let step=0;
+   bag.className="marvelBag";
+   image.classList.add("visible","spinning");
+   let step=0;
+
    function spinStep(){
-    image.src=marvelImagePath(sequence[step]);step++;
+    image.src=marvelImagePath(sequence[step],number);
+    step++;
     if(step<sequence.length){
      const progress=step/(sequence.length-1);
      setTimeout(spinStep,45+Math.pow(progress,2.5)*250);
@@ -366,10 +521,14 @@ function openMarvelPack(){
    spinStep();
   },650);
  },800);
+
  function finishMarvelPack(){
-  image.classList.remove("spinning");stage.classList.remove("flash");
-  const previousCount=getCount("marvel",winnerIndex);
-  marvelCollection[winnerIndex]=previousCount+1;
+  image.classList.remove("spinning");
+  stage.classList.remove("flash");
+
+  const previousCount=Number(savedCollection[winnerIndex]||0);
+  savedCollection[winnerIndex]=previousCount+1;
+
   if(previousCount===0){
    result.innerHTML=`⭐ NIEUW MARVEL-POPPETJE! ⭐<br>${winner[0]}<small>Je hebt een nieuw Marvel-poppetje gevonden. Geen munten terug.</small>`;
    result.className="resultText newResult";
@@ -378,9 +537,20 @@ function openMarvelPack(){
    result.innerHTML=`🔁 DUBBEL MARVEL-POPPETJE!<br>${winner[0]}<small>Je hebt er nu ${previousCount+1}! +50 munten</small>`;
    result.className="resultText";
   }
-  currentSeries="marvel";currentPage=Math.floor(winnerIndex/figuresPerPage);
-  saveGame();renderCollectionButtons();showAlbum();updateProgress();
-  button.disabled=false;button.textContent="🦸 OPEN NOG EEN MARVEL-ZAKJE · 100 🪙";
+
+  currentSeries=number===1?"marvel1":"marvel2";
+  currentPage=Math.floor(winnerIndex/figuresPerPage);
+
+  saveGame();
+  renderCollectionButtons();
+  showAlbum();
+  updateProgress();
+
+  button.disabled=false;
+  button.textContent=number===1?
+   "🦸 OPEN NOG EEN MARVEL-ZAKJE · 100 🪙":
+   "🦸‍♀️ OPEN NOG EEN MARVEL 2-ZAKJE · 100 🪙";
+
   isSpinning=false;
  }
 }
