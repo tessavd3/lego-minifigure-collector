@@ -3,1224 +3,496 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Minifigure Collector</title>
+<title>LEGO Minifigure Collector</title>
 
 <style>
-* { box-sizing: border-box; }
-
-:root {
-    --navy: #07162f;
-    --blue: #102b53;
-    --gold: #ffd34e;
-}
-
-body {
-    margin: 0;
-    padding: 0 0 100px;
-    font-family: Arial, sans-serif;
-    color: white;
-    min-height: 100vh;
-    background:
-        radial-gradient(ellipse at 50% -10%, #3979bb 0%, transparent 50%),
-        linear-gradient(155deg, #102b53, #071328 75%);
-}
-
-button { font-family: inherit; cursor: pointer; }
-
-.header {
-    padding: 23px 15px 15px;
-    text-align: center;
-}
-
-.logo {
-    font-size: 24px;
-    font-weight: 1000;
-    letter-spacing: 1.5px;
-    text-shadow: 0 3px 0 #17365e, 0 5px 15px #0008;
-}
-
-.logo span { color: var(--gold); }
-
-.subtitle {
-    color: #b9d3f5;
-    font-size: 12px;
-    margin-top: 7px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-}
-
-.topStats {
-    display: flex;
-    justify-content: center;
-    gap: 10px;
-    margin-top: 15px;
-}
-
-.stat {
-    background: #ffffff16;
-    border: 1px solid #ffffff25;
-    border-radius: 30px;
-    padding: 8px 15px;
-    font-weight: bold;
-    font-size: 13px;
-}
-
-.stat strong { color: var(--gold); }
-
-.screen {
-    display: none;
-    max-width: 850px;
-    margin: auto;
-    padding: 10px 13px 20px;
-}
-
-.screen.active { display: block; }
-
-.sectionHeading {
-    text-align: left;
-    margin: 12px 4px;
-}
-
-.sectionHeading h2 {
-    margin: 0;
-    font-size: 21px;
-}
-
-.sectionHeading p {
-    margin: 6px 0 0;
-    color: #b5cce9;
-    font-size: 13px;
-}
-
-.panel {
-    background: linear-gradient(145deg, #f8fbff, #dceaff);
-    color: #18365e;
-    border: 1px solid white;
-    border-radius: 23px;
-    padding: 17px;
-    margin: 13px 0;
-    box-shadow: 0 12px 30px #0004;
-}
-
-.panel h2 {
-    margin: 0 0 7px;
-    font-size: 19px;
-}
-
-.muted {
-    color: #647d9e;
-    font-size: 13px;
-    line-height: 1.5;
-}
-
-.packChoices {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 9px;
-    margin: 15px 0;
-}
-
-.packChoice {
-    border: 2px solid #d3e2f5;
-    background: white;
-    border-radius: 15px;
-    padding: 12px 5px;
-    color: #21436d;
-    font-weight: bold;
-    font-size: 12px;
-    transition: .2s;
-}
-
-.packChoice .emoji {
-    display: block;
-    font-size: 27px;
-    margin-bottom: 7px;
-}
-
-.packChoice.selected {
-    border-color: #e6a51a;
-    background: #fff3c9;
-    box-shadow: 0 0 0 2px #ffd75b55;
-    color: #76500a;
-}
-
-#figureStage {
-    height: 325px;
-    position: relative;
-    overflow: hidden;
-    border-radius: 20px;
-    border: 3px solid white;
-    background: radial-gradient(ellipse at center, #fff 0%, #d7eaff 50%, #8bb9e8 100%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: inset 0 0 30px #245a9333;
-}
-
-#figureStage::before {
-    content: "";
-    position: absolute;
-    width: 220px;
-    height: 220px;
-    border-radius: 50%;
-    background: #ffffff70;
-    filter: blur(25px);
-}
-
-#figureStage::after {
-    content: "";
-    position: absolute;
-    bottom: 28px;
-    width: 145px;
-    height: 18px;
-    border-radius: 50%;
-    background: #173c66;
-    opacity: .2;
-}
-
-#mainFigure {
-    display: none;
-    max-width: 90%;
-    max-height: 275px;
-    object-fit: contain;
-    position: relative;
-    z-index: 3;
-    filter: drop-shadow(0 10px 9px #163a6550);
-}
-
-#mainFigure.visible { display: block; }
-
-#packBox {
-    display: none;
-    position: absolute;
-    z-index: 4;
-    width: 130px;
-    height: 165px;
-    bottom: 70px;
-}
-
-#packBox.visible { display: block; }
-
-.packBody {
-    position: absolute;
-    bottom: 0;
-    width: 130px;
-    height: 125px;
-    border: 4px solid #bd7900;
-    border-radius: 10px;
-    background: linear-gradient(130deg, #ffe878, #ffbd24 55%, #e99408);
-    box-shadow: 0 12px 20px #0004;
-}
-
-.packBody::before {
-    content: "MINI";
-    position: absolute;
-    top: 37px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: #e32636;
-    border: 3px solid white;
-    border-radius: 7px;
-    padding: 7px 12px;
-    color: white;
-    font-size: 22px;
-    font-weight: 1000;
-}
-
-.packBody::after {
-    content: "MYSTERY FIGURE";
-    position: absolute;
-    bottom: 13px;
-    left: 0;
-    width: 100%;
-    font-size: 9px;
-    font-weight: bold;
-    text-align: center;
-    color: #684300;
-}
-
-.packLid {
-    position: absolute;
-    z-index: 2;
-    top: 20px;
-    left: -5px;
-    width: 140px;
-    height: 34px;
-    background: linear-gradient(135deg, #fff19a, #eaa00c);
-    border: 4px solid #bd7900;
-    border-radius: 8px;
-    transform-origin: left bottom;
-}
-
-#packBox.shaking { animation: shake .12s infinite alternate; }
-
-@keyframes shake {
-    from { transform: rotate(-7deg) translateX(-5px); }
-    to { transform: rotate(7deg) translateX(5px); }
-}
-
-#packBox.opening .packLid {
-    animation: lidOpen .6s forwards;
-}
-
-@keyframes lidOpen {
-    to { transform: rotate(-120deg) translateY(-20px); }
-}
-
-#packBox.opening {
-    animation: packDisappear .6s forwards;
-}
-
-@keyframes packDisappear {
-    50% { transform: scale(1.2); }
-    100% { transform: scale(.7); opacity: 0; }
-}
-
-.spinning { animation: figureSpin .13s infinite alternate; }
-
-@keyframes figureSpin {
-    from { transform: rotate(-5deg) scale(.96); }
-    to { transform: rotate(5deg) scale(1.04); }
-}
-
-#figureStage.flash { animation: stageFlash .6s; }
-
-@keyframes stageFlash {
-    0%, 100% { filter: brightness(1); }
-    35% { filter: brightness(1.8); }
-}
-
-#resultText {
-    min-height: 46px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    color: #1d416c;
-    font-size: 19px;
-    font-weight: 900;
-    margin-top: 10px;
-    text-align: center;
-}
-
-#resultText small {
-    font-size: 12px;
-    color: #667e9d;
-    margin-top: 4px;
-}
-
-.newResult {
-    color: #bd8100 !important;
-    text-shadow: 0 1px 8px #ffdb6688;
-}
-
-.openButton {
-    display: block;
-    width: 90%;
-    max-width: 350px;
-    margin: 12px auto 5px;
-    padding: 17px;
-    border: 0;
-    border-radius: 15px;
-    background: linear-gradient(135deg, #ffe477, #ffb91d);
-    color: #583800;
-    font-size: 19px;
-    font-weight: 1000;
-    box-shadow: 0 5px 0 #b97909, 0 8px 18px #0003;
-}
-
-.openButton:active {
-    transform: translateY(3px);
-    box-shadow: 0 2px 0 #b97909;
-}
-
-.openButton:disabled {
-    opacity: .6;
-    cursor: not-allowed;
-}
-
-.progressPanel {
-    background: linear-gradient(135deg, #173b70, #0d2850);
-    border: 1px solid #416b9e;
-    border-radius: 19px;
-    padding: 18px;
-    margin: 14px 0;
-    box-shadow: 0 8px 22px #0003;
-}
-
-.progressTop {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-size: 13px;
-    font-weight: bold;
-}
-
-.progressNumber {
-    color: var(--gold);
-    font-size: 25px;
-    font-weight: 1000;
-}
-
-.progressBar {
-    height: 13px;
-    border-radius: 20px;
-    background: #06172e;
-    margin: 12px 0 8px;
-    overflow: hidden;
-}
-
-.progressFill {
-    height: 100%;
-    width: 0;
-    background: linear-gradient(90deg, #f2ad22, #fff18d);
-    border-radius: 20px;
-    transition: width .4s;
-}
-
-.progressDetails {
-    color: #c3d7f0;
-    font-size: 12px;
-}
-
-#collectionSeriesButtons {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    margin: 15px 0;
-}
-
-.seriesButton {
-    border: 1px solid #b5cbe6;
-    background: white;
-    color: #24466f;
-    padding: 10px 15px;
-    border-radius: 12px;
-    font-weight: bold;
-}
-
-.seriesButton.active {
-    background: #245c9e;
-    color: white;
-    border-color: #245c9e;
-}
-
-#album {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
-    margin: 15px 0;
-}
-
-.albumFigure {
-    min-width: 0;
-    min-height: 158px;
-    background: white;
-    border: 1px solid #d6e4f6;
-    border-radius: 14px;
-    padding: 8px 5px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    color: #193a62;
-    position: relative;
-}
-
-.albumFigure img {
-    width: 100%;
-    height: 105px;
-    object-fit: contain;
-}
-
-.albumFigure.locked img {
-    filter: brightness(0);
-    opacity: .65;
-}
-
-.figureName {
-    font-weight: bold;
-    font-size: 12px;
-    margin-top: 5px;
-    text-align: center;
-}
-
-.figureCount {
-    color: #71829a;
-    font-size: 11px;
-    margin-top: 4px;
-}
-
-.newLabel {
-    position: absolute;
-    top: 5px;
-    right: 5px;
-    color: white;
-    background: #e9a91d;
-    padding: 3px 5px;
-    border-radius: 5px;
-    font-size: 9px;
-    font-weight: bold;
-}
-
-#pageButtons {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    margin-top: 15px;
-}
-
-.smallButton {
-    border: 0;
-    background: #245b99;
-    color: white;
-    padding: 10px 13px;
-    border-radius: 10px;
-    font-weight: bold;
-}
-
-#pageInfo {
-    color: #315174;
-    font-size: 12px;
-    font-weight: bold;
-}
-
-.specialCard {
-    background: linear-gradient(135deg, #213f70, #101f40);
-    border: 1px solid #5277a8;
-    border-radius: 20px;
-    padding: 20px;
-    margin: 13px 0;
-    box-shadow: 0 10px 25px #0003;
-}
-
-.specialCard h3 {
-    color: var(--gold);
-    margin: 0 0 8px;
-}
-
-.specialCard p {
-    color: #c5d8f1;
-    font-size: 13px;
-    line-height: 1.5;
-}
-
-.specialIcon {
-    font-size: 38px;
-    float: right;
-}
-
-.comingSoon {
-    display: inline-block;
-    background: #ffffff1b;
-    color: #ffdb72;
-    padding: 7px 10px;
-    border-radius: 8px;
-    font-size: 11px;
-    font-weight: bold;
-}
-
-.bottomNav {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    z-index: 10;
-    background: #08172e;
-    border-top: 1px solid #345b8b;
-    display: flex;
-    justify-content: center;
-    padding: 9px 5px;
-    gap: 5px;
-    box-shadow: 0 -7px 22px #0005;
-}
-
-.navButton {
-    flex: 1;
-    max-width: 180px;
-    border: 1px solid transparent;
-    border-radius: 13px;
-    background: transparent;
-    color: #a9c2e3;
-    padding: 10px 3px;
-    font-size: 12px;
-    font-weight: bold;
-}
-
-.navButton .navIcon {
-    display: block;
-    font-size: 21px;
-    margin-bottom: 4px;
-}
-
-.navButton.active {
-    color: white;
-    background: #1e4c80;
-    border-color: #497db5;
-}
-
-@media (max-width: 480px) {
-    .logo { font-size: 20px; }
-    #figureStage { height: 285px; }
-    #mainFigure { max-height: 245px; }
-    .panel { padding: 13px; }
-    #album { gap: 7px; }
-    .albumFigure { min-height: 137px; }
-    .albumFigure img { height: 88px; }
-    .figureName { font-size: 11px; }
-    .packChoice { font-size: 11px; }
+*{box-sizing:border-box}
+:root{--navy:#07162f;--gold:#ffd34e}
+body{
+ margin:0;padding:0 0 90px;font-family:Arial,sans-serif;
+ color:white;min-height:100vh;
+ background:radial-gradient(ellipse at 50% -10%,#3979bb,transparent 50%),
+ linear-gradient(155deg,#102b53,#071328 75%)
+}
+button{font-family:inherit;cursor:pointer}
+.header{text-align:center;padding:22px 12px 14px}
+.logo{font-size:23px;font-weight:1000;letter-spacing:1px}
+.logo span{color:var(--gold)}
+.subtitle{color:#b9d3f5;font-size:11px;margin-top:7px;letter-spacing:2px}
+.topStats{display:flex;justify-content:center;gap:9px;margin-top:15px}
+.stat{background:#ffffff16;border:1px solid #ffffff25;border-radius:30px;padding:8px 14px;font-weight:bold;font-size:13px}
+.stat strong{color:var(--gold)}
+.screen{display:none;max-width:850px;margin:auto;padding:10px 13px 20px}
+.screen.active{display:block}
+.sectionHeading{margin:12px 4px}
+.sectionHeading h2{margin:0;font-size:21px}
+.sectionHeading p{margin:6px 0 0;color:#b5cce9;font-size:13px}
+.panel{background:linear-gradient(145deg,#f8fbff,#dceaff);color:#18365e;border:1px solid white;border-radius:23px;padding:17px;margin:13px 0;box-shadow:0 12px 30px #0004}
+.panel h2{margin:0 0 7px;font-size:19px}
+.muted{color:#647d9e;font-size:13px;line-height:1.5}
+#figureStage{
+ height:325px;position:relative;overflow:hidden;border-radius:20px;
+ border:3px solid white;
+ background:radial-gradient(ellipse at center,#fff,#d7eaff 55%,#8bb9e8);
+ display:flex;align-items:center;justify-content:center;
+ box-shadow:inset 0 0 30px #245a9333
+}
+#figureStage:before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:#ffffff70;filter:blur(25px)}
+#figureStage:after{content:"";position:absolute;bottom:28px;width:145px;height:18px;border-radius:50%;background:#173c66;opacity:.2}
+#mainFigure{display:none;max-width:90%;max-height:275px;object-fit:contain;position:relative;z-index:3;filter:drop-shadow(0 10px 9px #163a6550)}
+#mainFigure.visible{display:block}
+
+/* ECHT FOLIEZAKJE */
+#packBag{
+ position:absolute;z-index:4;width:145px;height:190px;
+ bottom:57px;display:none;
+ filter:drop-shadow(0 12px 9px #17365e55);
+}
+#packBag.visible{display:block}
+.bagBody{
+ position:absolute;inset:12px 0 0;
+ border:3px solid #c68a19;border-radius:9px 9px 15px 15px;
+ background:linear-gradient(110deg,#fff1a5 0%,#f8c52d 20%,#ffdf55 42%,#e8a51a 65%,#ffdf55 83%,#c88a16 100%);
+ overflow:hidden;
+}
+.bagBody:before{
+ content:"";position:absolute;left:13px;top:0;width:10px;height:100%;
+ background:#ffffff66;transform:skew(-12deg)
+}
+.bagBody:after{
+ content:"LEGO";position:absolute;top:48px;left:50%;
+ transform:translateX(-50%);background:#e32636;color:white;
+ border:3px solid white;border-radius:7px;padding:5px 10px;
+ font-size:23px;font-weight:1000;text-shadow:1px 2px #900;
+}
+.bagTop{
+ position:absolute;top:0;left:-3px;width:151px;height:18px;
+ border:3px solid #bd8419;border-radius:5px;
+ background:repeating-linear-gradient(90deg,#ffe98a 0 5px,#d99c1b 5px 8px);
+ z-index:2
+}
+.bagBottom{
+ position:absolute;bottom:0;left:-3px;width:151px;height:12px;
+ border:3px solid #bd8419;border-radius:4px;
+ background:repeating-linear-gradient(90deg,#ffe98a 0 5px,#d99c1b 5px 8px)
+}
+.bagText{
+ position:absolute;bottom:26px;width:100%;text-align:center;
+ color:#704a0b;font-size:9px;font-weight:1000;letter-spacing:1px
+}
+#packBag.shaking{animation:bagShake .12s infinite alternate}
+@keyframes bagShake{from{transform:rotate(-7deg) translateX(-5px)}to{transform:rotate(7deg) translateX(5px)}}
+#packBag.opening{animation:tearBag .65s forwards}
+@keyframes tearBag{
+ 0%{transform:scale(1);opacity:1}
+ 35%{transform:rotate(12deg) scale(1.12)}
+ 100%{transform:translateY(-90px) rotate(-18deg) scale(.5);opacity:0}
+}
+.spinning{animation:figureSpin .13s infinite alternate}
+@keyframes figureSpin{from{transform:rotate(-5deg) scale(.96)}to{transform:rotate(5deg) scale(1.04)}}
+#figureStage.flash{animation:stageFlash .6s}
+@keyframes stageFlash{0%,100%{filter:brightness(1)}35%{filter:brightness(1.8)}}
+#resultText{min-height:48px;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#1d416c;font-size:19px;font-weight:900;margin-top:10px;text-align:center}
+#resultText small{font-size:12px;color:#667e9d;margin-top:5px}
+.newResult{color:#bd8100!important}
+.openButton{display:block;width:90%;max-width:350px;margin:12px auto 5px;padding:17px;border:0;border-radius:15px;background:linear-gradient(135deg,#ffe477,#ffb91d);color:#583800;font-size:18px;font-weight:1000;box-shadow:0 5px 0 #b97909,0 8px 18px #0003}
+.openButton:disabled{opacity:.55;cursor:not-allowed}
+.progressPanel{background:linear-gradient(135deg,#173b70,#0d2850);border:1px solid #416b9e;border-radius:19px;padding:18px;margin:14px 0}
+.progressTop{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:bold}
+.progressNumber{color:var(--gold);font-size:25px;font-weight:1000}
+.progressBar{height:13px;border-radius:20px;background:#06172e;margin:12px 0 8px;overflow:hidden}
+.progressFill{height:100%;width:0;background:linear-gradient(90deg,#f2ad22,#fff18d);border-radius:20px;transition:width .4s}
+.progressDetails{color:#c3d7f0;font-size:12px}
+#collectionSeriesButtons{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+.seriesButton{border:1px solid #b5cbe6;background:white;color:#24466f;padding:10px 13px;border-radius:12px;font-weight:bold}
+.seriesButton.active{background:#245c9e;color:white;border-color:#245c9e}
+#album{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:15px 0}
+.albumFigure{min-width:0;min-height:158px;background:white;border:1px solid #d6e4f6;border-radius:14px;padding:8px 5px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#193a62;position:relative}
+.albumFigure img{width:100%;height:105px;object-fit:contain}
+.albumFigure.locked img{filter:brightness(0);opacity:.65}
+.figureName{font-weight:bold;font-size:12px;margin-top:5px;text-align:center}
+.figureCount{color:#71829a;font-size:11px;margin-top:4px}
+.newLabel{position:absolute;top:5px;right:5px;color:white;background:#e9a91d;padding:3px 5px;border-radius:5px;font-size:9px;font-weight:bold}
+#pageButtons{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:15px}
+.smallButton{border:0;background:#245b99;color:white;padding:10px 14px;border-radius:10px;font-weight:bold}
+#pageInfo{color:#315174;font-size:12px;font-weight:bold}
+.specialCard{background:linear-gradient(135deg,#213f70,#101f40);border:1px solid #5277a8;border-radius:20px;padding:20px;margin:13px 0}
+.specialCard h3{color:var(--gold);margin:0 0 8px}
+.specialCard p{color:#c5d8f1;font-size:13px;line-height:1.5}
+.specialIcon{font-size:38px;float:right}
+.comingSoon{display:inline-block;background:#ffffff1b;color:#ffdb72;padding:7px 10px;border-radius:8px;font-size:11px;font-weight:bold}
+.bottomNav{position:fixed;bottom:0;left:0;right:0;z-index:10;background:#08172e;border-top:1px solid #345b8b;display:flex;justify-content:center;padding:9px 5px;gap:5px;box-shadow:0 -7px 22px #0005}
+.navButton{flex:1;max-width:180px;border:1px solid transparent;border-radius:13px;background:transparent;color:#a9c2e3;padding:10px 3px;font-size:12px;font-weight:bold}
+.navIcon{display:block;font-size:21px;margin-bottom:4px}
+.navButton.active{color:white;background:#1e4c80;border-color:#497db5}
+@media(max-width:480px){
+ .logo{font-size:20px}#figureStage{height:285px}
+ #mainFigure{max-height:245px}.panel{padding:13px}
+ #album{gap:7px}.albumFigure{min-height:137px}
+ .albumFigure img{height:88px}.figureName{font-size:11px}
 }
 </style>
 </head>
 
 <body>
-
 <header class="header">
-    <div class="logo">MINIFIGURE <span>COLLECTOR</span></div>
-    <div class="subtitle">Your ultimate collection game</div>
-
-    <div class="topStats">
-        <div class="stat">🪙 <strong id="coinCount">0</strong> munten</div>
-        <div class="stat">🏆 <strong id="totalOwned">0</strong> figuren</div>
-    </div>
+ <div class="logo">MINIFIGURE <span>COLLECTOR</span></div>
+ <div class="subtitle">Your ultimate collection game</div>
+ <div class="topStats">
+  <div class="stat">🪙 <strong id="coinCount">500</strong> munten</div>
+  <div class="stat">🏆 <strong id="totalOwned">0</strong> figuren</div>
+ </div>
 </header>
 
-<!-- PACKS -->
 <main id="packsScreen" class="screen active">
-
-    <div class="sectionHeading">
-        <h2>🎁 Mystery Packs</h2>
-        <p>Welk poppetje zit er in jouw zakje?</p>
-    </div>
-
-    <div class="panel">
-        <h2>Kies jouw zakje</h2>
-        <p class="muted">Iedere opening geeft je een willekeurig figuurtje.</p>
-
-        <div class="packChoices" id="seriesButtons"></div>
-
-        <div id="figureStage">
-            <div id="packBox">
-                <div class="packLid"></div>
-                <div class="packBody"></div>
-            </div>
-
-            <img id="mainFigure" src="" alt="Gewonnen minifiguur">
-        </div>
-
-        <div id="resultText">
-            Kies een zakje en ontdek jouw figuur!
-        </div>
-
-        <button id="openButton" class="openButton" onclick="openPack()">
-            ✨ OPEN ZAKJE
-        </button>
-    </div>
-
-    <div class="progressPanel">
-        <div class="progressTop">
-            <span>🏆 MIJN VERZAMELING</span>
-            <span id="progressNumber" class="progressNumber">0%</span>
-        </div>
-
-        <div class="progressBar">
-            <div id="progressFill" class="progressFill"></div>
-        </div>
-
-        <div id="progressDetails" class="progressDetails"></div>
-    </div>
+ <div class="sectionHeading">
+  <h2>🎁 LEGO Mystery Zakjes</h2>
+  <p>Alle gewone LEGO-series door elkaar!</p>
+ </div>
+ <div class="panel">
+  <h2>🛍️ Gewoon LEGO-zakje</h2>
+  <p class="muted">Je krijgt een willekeurig figuurtje uit Serie 1 t/m 5.</p>
+  <div id="figureStage">
+   <div id="packBag">
+    <div class="bagTop"></div>
+    <div class="bagBody"><div class="bagText">MINIFIGURE · MYSTERY BAG</div></div>
+    <div class="bagBottom"></div>
+   </div>
+   <img id="mainFigure" src="" alt="Gewonnen minifiguur">
+  </div>
+  <div id="resultText">Open een zakje en ontdek jouw figuur!</div>
+  <button id="openButton" class="openButton" onclick="openPack()">✨ OPEN ZAKJE · 100 🪙</button>
+  <p class="muted" style="text-align:center">Nieuw figuurtje: +100 munten · Dubbel: +200 munten</p>
+ </div>
+ <div class="progressPanel">
+  <div class="progressTop"><span>🏆 MIJN VERZAMELING</span><span id="progressNumber" class="progressNumber">0%</span></div>
+  <div class="progressBar"><div id="progressFill" class="progressFill"></div></div>
+  <div id="progressDetails" class="progressDetails"></div>
+ </div>
 </main>
 
-<!-- COLLECTION -->
 <main id="collectionScreen" class="screen">
-
-    <div class="sectionHeading">
-        <h2>🏆 Mijn verzameling</h2>
-        <p>Ontdek welke figuren je al hebt gevonden.</p>
-    </div>
-
-    <div class="panel">
-        <h2>📚 Verzamelalbum</h2>
-
-        <div id="collectionSeriesButtons"></div>
-        <div id="album"></div>
-
-        <div id="pageButtons">
-            <button class="smallButton" onclick="changePage(-1)">←</button>
-            <span id="pageInfo"></span>
-            <button class="smallButton" onclick="changePage(1)">→</button>
-        </div>
-    </div>
-
-    <div class="progressPanel">
-        <div class="progressTop">
-            <span>⭐ TOTALE VOORTGANG</span>
-            <span id="collectionProgressNumber" class="progressNumber">0%</span>
-        </div>
-
-        <div class="progressBar">
-            <div id="collectionProgressFill" class="progressFill"></div>
-        </div>
-
-        <div id="collectionProgressDetails" class="progressDetails"></div>
-    </div>
+ <div class="sectionHeading"><h2>🏆 Mijn verzameling</h2><p>Bekijk je gevonden figuren en dubbele exemplaren.</p></div>
+ <div class="panel">
+  <h2>📚 Verzamelalbum</h2>
+  <div id="collectionSeriesButtons"></div>
+  <div id="album"></div>
+  <div id="pageButtons">
+   <button class="smallButton" onclick="changePage(-1)">←</button>
+   <span id="pageInfo"></span>
+   <button class="smallButton" onclick="changePage(1)">→</button>
+  </div>
+ </div>
+ <div class="progressPanel">
+  <div class="progressTop"><span>⭐ TOTALE VOORTGANG</span><span id="collectionProgressNumber" class="progressNumber">0%</span></div>
+  <div class="progressBar"><div id="collectionProgressFill" class="progressFill"></div></div>
+  <div id="collectionProgressDetails" class="progressDetails"></div>
+ </div>
 </main>
 
-<!-- SPECIAL EDITIONS -->
 <main id="specialsScreen" class="screen">
-
-    <div class="sectionHeading">
-        <h2>🌟 Special Editions</h2>
-        <p>Ontdek bijzondere verzamelcollecties.</p>
-    </div>
-
-    <div class="specialCard">
-        <span class="specialIcon">🏰</span>
-        <h3>Disney Edition</h3>
-        <p>Een aparte verzameling met bijzondere Disney-minifiguren.</p>
-        <span class="comingSoon">COLLECTIE WORDT TOEGEVOEGD</span>
-    </div>
-
-    <div class="specialCard">
-        <span class="specialIcon">🦸</span>
-        <h3>Marvel Edition</h3>
-        <p>Verzamel superhelden en speciale personages.</p>
-        <span class="comingSoon">COLLECTIE WORDT TOEGEVOEGD</span>
-    </div>
-
-    <div class="specialCard">
-        <span class="specialIcon">🟢</span>
-        <h3>Shrek & Friends Edition</h3>
-        <p>Een aparte fan-made collectie met Shrek en andere bijzondere figuren. Geen officiële LEGO-serie.</p>
-        <span class="comingSoon">COLLECTIE WORDT TOEGEVOEGD</span>
-    </div>
-
-    <div class="specialCard">
-        <span class="specialIcon">✨</span>
-        <h3>Other Special Editions</h3>
-        <p>Meer speciale collecties kunnen later aan het spel worden toegevoegd.</p>
-        <span class="comingSoon">COLLECTIE WORDT TOEGEVOEGD</span>
-    </div>
-
-    <div class="panel">
-        <h2>🧱 Alle gewone series</h2>
-        <p class="muted">
-            De gewone LEGO Minifigure-series worden apart verzameld.
-            Nieuwe series kunnen we toevoegen zonder je bestaande verzameling te wissen.
-        </p>
-    </div>
+ <div class="sectionHeading"><h2>🌟 Special Editions</h2><p>Eigen zakjes en albums voor speciale collecties.</p></div>
+ <div class="specialCard"><span class="specialIcon">🏰</span><h3>Disney Edition</h3><p>Een eigen zakjesreeks met Disney-figuren.</p><span class="comingSoon">BINNENKORT</span></div>
+ <div class="specialCard"><span class="specialIcon">🦸</span><h3>Marvel Edition</h3><p>Een aparte verzameling superhelden.</p><span class="comingSoon">BINNENKORT</span></div>
+ <div class="specialCard"><span class="specialIcon">🟢</span><h3>Shrek & Friends</h3><p>Een aparte fan-made verzameling.</p><span class="comingSoon">BINNENKORT</span></div>
 </main>
 
 <nav class="bottomNav">
-    <button id="packsNav" class="navButton active" onclick="showScreen('packs')">
-        <span class="navIcon">🎁</span>Packs
-    </button>
-
-    <button id="collectionNav" class="navButton" onclick="showScreen('collection')">
-        <span class="navIcon">🏆</span>Collectie
-    </button>
-
-    <button id="specialsNav" class="navButton" onclick="showScreen('specials')">
-        <span class="navIcon">🌟</span>Specials
-    </button>
+ <button id="packsNav" class="navButton active" onclick="showScreen('packs')"><span class="navIcon">🎁</span>Packs</button>
+ <button id="collectionNav" class="navButton" onclick="showScreen('collection')"><span class="navIcon">🏆</span>Collectie</button>
+ <button id="specialsNav" class="navButton" onclick="showScreen('specials')"><span class="navIcon">🌟</span>Specials</button>
 </nav>
 
 <script>
-
-/* =================================
-   FIGUREN EN AFBEELDINGEN
-================================= */
-
-const series = {
-    1: [
-        {name:"Tribal Hunter",image:"tribal-hunter-transparant.png"},
-        {name:"Cheerleader",image:"cheerleader-transparant.png"},
-        {name:"Caveman",image:"caveman-transparant.png"},
-        {name:"Circus Clown",image:"circus-clown-transparant.png"},
-        {name:"Zombie",image:"zombie-transparant.png"},
-        {name:"Skater",image:"skater-transparant.png"},
-        {name:"Robot",image:"robot-transparant.png"},
-        {name:"Demolition Dummy",image:"demolition-dummy-transparant.png"},
-        {name:"Magician",image:"magician-transparant.png"},
-        {name:"Super Wrestler",image:"super-wrestler-transparant.png"},
-        {name:"Nurse",image:"nurse-transparant.png"},
-        {name:"Ninja",image:"ninja-transparant.png"},
-        {name:"Spaceman",image:"spaceman-transparant.png"},
-        {name:"Forestman",image:"forestman-transparant.png"},
-        {name:"Deep Sea Diver",image:"deep-sea-diver-transparant.png"},
-        {name:"Cowboy",image:"cowboy-transparant.png"}
-    ],
-
-    2: [
-        {name:"Maraca Man",image:"maraca-man-transparant.png"},
-        {name:"Spartan Warrior",image:"spartan-warrior-transparant.png"},
-        {name:"Circus Ringmaster",image:"circus-ringmaster-transparant.png"},
-        {name:"Witch",image:"witch-transparant.png"},
-        {name:"Vampire",image:"vampire-transparant.png"},
-        {name:"Traffic Cop",image:"traffic-cop-transparant.png"},
-        {name:"Explorer",image:"explorer-transparant.png"},
-        {name:"Lifeguard",image:"lifeguard-transparant.png"},
-        {name:"Mime",image:"mime-transparant.png"},
-        {name:"Weightlifter",image:"weightlifter-transparant.png"},
-        {name:"Pop Star",image:"pop-star-transparant.png"},
-        {name:"Skier",image:"skier-transparant.png"},
-        {name:"Disco Dude",image:"disco-dude-transparant.png"},
-        {name:"Karate Master",image:"karate-master-transparant.png"},
-        {name:"Surfer",image:"surfer-transparant.png"},
-        {name:"Pharaoh",image:"pharaoh-transparant.png"}
-    ],
-
-    3: [
-        {name:"Fisherman",image:"fisherman-transparant.png"},
-        {name:"Pilot",image:"pilot-transparant.png"},
-        {name:"Tribal Chief",image:"tribal-chief-transparant.png"},
-        {name:"Samurai Warrior",image:"samurai-warrior-transparant.png"},
-        {name:"Snowboarder",image:"snowboarder-transparant.png"},
-        {name:"Space Villain",image:"space-villain-transparant.png"},
-        {name:"Sumo Wrestler",image:"sumo-wrestler-transparant.png"},
-        {name:"Mummy",image:"mummy-transparant.png"},
-        {name:"Elf",image:"elf-transparant.png"},
-        {name:"Tennis Player",image:"tennis-player-transparant.png"},
-        {name:"Race Car Driver",image:"race-car-driver-transparant.png"},
-        {name:"Gorilla Suit Guy",image:"gorilla-suit-guy-transparant.png"},
-        {name:"Space Alien",image:"space-alien-transparant.png"},
-        {name:"Hula Dancer",image:"hula-dancer-transparant.png"},
-        {name:"Rapper",image:"rapper-transparant.png"},
-        {name:"Baseball Player",image:"baseball-player-transparant.png"}
-    ],
-
-    4: [
-        {name:"Hazmat Guy",image:"hazmat-guy-transparant.png"},
-        {name:"Kimono Girl",image:"kimono-girl-transparant.png"},
-        {name:"Sailor",image:"sailor-transparant.png"},
-        {name:"Lawn Gnome",image:"lawn-gnome-transparant.png"},
-        {name:"Punk Rocker",image:"punk-rocker-transparant.png"},
-        {name:"Crazy Scientist",image:"crazy-scientist-transparant.png"},
-        {name:"Werewolf",image:"werewolf-transparant.png"},
-        {name:"Musketeer",image:"musketeer-transparant.png"},
-        {name:"Street Skater",image:"street-skater-transparant.png"},
-        {name:"Hockey Player",image:"hockey-player-transparant.png"},
-        {name:"Artist",image:"artist-transparant.png"},
-        {name:"Ice Skater",image:"ice-skater-transparant.png"},
-        {name:"Surfer Girl",image:"surfer-girl-transparant.png"},
-        {name:"Viking",image:"viking-transparant.png"},
-        {name:"The Monster",image:"the-monster-transparant.png"},
-        {name:"Soccer Player",image:"soccer-player-transparant.png"}
-    ],
-
-    5: [
-        {name:"Graduate",image:"graduate-transparant.png"},
-        {name:"Gladiator",image:"gladiator-transparant.png"},
-        {name:"Royal Guard",image:"royal-guard-transparant.png"},
-        {name:"Ice Fisherman",image:"ice-fisherman-transparant.png"},
-        {name:"Cave Woman",image:"cave-woman-transparant.png"},
-        {name:"Lizard Man",image:"lizard-man-transparant.png"},
-        {name:"Zookeeper",image:"zookeeper-transparant.png"},
-        {name:"Lumberjack",image:"lumberjack-transparant.png"},
-        {name:"Small Clown",image:"small-clown-transparant.png"},
-        {name:"Fitness Instructor",image:"fitness-instructor-transparant.png"},
-        {name:"Detective",image:"detective-transparant.png"},
-        {name:"Evil Dwarf",image:"evil-dwarf-transparant.png"},
-        {name:"Boxer",image:"boxer-transparant.png"},
-        {name:"Egyptian Queen",image:"egyptian-queen-transparant.png"},
-        {name:"Gangster",image:"gangster-transparant.png"},
-        {name:"Snowboarder",image:"snowboarder-transparant.png"}
-    ]
+const series={
+1:[
+{name:"Tribal Hunter",image:"tribal-hunter-transparant.png"},
+{name:"Cheerleader",image:"cheerleader-transparant.png"},
+{name:"Caveman",image:"caveman-transparant.png"},
+{name:"Circus Clown",image:"circus-clown-transparant.png"},
+{name:"Zombie",image:"zombie-transparant.png"},
+{name:"Skater",image:"skater-transparant.png"},
+{name:"Robot",image:"robot-transparant.png"},
+{name:"Demolition Dummy",image:"demolition-dummy-transparant.png"},
+{name:"Magician",image:"magician-transparant.png"},
+{name:"Super Wrestler",image:"super-wrestler-transparant.png"},
+{name:"Nurse",image:"nurse-transparant.png"},
+{name:"Ninja",image:"ninja-transparant.png"},
+{name:"Spaceman",image:"spaceman-transparant.png"},
+{name:"Forestman",image:"forestman-transparant.png"},
+{name:"Deep Sea Diver",image:"deep-sea-diver-transparant.png"},
+{name:"Cowboy",image:"cowboy-transparant.png"}],
+2:[
+{name:"Maraca Man",image:"maraca-man-transparant.png"},
+{name:"Spartan Warrior",image:"spartan-warrior-transparant.png"},
+{name:"Circus Ringmaster",image:"circus-ringmaster-transparant.png"},
+{name:"Witch",image:"witch-transparant.png"},
+{name:"Vampire",image:"vampire-transparant.png"},
+{name:"Traffic Cop",image:"traffic-cop-transparant.png"},
+{name:"Explorer",image:"explorer-transparant.png"},
+{name:"Lifeguard",image:"lifeguard-transparant.png"},
+{name:"Mime",image:"mime-transparant.png"},
+{name:"Weightlifter",image:"weightlifter-transparant.png"},
+{name:"Pop Star",image:"pop-star-transparant.png"},
+{name:"Skier",image:"skier-transparant.png"},
+{name:"Disco Dude",image:"disco-dude-transparant.png"},
+{name:"Karate Master",image:"karate-master-transparant.png"},
+{name:"Surfer",image:"surfer-transparant.png"},
+{name:"Pharaoh",image:"pharaoh-transparant.png"}],
+3:[
+{name:"Fisherman",image:"fisherman-transparant.png"},
+{name:"Pilot",image:"pilot-transparant.png"},
+{name:"Tribal Chief",image:"tribal-chief-transparant.png"},
+{name:"Samurai Warrior",image:"samurai-warrior-transparant.png"},
+{name:"Snowboarder",image:"snowboarder-transparant.png"},
+{name:"Space Villain",image:"space-villain-transparant.png"},
+{name:"Sumo Wrestler",image:"sumo-wrestler-transparant.png"},
+{name:"Mummy",image:"mummy-transparant.png"},
+{name:"Elf",image:"elf-transparant.png"},
+{name:"Tennis Player",image:"tennis-player-transparant.png"},
+{name:"Race Car Driver",image:"race-car-driver-transparant.png"},
+{name:"Gorilla Suit Guy",image:"gorilla-suit-guy-transparant.png"},
+{name:"Space Alien",image:"space-alien-transparant.png"},
+{name:"Hula Dancer",image:"hula-dancer-transparant.png"},
+{name:"Rapper",image:"rapper-transparant.png"},
+{name:"Baseball Player",image:"baseball-player-transparant.png"}],
+4:[
+{name:"Hazmat Guy",image:"hazmat-guy-transparant.png"},
+{name:"Kimono Girl",image:"kimono-girl-transparant.png"},
+{name:"Sailor",image:"sailor-transparant.png"},
+{name:"Lawn Gnome",image:"lawn-gnome-transparant.png"},
+{name:"Punk Rocker",image:"punk-rocker-transparant.png"},
+{name:"Crazy Scientist",image:"crazy-scientist-transparant.png"},
+{name:"Werewolf",image:"werewolf-transparant.png"},
+{name:"Musketeer",image:"musketeer-transparant.png"},
+{name:"Street Skater",image:"street-skater-transparant.png"},
+{name:"Hockey Player",image:"hockey-player-transparant.png"},
+{name:"Artist",image:"artist-transparant.png"},
+{name:"Ice Skater",image:"ice-skater-transparant.png"},
+{name:"Surfer Girl",image:"surfer-girl-transparant.png"},
+{name:"Viking",image:"viking-transparant.png"},
+{name:"The Monster",image:"the-monster-transparant.png"},
+{name:"Soccer Player",image:"soccer-player-transparant.png"}],
+5:[
+{name:"Graduate",image:"graduate-transparant.png"},
+{name:"Gladiator",image:"gladiator-transparant.png"},
+{name:"Royal Guard",image:"royal-guard-transparant.png"},
+{name:"Ice Fisherman",image:"ice-fisherman-transparant.png"},
+{name:"Cave Woman",image:"cave-woman-transparant.png"},
+{name:"Lizard Man",image:"lizard-man-transparant.png"},
+{name:"Zookeeper",image:"zookeeper-transparant.png"},
+{name:"Lumberjack",image:"lumberjack-transparant.png"},
+{name:"Small Clown",image:"small-clown-transparant.png"},
+{name:"Fitness Instructor",image:"fitness-instructor-transparant.png"},
+{name:"Detective",image:"detective-transparant.png"},
+{name:"Evil Dwarf",image:"evil-dwarf-transparant.png"},
+{name:"Boxer",image:"boxer-transparant.png"},
+{name:"Egyptian Queen",image:"egyptian-queen-transparant.png"},
+{name:"Gangster",image:"gangster-transparant.png"},
+{name:"Snowboarder",image:"snowboarder-transparant.png"}]
 };
 
-/* =================================
-   OPSLAG
-================================= */
+const STORAGE_KEY="legoCollectionV3";
+const COIN_KEY="legoCollectorCoinsV2";
+let collection={};
+let coins=500;
 
-const STORAGE_KEY = "legoCollectionV3";
-const COIN_KEY = "legoCollectorCoinsV1";
+try{
+ collection=JSON.parse(localStorage.getItem(STORAGE_KEY))||{};
+ const savedCoins=localStorage.getItem(COIN_KEY);
+ coins=savedCoins===null?500:Math.max(0,Number(savedCoins)||0);
+}catch(e){collection={};coins=500}
 
-let collection = {};
-let coins = 0;
+let currentSeries=1,currentPage=0,isSpinning=false;
+const figuresPerPage=6;
 
-try {
-    collection = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
-    coins = Number(localStorage.getItem(COIN_KEY)) || 0;
-} catch(error) {
-    collection = {};
-    coins = 0;
+function saveGame(){
+ localStorage.setItem(STORAGE_KEY,JSON.stringify(collection));
+ localStorage.setItem(COIN_KEY,String(coins));
+}
+function imagePath(s,f){return `Images/Serie ${s}/${f.image}`}
+function getCount(s,i){return Number(collection[s]?.[i]||0)}
+
+function showScreen(name){
+ if(isSpinning)return;
+ ["packs","collection","specials"].forEach(screen=>{
+  document.getElementById(screen+"Screen").classList.toggle("active",screen===name);
+  document.getElementById(screen+"Nav").classList.toggle("active",screen===name);
+ });
+ if(name==="collection"){renderCollectionButtons();showAlbum()}
+ updateProgress();
 }
 
-let currentSeries = 1;
-let selectedPack = "1";
-let currentPage = 0;
-let isSpinning = false;
-
-const figuresPerPage = 6;
-
-function saveCollection() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(collection));
-    localStorage.setItem(COIN_KEY, String(coins));
+function renderCollectionButtons(){
+ const container=document.getElementById("collectionSeriesButtons");
+ container.innerHTML="";
+ Object.keys(series).forEach(number=>{
+  const button=document.createElement("button");
+  button.className="seriesButton"+(Number(number)===currentSeries?" active":"");
+  button.textContent="Serie "+number;
+  button.onclick=()=>{
+   if(isSpinning)return;
+   currentSeries=Number(number);currentPage=0;
+   renderCollectionButtons();showAlbum();
+  };
+  container.appendChild(button);
+ });
 }
 
-function imagePath(seriesNumber, figure) {
-    return `Images/Serie ${seriesNumber}/${figure.image}`;
+function showAlbum(){
+ const album=document.getElementById("album");
+ album.innerHTML="";
+ const figures=series[currentSeries];
+ const start=currentPage*figuresPerPage;
+ figures.slice(start,start+figuresPerPage).forEach((figure,localIndex)=>{
+  const index=start+localIndex,count=getCount(currentSeries,index);
+  const item=document.createElement("div");
+  item.className="albumFigure"+(count===0?" locked":"");
+  const image=document.createElement("img");
+  image.src=imagePath(currentSeries,figure);
+  image.alt=figure.name;
+  image.onerror=function(){this.style.visibility="hidden"};
+  const name=document.createElement("div");
+  name.className="figureName";name.textContent=figure.name;
+  const amount=document.createElement("div");
+  amount.className="figureCount";
+  amount.textContent=count===0?"Nog niet gevonden":"Aantal: "+count;
+  if(count>0){
+   const label=document.createElement("span");
+   label.className="newLabel";label.textContent="GEVONDEN";
+   item.appendChild(label);
+  }
+  item.append(image,name,amount);album.appendChild(item);
+ });
+ const pages=Math.ceil(figures.length/figuresPerPage);
+ document.getElementById("pageInfo").textContent=`Pagina ${currentPage+1} van ${pages}`;
 }
 
-function getCount(seriesNumber, index) {
-    return collection[seriesNumber]?.[index] || 0;
+function changePage(direction){
+ if(isSpinning)return;
+ const pages=Math.ceil(series[currentSeries].length/figuresPerPage);
+ currentPage=Math.max(0,Math.min(pages-1,currentPage+direction));
+ showAlbum();
 }
 
-/* =================================
-   NAVIGATIE
-================================= */
+function updateProgress(){
+ let total=0,collected=0,totalCopies=0;
+ Object.keys(series).forEach(number=>{
+  series[number].forEach((figure,index)=>{
+   total++;
+   const count=getCount(Number(number),index);
+   if(count>0)collected++;
+   totalCopies+=count;
+  });
+ });
+ const percentage=total?Math.round(collected/total*100):0;
+ ["progressFill","collectionProgressFill"].forEach(id=>{
+  document.getElementById(id).style.width=percentage+"%";
+ });
+ ["progressNumber","collectionProgressNumber"].forEach(id=>{
+  document.getElementById(id).textContent=percentage+"%";
+ });
+ document.getElementById("progressDetails").textContent=
+  `${collected} van ${total} verschillende figuren gevonden · ${totalCopies} totaal`;
+ document.getElementById("collectionProgressDetails").textContent=
+  `${collected} van ${total} verschillende figuren gevonden`;
+ document.getElementById("coinCount").textContent=coins;
+ document.getElementById("totalOwned").textContent=totalCopies;
+}
 
-function showScreen(name) {
-    if(isSpinning) return;
+function openPack(){
+ if(isSpinning)return;
+ const button=document.getElementById("openButton");
+ const image=document.getElementById("mainFigure");
+ const result=document.getElementById("resultText");
+ const bag=document.getElementById("packBag");
+ const stage=document.getElementById("figureStage");
 
-    ["packs","collection","specials"].forEach(screen => {
-        document.getElementById(screen+"Screen")
-            .classList.toggle("active",screen===name);
+ if(coins<100){
+  result.innerHTML="🪙 Je hebt niet genoeg munten!<small>Verzamel eerst meer figuren om munten te verdienen.</small>";
+  result.className="";
+  return;
+ }
 
-        document.getElementById(screen+"Nav")
-            .classList.toggle("active",screen===name);
-    });
+ isSpinning=true;
+ coins-=100;
+ saveGame();
+ updateProgress();
 
-    if(name==="collection") {
-        renderCollectionButtons();
-        showAlbum();
+ button.disabled=true;
+ button.textContent="✨ ZAKJE WORDT GEOPEND...";
+ result.textContent="";
+ image.classList.remove("visible","spinning");
+ bag.className="visible shaking";
+ stage.classList.remove("flash");
+
+ const availableSeries=Object.keys(series).map(Number);
+ const winningSeries=availableSeries[Math.floor(Math.random()*availableSeries.length)];
+ const figures=series[winningSeries];
+ const winnerIndex=Math.floor(Math.random()*figures.length);
+ const winner=figures[winnerIndex];
+ const sequence=[];
+ for(let i=0;i<22;i++){
+  const randomSeries=availableSeries[Math.floor(Math.random()*availableSeries.length)];
+  const randomFigures=series[randomSeries];
+  sequence.push({series:randomSeries,figure:randomFigures[Math.floor(Math.random()*randomFigures.length)]});
+ }
+ sequence.push({series:winningSeries,figure:winner});
+
+ setTimeout(()=>{
+  bag.classList.remove("shaking");
+  bag.classList.add("opening");
+  stage.classList.add("flash");
+  setTimeout(()=>{
+   bag.className="";
+   image.classList.add("visible","spinning");
+   let step=0;
+   function spinStep(){
+    image.src=imagePath(sequence[step].series,sequence[step].figure);
+    step++;
+    if(step<sequence.length){
+     const progress=step/(sequence.length-1);
+     setTimeout(spinStep,45+Math.pow(progress,2.5)*250);
+    }else{
+     setTimeout(finishPack,350);
     }
+   }
+   spinStep();
+  },650);
+ },800);
 
-    updateProgress();
+ function finishPack(){
+  image.classList.remove("spinning");
+  stage.classList.remove("flash");
+  if(!collection[winningSeries])collection[winningSeries]={};
+  const previousCount=getCount(winningSeries,winnerIndex);
+  collection[winningSeries][winnerIndex]=previousCount+1;
+
+  if(previousCount===0){
+   coins+=100;
+   result.innerHTML=`⭐ NIEUW! ⭐<br>${winner.name}<small>Je hebt een nieuw poppetje gevonden! +100 munten</small>`;
+   result.className="newResult";
+  }else{
+   coins+=200;
+   result.innerHTML=`🔁 DUBBEL!<br>${winner.name}<small>Je hebt er nu ${previousCount+1}! +200 munten</small>`;
+   result.className="";
+  }
+
+  currentSeries=winningSeries;
+  currentPage=Math.floor(winnerIndex/figuresPerPage);
+  saveGame();
+  showAlbum();
+  renderCollectionButtons();
+  updateProgress();
+  button.disabled=false;
+  button.textContent="✨ OPEN NOG EEN ZAKJE · 100 🪙";
+  isSpinning=false;
+ }
 }
 
-/* =================================
-   PACKS KIEZEN
-================================= */
-
-function renderPackChoices() {
-    const container = document.getElementById("seriesButtons");
-    container.innerHTML = "";
-
-    const choices = [
-        {id:"1",name:"Serie 1",emoji:"🟡"},
-        {id:"2",name:"Serie 2",emoji:"🔵"},
-        {id:"3",name:"Serie 3",emoji:"🟢"},
-        {id:"4",name:"Serie 4",emoji:"🟣"},
-        {id:"5",name:"Serie 5",emoji:"🔴"},
-        {id:"mix",name:"Mix Pack",emoji:"🎁"}
-    ];
-
-    choices.forEach(choice => {
-        const button = document.createElement("button");
-
-        button.className = "packChoice" +
-            (selectedPack===choice.id ? " selected" : "");
-
-        button.innerHTML =
-            `<span class="emoji">${choice.emoji}</span>${choice.name}`;
-
-        button.onclick = () => {
-            if(isSpinning) return;
-
-            selectedPack = choice.id;
-
-            if(choice.id!=="mix") {
-                currentSeries = Number(choice.id);
-            }
-
-            renderPackChoices();
-
-            document.getElementById("resultText").innerHTML =
-                "Jouw volgende verrassing wacht!";
-
-            document.getElementById("resultText").className = "";
-        };
-
-        container.appendChild(button);
-    });
-}
-
-/* =================================
-   VERZAMELALBUM
-================================= */
-
-function renderCollectionButtons() {
-    const container = document.getElementById("collectionSeriesButtons");
-    container.innerHTML = "";
-
-    Object.keys(series).forEach(number => {
-        const button = document.createElement("button");
-
-        button.className = "seriesButton" +
-            (Number(number)===currentSeries ? " active" : "");
-
-        button.textContent = "Serie "+number;
-
-        button.onclick = () => {
-            if(isSpinning) return;
-
-            currentSeries = Number(number);
-            currentPage = 0;
-
-            renderCollectionButtons();
-            showAlbum();
-        };
-
-        container.appendChild(button);
-    });
-}
-
-function showAlbum() {
-    const album = document.getElementById("album");
-    album.innerHTML = "";
-
-    const figures = series[currentSeries];
-    const start = currentPage*figuresPerPage;
-
-    figures.slice(start,start+figuresPerPage).forEach((figure,localIndex) => {
-        const index = start+localIndex;
-        const count = getCount(currentSeries,index);
-
-        const item = document.createElement("div");
-        item.className = "albumFigure" + (count===0 ? " locked" : "");
-
-        const image = document.createElement("img");
-        image.src = imagePath(currentSeries,figure);
-        image.alt = figure.name;
-
-        image.onerror = function() {
-            this.style.visibility = "hidden";
-        };
-
-        const name = document.createElement("div");
-        name.className = "figureName";
-        name.textContent = figure.name;
-
-        const amount = document.createElement("div");
-        amount.className = "figureCount";
-        amount.textContent = count===0
-            ? "Nog niet gevonden"
-            : "Aantal: "+count;
-
-        if(count>0) {
-            const label = document.createElement("span");
-            label.className = "newLabel";
-            label.textContent = "GEVONDEN";
-            item.appendChild(label);
-        }
-
-        item.appendChild(image);
-        item.appendChild(name);
-        item.appendChild(amount);
-
-        album.appendChild(item);
-    });
-
-    const pages = Math.ceil(figures.length/figuresPerPage);
-
-    document.getElementById("pageInfo").textContent =
-        `Pagina ${currentPage+1} van ${pages}`;
-}
-
-function changePage(direction) {
-    if(isSpinning) return;
-
-    const pages = Math.ceil(
-        series[currentSeries].length/figuresPerPage
-    );
-
-    currentPage = Math.max(
-        0,
-        Math.min(pages-1,currentPage+direction)
-    );
-
-    showAlbum();
-}
-
-/* =================================
-   VOORTGANG EN MUNTEN
-================================= */
-
-function updateProgress() {
-    let total = 0;
-    let collected = 0;
-    let totalCopies = 0;
-
-    Object.keys(series).forEach(number => {
-        series[number].forEach((figure,index) => {
-            total++;
-
-            const count = getCount(Number(number),index);
-
-            if(count>0) collected++;
-            totalCopies += count;
-        });
-    });
-
-    const percentage = total===0
-        ? 0
-        : Math.round(collected/total*100);
-
-    document.getElementById("progressFill").style.width =
-        percentage+"%";
-
-    document.getElementById("progressNumber").textContent =
-        percentage+"%";
-
-    document.getElementById("progressDetails").textContent =
-        `${collected} van ${total} verschillende figuren gevonden · ${totalCopies} totaal`;
-
-    document.getElementById("collectionProgressFill").style.width =
-        percentage+"%";
-
-    document.getElementById("collectionProgressNumber").textContent =
-        percentage+"%";
-
-    document.getElementById("collectionProgressDetails").textContent =
-        `${collected} van ${total} verschillende figuren gevonden`;
-
-    document.getElementById("coinCount").textContent = coins;
-    document.getElementById("totalOwned").textContent = totalCopies;
-}
-
-/* =================================
-   PACK OPENEN
-================================= */
-
-function openPack() {
-    if(isSpinning) return;
-
-    isSpinning = true;
-
-    const button = document.getElementById("openButton");
-    const image = document.getElementById("mainFigure");
-    const result = document.getElementById("resultText");
-    const pack = document.getElementById("packBox");
-    const stage = document.getElementById("figureStage");
-
-    button.disabled = true;
-    button.textContent = "✨ EVEN WACHTEN...";
-
-    result.textContent = "";
-
-    image.classList.remove("visible","spinning");
-    pack.className = "visible shaking";
-    stage.classList.remove("flash");
-
-    let winningSeries;
-
-    if(selectedPack==="mix") {
-        const availableSeries = Object.keys(series);
-
-        winningSeries = Number(
-            availableSeries[
-                Math.floor(Math.random()*availableSeries.length)
-            ]
-        );
-    } else {
-        winningSeries = Number(selectedPack);
-    }
-
-    const figures = series[winningSeries];
-
-    const winnerIndex = Math.floor(Math.random()*figures.length);
-    const winner = figures[winnerIndex];
-
-    const sequence = [];
-
-    for(let i=0;i<22;i++) {
-        const randomIndex = Math.floor(Math.random()*figures.length);
-        sequence.push(figures[randomIndex]);
-    }
-
-    sequence.push(winner);
-
-    setTimeout(() => {
-        pack.classList.remove("shaking");
-        pack.classList.add("opening");
-        stage.classList.add("flash");
-
-        setTimeout(() => {
-            pack.className = "";
-            image.classList.add("visible","spinning");
-
-            let step = 0;
-
-            function spinStep() {
-                image.src = imagePath(winningSeries,sequence[step]);
-
-                step++;
-
-                if(step<sequence.length) {
-                    const progress = step/(sequence.length-1);
-                    const delay = 45+Math.pow(progress,2.5)*250;
-
-                    setTimeout(spinStep,delay);
-                } else {
-                    setTimeout(finishPack,350);
-                }
-            }
-
-            spinStep();
-
-        },600);
-
-    },850);
-
-    function finishPack() {
-        image.classList.remove("spinning");
-        stage.classList.remove("flash");
-
-        if(!collection[winningSeries]) {
-            collection[winningSeries] = {};
-        }
-
-        const previousCount = getCount(winningSeries,winnerIndex);
-
-        collection[winningSeries][winnerIndex] = previousCount+1;
-
-        coins += 10;
-
-        saveCollection();
-
-        currentSeries = winningSeries;
-        currentPage = Math.floor(winnerIndex/figuresPerPage);
-
-        if(previousCount===0) {
-            result.innerHTML =
-                `⭐ NIEUW! ⭐<br>${winner.name}<small>Je hebt een nieuw poppetje gevonden!</small>`;
-
-            result.className = "newResult";
-        } else {
-            result.innerHTML =
-                `DUBBEL! 🎉<br>${winner.name}<small>Je hebt dit poppetje al ${previousCount} keer. Nu heb je er ${previousCount+1}!</small>`;
-
-            result.className = "";
-        }
-
-        if(selectedPack==="mix") {
-            result.innerHTML += `<small>Serie ${winningSeries}</small>`;
-        }
-
-        showAlbum();
-        updateProgress();
-        renderCollectionButtons();
-        renderPackChoices();
-
-        button.disabled = false;
-        button.textContent = "✨ OPEN NOG EEN ZAKJE";
-
-        isSpinning = false;
-    }
-}
-
-/* =================================
-   START
-================================= */
-
-renderPackChoices();
 renderCollectionButtons();
 showAlbum();
 updateProgress();
-
 </script>
-
 </body>
 </html>
