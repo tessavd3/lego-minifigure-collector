@@ -62,9 +62,17 @@ button{font-family:inherit;cursor:pointer}
 #pageButtons{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:15px}
 .smallButton{border:0;background:#245b99;color:white;padding:10px 14px;border-radius:10px;font-weight:bold}
 #pageInfo{color:#315174;font-size:12px;font-weight:bold}
-.specialCard{background:linear-gradient(135deg,#213f70,#101f40);border:1px solid #5277a8;border-radius:20px;padding:20px;margin:13px 0}
+.specialMenu{display:flex;flex-direction:column;gap:10px;margin:15px 0}
+.specialMenuButton{width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:linear-gradient(135deg,#213f70,#101f40);border:1px solid #5277a8;border-radius:15px;padding:16px;color:white;font-size:16px;font-weight:bold}
+.specialMenuButton:active{transform:scale(.99)}
+.specialMenuIcon{font-size:27px}
+.specialMenuArrow{margin-left:auto;color:var(--gold);font-size:22px}
+.specialMenuButton small{display:block;color:#c5d8f1;font-size:11px;font-weight:normal;margin-top:4px}
+.specialCard{display:none;background:linear-gradient(135deg,#213f70,#101f40);border:1px solid #5277a8;border-radius:20px;padding:20px;margin:13px 0}
+.specialCard.selected{display:block}
 .specialCard h3{color:var(--gold);margin:0 0 8px}.specialCard p{color:#c5d8f1;font-size:13px;line-height:1.5}
 .specialIcon{font-size:38px;float:right}.comingSoon{display:inline-block;background:#ffffff1b;color:#ffdb72;padding:7px 10px;border-radius:8px;font-size:11px;font-weight:bold}
+.backSpecials{border:1px solid #8eacd0;background:#ffffff18;color:white;padding:9px 13px;border-radius:10px;font-weight:bold;margin-bottom:15px}
 .bottomNav{position:fixed;bottom:0;left:0;right:0;z-index:10;background:#08172e;border-top:1px solid #345b8b;display:flex;justify-content:center;padding:9px 5px;gap:5px;box-shadow:0 -7px 22px #0005}
 .navButton{flex:1;max-width:180px;border:1px solid transparent;border-radius:13px;background:transparent;color:#a9c2e3;padding:10px 3px;font-size:12px;font-weight:bold}
 .navIcon{display:block;font-size:21px;margin-bottom:4px}.navButton.active{color:white;background:#1e4c80;border-color:#497db5}
@@ -116,9 +124,33 @@ button{font-family:inherit;cursor:pointer}
 </main>
 
 <main id="specialsScreen" class="screen">
- <div class="sectionHeading"><h2>🌟 Special Editions</h2><p>Eigen zakjes en albums voor speciale collecties.</p></div>
+ <div class="sectionHeading"><h2>🌟 Special Editions</h2><p>Kies een collectie om het bijbehorende zakje te openen.</p></div>
 
- <div class="specialCard">
+ <div id="specialMenu" class="specialMenu">
+  <button class="specialMenuButton" onclick="showSpecialPack(1)">
+   <span class="specialMenuIcon">🦸</span>
+   <span>Marvel Serie 1<small>12 Marvel-minifiguren verzamelen</small></span>
+   <span class="specialMenuArrow">›</span>
+  </button>
+  <button class="specialMenuButton" onclick="showSpecialPack(2)">
+   <span class="specialMenuIcon">🦸‍♀️</span>
+   <span>Marvel Serie 2<small>12 nieuwe Marvel-minifiguren verzamelen</small></span>
+   <span class="specialMenuArrow">›</span>
+  </button>
+  <button class="specialMenuButton" onclick="showSpecialPack('disney')">
+   <span class="specialMenuIcon">🏰</span>
+   <span>Disney Edition<small>Een speciale Disney-collectie</small></span>
+   <span class="specialMenuArrow">›</span>
+  </button>
+  <button class="specialMenuButton" onclick="showSpecialPack('shrek')">
+   <span class="specialMenuIcon">🟢</span>
+   <span>Shrek & Friends<small>Een aparte fan-made verzameling</small></span>
+   <span class="specialMenuArrow">›</span>
+  </button>
+ </div>
+
+ <div id="marvel1Card" class="specialCard">
+  <button class="backSpecials" onclick="backToSpecials()">← Terug naar Specials</button>
   <span class="specialIcon">🦸</span>
   <h3>Marvel Serie 1</h3>
   <p>Verzamel alle 12 Marvel-minifiguren in je eigen Marvel-album!</p>
@@ -131,7 +163,8 @@ button{font-family:inherit;cursor:pointer}
   <button id="marvelButton" class="openButton" onclick="openMarvelPack(1)">🦸 KOOP & OPEN · 100 🪙</button>
  </div>
 
- <div class="specialCard">
+ <div id="marvel2Card" class="specialCard">
+  <button class="backSpecials" onclick="backToSpecials()">← Terug naar Specials</button>
   <span class="specialIcon">🦸‍♀️</span>
   <h3>Marvel Serie 2</h3>
   <p>Verzamel alle 12 nieuwe Marvel-minifiguren in je eigen tweede Marvel-album!</p>
@@ -144,8 +177,21 @@ button{font-family:inherit;cursor:pointer}
   <button id="marvel2Button" class="openButton" onclick="openMarvelPack(2)">🦸‍♀️ KOOP & OPEN · 100 🪙</button>
  </div>
 
- <div class="specialCard"><span class="specialIcon">🏰</span><h3>Disney Edition</h3><p>Een eigen zakjesreeks met Disney-figuren.</p><span class="comingSoon">BINNENKORT</span></div>
- <div class="specialCard"><span class="specialIcon">🟢</span><h3>Shrek & Friends</h3><p>Een aparte fan-made verzameling.</p><span class="comingSoon">BINNENKORT</span></div>
+ <div id="disneyCard" class="specialCard">
+  <button class="backSpecials" onclick="backToSpecials()">← Terug naar Specials</button>
+  <span class="specialIcon">🏰</span>
+  <h3>Disney Edition</h3>
+  <p>Een eigen zakjesreeks met Disney-figuren.</p>
+  <span class="comingSoon">BINNENKORT</span>
+ </div>
+
+ <div id="shrekCard" class="specialCard">
+  <button class="backSpecials" onclick="backToSpecials()">← Terug naar Specials</button>
+  <span class="specialIcon">🟢</span>
+  <h3>Shrek & Friends</h3>
+  <p>Een aparte fan-made verzameling.</p>
+  <span class="comingSoon">BINNENKORT</span>
+ </div>
 </main>
 
 <nav class="bottomNav">
@@ -182,7 +228,7 @@ const marvel2Figures=[
 ["Agatha Harkness","agatha-harkness-transparant.png"],
 ["Moon Knight","moon-knight-transparant.png"],
 ["Mr. Knight","mr-knight-transparant.png"],
-["Werewolf by Night","werewolf-by-night-transparant.png"],
+["Werewolf","werewolf-transparant.png"],
 ["She-Hulk","she-hulk-transparant.png"],
 ["Hawkeye","hawkeye-transparant.png"],
 ["Kate Bishop","kate-bishop-transparant.png"],
@@ -241,7 +287,26 @@ function showScreen(name){
   document.getElementById(screen+"Nav").classList.toggle("active",screen===name);
  });
  if(name==="collection"){renderCollectionButtons();showAlbum()}
+ if(name==="specials")backToSpecials();
  updateProgress();
+}
+
+function showSpecialPack(which){
+ if(isSpinning)return;
+ document.getElementById("specialMenu").style.display="none";
+ ["marvel1Card","marvel2Card","disneyCard","shrekCard"].forEach(id=>{
+  document.getElementById(id).classList.remove("selected");
+ });
+ const cardId=which===1?"marvel1Card":which===2?"marvel2Card":which==="disney"?"disneyCard":"shrekCard";
+ document.getElementById(cardId).classList.add("selected");
+}
+
+function backToSpecials(){
+ if(isSpinning)return;
+ document.getElementById("specialMenu").style.display="flex";
+ ["marvel1Card","marvel2Card","disneyCard","shrekCard"].forEach(id=>{
+  document.getElementById(id).classList.remove("selected");
+ });
 }
 
 function renderCollectionButtons(){
