@@ -311,8 +311,7 @@ function saveGame(){
  localStorage.setItem(COIN_KEY,String(coins));
 }
 
-/* De map van Serie 1 heeft een hoofdletter S.
-   De mappen van Serie 2 t/m 5 hebben een kleine s. */
+/* Juiste mapnamen: Serie 1 met hoofdletter, serie 2 t/m 5 met kleine letter */
 function imagePath(s,f){
  const folder=s===1?"Serie 1":`serie ${s}`;
  return `Images/${folder}/${f.image}`;
