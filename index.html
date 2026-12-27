@@ -310,7 +310,10 @@ function saveGame(){
  localStorage.setItem(STORAGE_KEY,JSON.stringify(collection));
  localStorage.setItem(COIN_KEY,String(coins));
 }
-function imagePath(s,f){return `Images/Serie ${s}/${f.image}`}
+
+/* AANGEPAST: de mappen heten series 1 t/m series 5 */
+function imagePath(s,f){return `Images/series ${s}/${f.image}`}
+
 function getCount(s,i){return Number(collection[s]?.[i]||0)}
 
 function showScreen(name){
