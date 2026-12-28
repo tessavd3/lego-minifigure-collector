@@ -170,7 +170,7 @@ button,input,select{font-family:inherit}button{cursor:pointer}
   <button class="specialMenuButton" onclick="showSpecialPack(1)"><span class="specialMenuIcon">🦸</span><span>Marvel Serie 1<small>12 Marvel-minifiguren verzamelen</small></span><span class="specialMenuArrow">›</span></button>
   <button class="specialMenuButton" onclick="showSpecialPack(2)"><span class="specialMenuIcon">🦸‍♀️</span><span>Marvel Serie 2<small>12 nieuwe Marvel-minifiguren verzamelen</small></span><span class="specialMenuArrow">›</span></button>
   <button class="specialMenuButton" onclick="showSpecialPack('disney')"><span class="specialMenuIcon">🏰</span><span>Disney Edition<small>Een speciale Disney-collectie</small></span><span class="specialMenuArrow">›</span></button>
-  <button class="specialMenuButton" onclick="showSpecialPack('shrek')"><span class="specialMenuIcon">🟢</span><span>Shrek<small>Verzamel Shrek en Fiona &amp; Donkey</small></span><span class="specialMenuArrow">›</span></button>
+  <button class="specialMenuButton" onclick="showSpecialPack('shrek')"><span class="specialMenuIcon">🟢</span><span>Shrek<small>Verzamel alle 12 Shrek-personages</small></span><span class="specialMenuArrow">›</span></button>
  </div>
 
  <div id="marvel1Card" class="specialCard">
@@ -196,7 +196,7 @@ button,input,select{font-family:inherit}button{cursor:pointer}
  <div id="shrekCard" class="specialCard">
   <button class="backSpecials" onclick="backToSpecials()">← Terug naar Specials</button><span class="specialIcon">🟢</span>
   <h3>Shrek</h3>
-  <p>Verzamel Shrek en Fiona &amp; Donkey in je eigen Shrek-album!</p>
+  <p>Verzamel alle 12 Shrek-personages in je eigen Shrek-album!</p>
   <p><strong>Zakje: 100 munten</strong><br>Nieuw figuurtje: geen munten terug<br>Dubbel figuurtje: +50 munten bij openen · Verkoop extra dubbels: 100 munten per stuk</p>
   <div class="marvelStage" id="shrekStage">
    <div class="marvelBag" id="shrekBag"><div class="bagTop"></div><div class="bagBody"><div class="bagText">SHREK · MINIFIGURE</div></div><div class="bagBottom"></div></div>
@@ -238,7 +238,17 @@ const marvel2Figures=[
 
 const shrekFigures=[
 ["Shrek","shrek-transparant.png"],
-["Fiona & Donkey","fiona-en-donkey-transparant.png"]
+["Fiona & Donkey","fiona-en-donkey-transparant.png"],
+["Big Bad Wolf","big-bad-wolf-transparant.png"],
+["Dragon","dragon-transparant.png"],
+["Fairy Godmother","fairy-godmother-transparant.png"],
+["Gingy","gingy-transparant.png"],
+["Lord Farquaad","lord-farquaad-transparant.png"],
+["Merlin","merlin-transparant.png"],
+["Pinocchio","pinocchio-transparant.png"],
+["Prince Charming","prince-charming-transparant.png"],
+["Puss in Boots","puss-in-boots-transparant.png"],
+["Thelonious","thelonious-transparant.png"]
 ];
 
 const STORAGE_KEY="legoCollectionV3";
@@ -400,11 +410,7 @@ function renderDuplicates(){
  Object.keys(series).forEach(n=>series[n].forEach((f,i)=>{
   const count=getCount(Number(n),i);
   if(count>1){
-   results.push({
-    name:f[0],count,series:"Serie "+n,
-    path:imagePath(Number(n),f),
-    type:"regular",seriesNumber:Number(n),index:i,price:50
-   });
+   results.push({name:f[0],count,series:"Serie "+n,path:imagePath(Number(n),f),type:"regular",seriesNumber:Number(n),index:i,price:50});
   }
  }));
 
@@ -415,11 +421,7 @@ function renderDuplicates(){
   figs.forEach((f,i)=>{
    const count=getCount(key,i);
    if(count>1){
-    results.push({
-     name:f[0],count,series:label,
-     path:marvelImagePath(f,num),
-     type:"marvel",seriesNumber:num,index:i,price:100
-    });
+    results.push({name:f[0],count,series:label,path:marvelImagePath(f,num),type:"marvel",seriesNumber:num,index:i,price:100});
    }
   });
  });
@@ -427,11 +429,7 @@ function renderDuplicates(){
  shrekFigures.forEach((f,i)=>{
   const count=getCount("shrek",i);
   if(count>1){
-   results.push({
-    name:f[0],count,series:"Shrek",
-    path:shrekImagePath(f),
-    type:"shrek",seriesNumber:"shrek",index:i,price:100
-   });
+   results.push({name:f[0],count,series:"Shrek",path:shrekImagePath(f),type:"shrek",seriesNumber:"shrek",index:i,price:100});
   }
  });
 
@@ -661,7 +659,7 @@ function openShrekPack(){
   }
 
   currentSeries="shrek";
-  currentPage=0;
+  currentPage=Math.floor(wi/figuresPerPage);
   saveGame();
   renderCollectionButtons();
   showAlbum();
