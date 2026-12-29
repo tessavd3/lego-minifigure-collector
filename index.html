@@ -964,64 +964,13 @@ function renderAlbumOverview(){
   const complete=got===amount;
 
   const card=document.createElement("div");
-  card.className="seriesProgressItem"+(complete?" seriesComplete":"");
+  card.className="seriesProgressItem";
 
   card.innerHTML=`
    <div class="seriesProgressTop">
     <strong>${entry.label}</strong>
     <span>${complete?"🏆":pct+"%"}</span>
    </div>
-   .seriesProgressItem{
- background:linear-gradient(145deg,#244b7c,#142d50);
- border:1px solid #5279a8;
- border-radius:14px;
- padding:12px;
- color:white;
- box-shadow:0 4px 12px #0003;
-}
-
-.seriesProgressTop{
- display:flex;
- justify-content:space-between;
- gap:6px;
- margin-bottom:10px;
- font-size:12px;
-}
-
-.seriesProgressTop span{
- color:var(--gold);
-}
-
-.seriesMiniBar{
- height:9px;
- background:#081a32;
- border-radius:20px;
- overflow:hidden;
-}
-
-.seriesMiniFill{
- height:100%;
- background:linear-gradient(90deg,#e9a91d,#ffe98a);
- border-radius:20px;
-}
-
-.seriesProgressCount{
- margin-top:8px;
- font-size:10px;
- color:#c5d8f1;
-}
-
-.seriesComplete{
- border:2px solid #ffd34e;
- box-shadow:0 0 12px #ffd34e55;
-}
-
-.seriesCompleteText{
- color:#ffe477;
- font-size:11px;
- font-weight:bold;
- margin-top:7px;
-}
    <div class="seriesMiniBar">
     <div class="seriesMiniFill" style="width:${pct}%"></div>
    </div>
