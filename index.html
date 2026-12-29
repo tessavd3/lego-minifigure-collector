@@ -338,7 +338,8 @@ button,input{font-family:inherit}button{cursor:pointer}
   const allSeries = Object.keys(series).map(Number);
   let memoryCards = [];
   let memoryOpen = [];
-  let memoryMatches = 0;
+  let memoryMatches=0;
+  let memoryMatched=[];
   let memoryLocked = false;
   let quizFigure = null;
   let quizScore = 0;
@@ -1425,32 +1426,74 @@ function startMemory(){
 
 function renderMemory(){
  const screen=document.getElementById("minigameScreen");
+
  screen.innerHTML=`
  <h2>🧠 LEGO Memory</h2>
  <p>Zoek de zes paren!</p>
  <p>Gevonden: ${memoryMatches}/6</p>
  <p>Zetten: ${memoryMoves}</p>
+
  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
  ${memoryCards.map((f,i)=>`
- <button onclick="flipMemoryCard(${i})" style="min-height:110px;background:#242044;border:2px solid #ffd34e;border-radius:12px;color:white">
- <span id="memory${i}">❓</span>
+ <button onclick="flipMemoryCard(${i})"
+ style="min-height:110px;background:#242044;border:2px solid #ffd34e;border-radius:12px;color:white">
+
+ ${memoryMatched.includes(i) || i===memoryFirst
+ ? `<img src="${f.image}" style="width:65px;height:75px;object-fit:contain"><br>${f.name}`
+ : "❓"}
+
  </button>`).join("")}
  </div>
- <button onclick="buildMiniMenu()">Terug</button>`;
+
+ <button onclick="buildMiniMenu()">Terug</button>
+ `;
 }
 
 function flipMemoryCard(i){
  if(memoryLocked)return;
- const card=memoryCards[i];
- if(document.getElementById("memory"+i).innerHTML!=="❓")return;
+ if(memoryMatched.includes(i))return;
+ if(memoryFirst===i)return;
 
- document.getElementById("memory"+i).innerHTML=
+ const screen=document.getElementById("minigameScreen");
+ const buttons=screen.querySelectorAll("button");
+ const card=memoryCards[i];
+
+ buttons[i].innerHTML=
  `<img src="${card.image}" style="width:65px;height:75px;object-fit:contain"><br>${card.name}`;
 
  if(memoryFirst===null){
   memoryFirst=i;
   return;
  }
+
+ memoryMoves++;
+ const first=memoryFirst;
+ memoryFirst=null;
+
+ if(memoryCards[first].name===card.name &&
+    memoryCards[first].series===card.series){
+
+  memoryMatched.push(first,i);
+  memoryMatches++;
+
+  renderMemory();
+
+  if(memoryMatches===6){
+   coins+=50;
+   saveGame();
+   updateProgress();
+   alert("Geweldig! Alle paren gevonden! Je krijgt 50 munten!");
+  }
+
+ }else{
+  memoryLocked=true;
+
+  setTimeout(()=>{
+   memoryLocked=false;
+   renderMemory();
+  },2000);
+ }
+}
 
  memoryMoves++;
  const first=memoryFirst;
