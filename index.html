@@ -381,8 +381,13 @@ function marvelImagePath(f,number){
 }
 function shrekImagePath(f){return `Images/shrek/${f[1]}`}
 function disneyImagePath(key,f){
- const folders={disney1:"Disney serie 1",disney2:"Disney serie 2",disney100:"Disney 100"};
+ const folders={
+  disney1:"disney serie 1",
+  disney2:"disney serie 2",
+  disney100:"disney 100"
+ };
  return `Images/${folders[key]}/${f[1]}`;
+}
 }
 function getMarvelFigures(number){return number===1?marvelFigures:marvel2Figures}
 function getMarvelCollection(number){return number===1?marvelCollection:marvel2Collection}
