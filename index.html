@@ -1448,11 +1448,19 @@ function buildMiniMenu(){
  document.getElementById("seriesStartButton").addEventListener("click",startSeriesQuiz);
 }
 function getStandardGameFigures(){
- return series.flatMap((s,i)=>s.figures.map(f=>({
-  name:f.name,
-  image:f.image,
-  series:i+1
- })));
+ const figures=[];
+
+ Object.keys(series).forEach(n=>{
+  series[n].forEach(f=>{
+   figures.push({
+    name:f[0],
+    image:imagePath(Number(n),f),
+    series:Number(n)
+   });
+  });
+ });
+
+ return figures;
 }
 
 function startMemory(){
