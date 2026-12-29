@@ -851,18 +851,25 @@ function getSpecialLabel(key){
 
 function showScreen(name){
  if(isSpinning)return;
+
  ["packs","collection","duplicates","inventory","specials","minigame"].forEach(s=>{
   document.getElementById(s+"Screen").classList.toggle("active",s===name);
   document.getElementById(s+"Nav").classList.toggle("active",s===name);
  });
- if(name==="collection"){renderCollectionButtons();showAlbum()}
+
+ if(name==="collection"){
+  renderCollectionButtons();
+  showAlbum();
+ }
+
  if(name==="duplicates")renderDuplicates();
  if(name==="inventory")renderInventory();
  if(name==="specials")backToSpecials();
+
  if(name==="minigame"){
-  updateGameDailyInfo();
-  if(gameFinished)startMinigame();
+  buildMiniMenu();
  }
+
  updateProgress();
 }
 function showSpecialPack(which){
