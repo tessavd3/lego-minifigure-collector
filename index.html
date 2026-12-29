@@ -1221,191 +1221,47 @@ function openSpecialPack(key,free=false,inventoryIndex=-1){
 
 /* MINIGAME: RAAD DE MINIFIGUUR */
 
-let gameWinner=null;
-let gameAttemptsLeft=3;
-let gameFinished=true;
+/* ===== MINIGAMES ===== */
 
-function getAllGameFigures(){
- const all=[];
+let memoryCards = [];
+let memoryFirst = null;
+let memoryLocked = false;
+let memoryMatches = 0;
+let memoryMoves = 0;
+let memoryMatched = [];
 
- Object.keys(series).forEach(s=>{
-  series[s].forEach(f=>{
-   all.push({name:f[0],path:imagePath(Number(s),f)});
-  });
- });
+function buildMiniMenu() {
+ const screen = document.getElementById("minigameScreen");
 
- marvelFigures.forEach(f=>all.push({name:f[0],path:marvelImagePath(f,1)}));
- marvel2Figures.forEach(f=>all.push({name:f[0],path:marvelImagePath(f,2)}));
- shrekFigures.forEach(f=>all.push({name:f[0],path:shrekImagePath(f)}));
-
- Object.keys(disneyFigures).forEach(key=>{
-  disneyFigures[key].forEach(f=>{
-   all.push({name:f[0],path:disneyImagePath(key,f)});
-  });
- });
-
- return all;
-}
-
-function normalizeGameAnswer(value){
- return value.toLowerCase()
-  .normalize("NFD")
-  .replace(/[\u0300-\u036f]/g,"")
-  .replace(/[^a-z0-9]/g,"");
-}
-
-function startMinigame(){
- const all=getAllGameFigures();
- if(!all.length)return;
-
- gameWinner=all[Math.floor(Math.random()*all.length)];
- gameAttemptsLeft=3;
- gameFinished=false;
-
- const image=document.getElementById("gameFigureImage");
- image.src=gameWinner.path;
- image.style.filter="brightness(0)";
-
- image.onerror=function(){
-  this.onerror=null;
-  document.getElementById("gameResult").textContent="Afbeelding niet gevonden. Probeer een nieuw spelletje!";
-  gameFinished=true;
-  document.getElementById("gameAnswer").disabled=true;
-  document.getElementById("gameGuessButton").disabled=true;
-  document.getElementById("newGameButton").style.display="block";
- };
-
- document.getElementById("gameAnswer").value="";
- document.getElementById("gameAnswer").disabled=false;
- document.getElementById("gameGuessButton").disabled=false;
- document.getElementById("gameAttempts").textContent="❤️ ❤️ ❤️";
- document.getElementById("gameResult").textContent="Welk figuurtje herken jij?";
- document.getElementById("newGameButton").style.display="none";
- document.getElementById("gameAnswer").focus();
-}
-
-function guessFigure(){
- if(gameFinished||!gameWinner)return;
-
- const input=document.getElementById("gameAnswer");
- const answer=normalizeGameAnswer(input.value);
-
- if(!answer){
-  document.getElementById("gameResult").textContent="Typ eerst een naam!";
-  return;
- }
-
- if(answer===normalizeGameAnswer(gameWinner.name)){
-  const rewards=[100,75,50];
-  const reward=rewards[3-gameAttemptsLeft];
-
-  coins+=reward;
-
-  let extra="";
-  if(localStorage.getItem(GAME_DAILY_KEY)!==todayKey()){
-   coins+=150;
-   localStorage.setItem(GAME_DAILY_KEY,todayKey());
-   extra="<small>🌟 Dagelijkse uitdaging gehaald! +150 extra munten!</small>";
-  }
-
-  saveGame();
-  updateProgress();
-
-  document.getElementById("gameFigureImage").style.filter="none";
-  document.getElementById("gameResult").innerHTML=
-   `🎉 GOED GERADEN!<br>${gameWinner.name}<small>Je verdient ${reward} munten!</small>${extra}`;
-
-  finishMinigame();
-  return;
- }
-
- gameAttemptsLeft--;
-
- document.getElementById("gameAttempts").textContent=
-  "❤️ ".repeat(gameAttemptsLeft)+"🖤 ".repeat(3-gameAttemptsLeft);
-
- if(gameAttemptsLeft===0){
-  coins+=10;
-  saveGame();
-  updateProgress();
-
-  document.getElementById("gameFigureImage").style.filter="none";
-  document.getElementById("gameResult").innerHTML=
-   `Helaas! 😅<br>Het was ${gameWinner.name}.<small>Je ontvangt toch 10 munten voor het meedoen!</small>`;
-
-  finishMinigame();
- }else{
-  document.getElementById("gameResult").textContent=
-   "Helaas, dat is niet goed. Probeer nog eens!";
-  input.value="";
-  input.focus();
- }
-}
-
-function finishMinigame(){
- gameFinished=true;
- document.getElementById("gameAnswer").disabled=true;
- document.getElementById("gameGuessButton").disabled=true;
- document.getElementById("newGameButton").style.display="block";
- updateGameDailyInfo();
-}
-
-function updateGameDailyInfo(){
- const claimed=localStorage.getItem(GAME_DAILY_KEY)===todayKey();
-
- document.getElementById("gameDailyInfo").textContent=
-  claimed
-   ?"✅ Je dagelijkse extra bonus is vandaag al verdiend!"
-   :"🎁 Je kunt vandaag nog 150 extra bonusmunten verdienen!";
-}
-
-document.getElementById("gameAnswer").addEventListener("keydown",function(e){
- if(e.key==="Enter")guessFigure();
-});
-
-renderCollectionButtons();
-showAlbum();
-updateProgress();
-renderDuplicates();
-renderInventory();
-updateGameDailyInfo();
-startMinigame();
-let memoryCards=[];
-let memoryFirst=null;
-let memoryLocked=false;
-let memoryMatches=0;
-let memoryMoves=0;
-
-function buildMiniMenu(){
- const screen=document.getElementById("minigameScreen");
-
- screen.innerHTML=`
+ screen.innerHTML = `
  <div style="text-align:center;padding:20px">
   <h2>🎮 Minigames</h2>
-
   <button id="memoryStartButton"
-   style="display:block;width:100%;padding:20px;margin:15px 0;font-size:18px;cursor:pointer">
+   style="display:block;width:100%;padding:20px;margin:15px 0;font-size:18px">
    🧠 LEGO Memory
   </button>
-
   <button id="seriesStartButton"
-   style="display:block;width:100%;padding:20px;margin:15px 0;font-size:18px;cursor:pointer">
+   style="display:block;width:100%;padding:20px;margin:15px 0;font-size:18px">
    🔍 Raad de Serie
   </button>
  </div>`;
 
- document.getElementById("memoryStartButton").addEventListener("click",startMemory);
- document.getElementById("seriesStartButton").addEventListener("click",startSeriesQuiz);
-}
-function getStandardGameFigures(){
- const figures=[];
+ document.getElementById("memoryStartButton")
+  .addEventListener("click", startMemory);
 
- Object.keys(series).forEach(n=>{
-  series[n].forEach(f=>{
+ document.getElementById("seriesStartButton")
+  .addEventListener("click", startSeriesQuiz);
+}
+
+function getStandardGameFigures() {
+ const figures = [];
+
+ Object.keys(series).forEach(n => {
+  series[n].forEach(f => {
    figures.push({
-    name:f[0],
-    image:imagePath(Number(n),f),
-    series:Number(n)
+    name: f[0],
+    image: imagePath(Number(n), f),
+    series: Number(n)
    });
   });
  });
@@ -1413,157 +1269,157 @@ function getStandardGameFigures(){
  return figures;
 }
 
-function startMemory(){
- const figures=getStandardGameFigures();
- const chosen=[...figures].sort(()=>Math.random()-.5).slice(0,6);
- memoryCards=[...chosen,...chosen].sort(()=>Math.random()-.5);
- memoryFirst=null;
- memoryLocked=false;
- memoryMatches=0;
- memoryMoves=0;
+function startMemory() {
+ const figures = getStandardGameFigures();
+ const chosen = [...figures]
+  .sort(() => Math.random() - 0.5)
+  .slice(0, 6);
+
+ memoryCards = [...chosen, ...chosen]
+  .sort(() => Math.random() - 0.5);
+
+ memoryFirst = null;
+ memoryLocked = false;
+ memoryMatches = 0;
+ memoryMoves = 0;
+ memoryMatched = [];
+
  renderMemory();
 }
 
-function renderMemory(){
- const screen=document.getElementById("minigameScreen");
+function renderMemory() {
+ const screen = document.getElementById("minigameScreen");
 
- screen.innerHTML=`
+ screen.innerHTML = `
  <h2>🧠 LEGO Memory</h2>
  <p>Zoek de zes paren!</p>
  <p>Gevonden: ${memoryMatches}/6</p>
  <p>Zetten: ${memoryMoves}</p>
 
  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
- ${memoryCards.map((f,i)=>`
- <button onclick="flipMemoryCard(${i})"
- style="min-height:110px;background:#242044;border:2px solid #ffd34e;border-radius:12px;color:white">
-
- ${memoryMatched.includes(i) || i===memoryFirst
- ? `<img src="${f.image}" style="width:65px;height:75px;object-fit:contain"><br>${f.name}`
- : "❓"}
-
- </button>`).join("")}
+ ${memoryCards.map((f,i) => `
+  <button data-card="${i}"
+   onclick="flipMemoryCard(${i})"
+   style="min-height:110px;background:#242044;border:2px solid #ffd34e;border-radius:12px;color:white">
+   ${memoryMatched.includes(i) || i === memoryFirst
+    ? `<img src="${f.image}" style="width:65px;height:75px;object-fit:contain"><br>${f.name}`
+    : "❓"}
+  </button>
+ `).join("")}
  </div>
 
- <button onclick="buildMiniMenu()">Terug</button>
- `;
+ <button onclick="buildMiniMenu()" style="margin-top:15px">
+ Terug
+ </button>`;
 }
 
-function flipMemoryCard(i){
- if(memoryLocked)return;
- if(memoryMatched.includes(i))return;
- if(memoryFirst===i)return;
+function flipMemoryCard(i) {
+ if (memoryLocked) return;
+ if (memoryMatched.includes(i)) return;
+ if (memoryFirst === i) return;
 
- const screen=document.getElementById("minigameScreen");
- const buttons=screen.querySelectorAll("button");
- const card=memoryCards[i];
-
- buttons[i].innerHTML=
- `<img src="${card.image}" style="width:65px;height:75px;object-fit:contain"><br>${card.name}`;
-
- if(memoryFirst===null){
-  memoryFirst=i;
+ if (memoryFirst === null) {
+  memoryFirst = i;
+  renderMemory();
   return;
  }
 
  memoryMoves++;
- const first=memoryFirst;
- memoryFirst=null;
 
- if(memoryCards[first].name===card.name &&
-    memoryCards[first].series===card.series){
+ const first = memoryFirst;
+ memoryFirst = null;
 
-  memoryMatched.push(first,i);
+ if (
+  memoryCards[first].name === memoryCards[i].name &&
+  memoryCards[first].series === memoryCards[i].series
+ ) {
+  memoryMatched.push(first, i);
   memoryMatches++;
-
   renderMemory();
 
-  if(memoryMatches===6){
-   coins+=50;
+  if (memoryMatches === 6) {
+   coins += 50;
    saveGame();
    updateProgress();
-   alert("Geweldig! Alle paren gevonden! Je krijgt 50 munten!");
+   alert("🎉 Geweldig! Alle zes paren gevonden! +50 munten!");
   }
+ } else {
+  memoryLocked = true;
+  renderMemory();
 
- }else{
-  memoryLocked=true;
-
-  setTimeout(()=>{
-   memoryLocked=false;
+  setTimeout(() => {
+   memoryLocked = false;
    renderMemory();
-  },2000);
+  }, 1500);
  }
 }
 
- memoryMoves++;
- const first=memoryFirst;
- memoryFirst=null;
+/* ===== RAAD DE SERIE ===== */
 
- if(memoryCards[first].name===card.name &&
-    memoryCards[first].series===card.series){
-  memoryMatches++;
-  if(memoryMatches===6){
-   coins+=50;
-   saveGame();
-   alert("Geweldig! Alle paren gevonden. Je krijgt 50 munten!");
-  }
-  setTimeout(renderMemory,500);
- }else{
-  memoryLocked=true;
-  setTimeout(()=>{
-   document.getElementById("memory"+first).innerHTML="❓";
-   document.getElementById("memory"+i).innerHTML="❓";
-   memoryLocked=false;
-  },1000);
- }
-}
+let quizFigure = null;
+let quizScore = 0;
 
-let quizFigure=null;
-let quizScore=0;
-
-function startSeriesQuiz(){
- quizScore=0;
+function startSeriesQuiz() {
+ quizScore = 0;
  nextSeriesQuestion();
 }
 
-function nextSeriesQuestion(){
- const figures=getStandardGameFigures();
- quizFigure=figures[Math.floor(Math.random()*figures.length)];
+function nextSeriesQuestion() {
+ const figures = getStandardGameFigures();
+ quizFigure = figures[Math.floor(Math.random() * figures.length)];
 
- const screen=document.getElementById("minigameScreen");
- screen.innerHTML=`
+ const screen = document.getElementById("minigameScreen");
+
+ screen.innerHTML = `
  <h2>🔍 Raad de Serie</h2>
  <p>Uit welke serie komt dit poppetje?</p>
- <img src="${quizFigure.image}" style="height:150px;max-width:100%;object-fit:contain">
+
+ <img src="${quizFigure.image}"
+  style="height:150px;max-width:100%;object-fit:contain">
+
  <p>Score: ${quizScore}</p>
+
  <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px">
- ${Array.from({length:10},(_,i)=>`
- <button onclick="answerSeriesQuiz(${i+1},this)">
- Serie ${i+1}
- </button>`).join("")}
+ ${Array.from({length:10},(_,i) => `
+  <button onclick="answerSeriesQuiz(${i+1},this)">
+   Serie ${i+1}
+  </button>
+ `).join("")}
  </div>
- <button onclick="buildMiniMenu()">Terug</button>`;
+
+ <button onclick="buildMiniMenu()" style="margin-top:15px">
+ Terug
+ </button>`;
 }
 
-function answerSeriesQuiz(answer,button){
- document.querySelectorAll("#minigameScreen button").forEach(b=>b.disabled=true);
+function answerSeriesQuiz(answer, button) {
+ document.querySelectorAll("#minigameScreen button")
+  .forEach(b => b.disabled = true);
 
- if(answer===quizFigure.series){
-  quizScore+=25;
-  coins+=25;
-  button.style.background="#238b45";
+ if (answer === quizFigure.series) {
+  quizScore += 25;
+  coins += 25;
+  button.style.background = "#238b45";
   alert("Goed geraden! +25 munten!");
- }else{
-  coins+=10;
-  button.style.background="#a83232";
-  alert("Helaas! Dit was Serie "+quizFigure.series+". +10 munten!");
+ } else {
+  coins += 10;
+  button.style.background = "#a83232";
+  alert("Helaas! Dit was Serie " + quizFigure.series + ". +10 munten!");
  }
 
  saveGame();
  updateProgress();
 
- setTimeout(nextSeriesQuestion,1200);
+ setTimeout(nextSeriesQuestion, 1200);
 }
+ /* ===== SPEL OPSTARTEN ===== */
+
+renderCollectionButtons();
+showAlbum();
+updateProgress();
+renderDuplicates();
+renderInventory();
+
 </script>
 </body>
 </html>
