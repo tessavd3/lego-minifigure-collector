@@ -291,7 +291,365 @@ button,input{font-family:inherit}button{cursor:pointer}
 
   <div id="gameResult" class="resultText">Welk figuurtje herken jij?</div>
 
-  <button class="smallButton" id="newGameButton" onclick="startMinigame()" style="display:none;margin:15px auto">🔄 Nieuw spelletje</button>
+  <button class="smallButton" id="newGameButton" onclick="/* ===== NIEUWE LEGO-ALBUM EN MINIGAMES ===== */
+
+(function () {
+  const style = document.createElement("style");
+  style.textContent = `
+    .newlego { padding:16px; color:white; }
+    .newlego h2 { color:#ffd34e; margin:8px 0 14px; }
+    .newlego p { color:#d5d1e5; }
+    .lego-cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .lego-card {
+      background:#24213d; border:1px solid #51466e; border-radius:14px;
+      padding:12px; text-align:center; color:white; cursor:pointer;
+    }
+    .lego-card strong { display:block; margin:5px 0; }
+    .lego-card img { height:90px; max-width:100%; object-fit:contain; }
+    .lego-bar { height:9px; background:#49445e; border-radius:20px; overflow:hidden; }
+    .lego-bar span { display:block; height:100%; background:#ffd34e; }
+    .lego-btn {
+      background:#ffd34e; color:#211b35; border:0; border-radius:10px;
+      padding:11px 15px; font-weight:bold; margin:5px; cursor:pointer;
+    }
+    .lego-back { background:#51466e; color:white; }
+    .lego-figure-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; }
+    .lego-figure {
+      background:#24213d; border-radius:12px; padding:8px 4px;
+      text-align:center; min-width:0;
+    }
+    .lego-figure img { width:100%; height:90px; object-fit:contain; }
+    .lego-figure small { display:block; font-size:11px; overflow-wrap:anywhere; }
+    .lego-memory-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+    .lego-memory-card {
+      aspect-ratio:3/4; background:#51466e; border:2px solid #8271a7;
+      border-radius:10px; display:flex; align-items:center; justify-content:center;
+      cursor:pointer; overflow:hidden; font-size:27px;
+    }
+    .lego-memory-card img { width:100%; height:100%; object-fit:contain; background:#24213d; }
+    .lego-memory-card.done { opacity:.35; pointer-events:none; }
+    .lego-answer { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; }
+    .lego-answer button { margin:0; }
+    .lego-game-picture { height:190px; display:flex; justify-content:center; }
+    .lego-game-picture img { max-height:100%; max-width:100%; object-fit:contain; }
+  `;
+  document.head.appendChild(style);
+
+  const allSeries = Object.keys(series).map(Number);
+  let memoryCards = [];
+  let memoryOpen = [];
+  let memoryMatches = 0;
+  let memoryLocked = false;
+  let quizFigure = null;
+  let quizScore = 0;
+  let quizAnswered = false;
+
+  function addCoins(amount) {
+    const key = "legoCollectorCoinsV2";
+    const current = Number(localStorage.getItem(key) || 500);
+    localStorage.setItem(key, String(current + amount));
+    if (typeof updateProgress === "function") updateProgress();
+  }
+
+  function shuffle(list) {
+    return [...list].sort(() => Math.random() - 0.5);
+  }
+
+  function getOwnedCount(s, i) {
+    try { return Number(getCount(s, i)) || 0; }
+    catch (e) { return 0; }
+  }
+
+  function albumRoot() {
+    const screen = document.getElementById("collectionScreen");
+    if (!screen) return null;
+    let root = document.getElementById("newLegoAlbum");
+    if (!root) {
+      root = document.createElement("div");
+      root.id = "newLegoAlbum";
+      root.className = "newlego";
+      screen.appendChild(root);
+    }
+    return root;
+  }
+
+  function renderNewAlbum() {
+    const root = albumRoot();
+    if (!root) return;
+
+    root.innerHTML = `
+      <h2>📚 Mijn verzamelalbum</h2>
+      <p>Kies een serie om je poppetjes te bekijken.</p>
+      <div class="lego-cards" id="newAlbumCards"></div>
+    `;
+
+    const cards = root.querySelector("#newAlbumCards");
+
+    allSeries.forEach(s => {
+      const total = series[s].length;
+      const owned = series[s].filter((f, i) => getOwnedCount(s, i) > 0).length;
+      const percent = Math.round(owned / total * 100);
+      const card = document.createElement("div");
+      card.className = "lego-card";
+      card.innerHTML = `
+        <strong>LEGO Serie ${s}</strong>
+        <div class="lego-bar"><span style="width:${percent}%"></span></div>
+        <small>${owned} van ${total} verzameld (${percent}%)</small>
+      `;
+      card.onclick = () => showNewAlbumSeries(s);
+      cards.appendChild(card);
+    });
+  }
+
+  function showNewAlbumSeries(s) {
+    const root = albumRoot();
+    if (!root) return;
+    const figures = series[s];
+
+    root.innerHTML = `
+      <button class="lego-btn lego-back" id="albumBack">← Terug</button>
+      <h2>LEGO Serie ${s}</h2>
+      <p>Verzameld: ${figures.filter((f,i) => getOwnedCount(s,i)>0).length} / ${figures.length}</p>
+      <div class="lego-figure-grid" id="albumFigures"></div>
+    `;
+    root.querySelector("#albumBack").onclick = renderNewAlbum;
+
+    const grid = root.querySelector("#albumFigures");
+    figures.forEach((f, i) => {
+      const owned = getOwnedCount(s, i) > 0;
+      const item = document.createElement("div");
+      item.className = "lego-figure";
+      const img = document.createElement("img");
+      img.src = owned ? imagePath(s, f) : "";
+      img.alt = owned ? f[0] : "Nog niet verzameld";
+      if (!owned) {
+        img.removeAttribute("src");
+        img.style.visibility = "hidden";
+        img.style.background = "#51466e";
+        img.style.borderRadius = "10px";
+      }
+      const name = document.createElement("small");
+      name.textContent = owned ? f[0] : "???";
+      item.append(img, name);
+      grid.appendChild(item);
+    });
+  }
+
+  function miniRoot() {
+    const screen = document.getElementById("minigameScreen");
+    if (!screen) return null;
+    let root = document.getElementById("newMiniGames");
+    if (!root) {
+      screen.innerHTML = "";
+      root = document.createElement("div");
+      root.id = "newMiniGames";
+      root.className = "newlego";
+      screen.appendChild(root);
+    }
+    return root;
+  }
+
+  function buildMiniMenu() {
+    const root = miniRoot();
+    if (!root) return;
+    root.innerHTML = `
+      <h2>🎮 LEGO Minigames</h2>
+      <p>Speel een spelletje en verdien munten!</p>
+      <div class="lego-cards">
+        <div class="lego-card" id="openMemory">
+          <div style="font-size:45px">🧠</div>
+          <strong>LEGO Memory</strong>
+          <small>Zoek alle dezelfde poppetjes.</small>
+        </div>
+        <div class="lego-card" id="openQuiz">
+          <div style="font-size:45px">🎯</div>
+          <strong>Raad de Serie</strong>
+          <small>Bij welke serie hoort het poppetje?</small>
+        </div>
+      </div>
+    `;
+    root.querySelector("#openMemory").onclick = startMemory;
+    root.querySelector("#openQuiz").onclick = startSeriesQuiz;
+  }
+
+  function startMemory() {
+    const root = miniRoot();
+    const figures = [];
+    allSeries.forEach(s => {
+      series[s].forEach(f => figures.push({
+        name:f[0], image:imagePath(s,f)
+      }));
+    });
+
+    const chosen = shuffle(figures).slice(0, 6);
+    memoryCards = shuffle(chosen.flatMap((f, i) => [
+      {...f, pair:i, cardId:i*2},
+      {...f, pair:i, cardId:i*2+1}
+    ]));
+    memoryOpen = [];
+    memoryMatches = 0;
+    memoryLocked = false;
+
+    root.innerHTML = `
+      <button class="lego-btn lego-back" id="miniBack">← Menu</button>
+      <h2>🧠 LEGO Memory</h2>
+      <p>Zoek de 6 paren. Een voltooid spel levert 50 munten op!</p>
+      <p id="memoryStatus">Gevonden paren: 0 / 6</p>
+      <div class="lego-memory-grid" id="memoryGrid"></div>
+    `;
+    root.querySelector("#miniBack").onclick = buildMiniMenu;
+
+    const grid = root.querySelector("#memoryGrid");
+    memoryCards.forEach((card, index) => {
+      const tile = document.createElement("div");
+      tile.className = "lego-memory-card";
+      tile.textContent = "❓";
+      tile.onclick = () => flipMemoryCard(index, tile);
+      grid.appendChild(tile);
+    });
+  }
+
+  function flipMemoryCard(index, tile) {
+    if (memoryLocked || tile.classList.contains("done") ||
+        memoryOpen.some(x => x.index === index)) return;
+
+    const card = memoryCards[index];
+    tile.innerHTML = "";
+    const img = document.createElement("img");
+    img.src = card.image;
+    img.alt = card.name;
+    tile.appendChild(img);
+    memoryOpen.push({index, tile, pair:card.pair});
+
+    if (memoryOpen.length === 2) {
+      if (memoryOpen[0].pair === memoryOpen[1].pair) {
+        memoryOpen.forEach(x => x.tile.classList.add("done"));
+        memoryOpen = [];
+        memoryMatches++;
+        document.getElementById("memoryStatus").textContent =
+          `Gevonden paren: ${memoryMatches} / 6`;
+        if (memoryMatches === 6) {
+          addCoins(50);
+          document.getElementById("memoryStatus").textContent =
+            "🎉 Gewonnen! Je hebt 50 munten verdiend!";
+        }
+      } else {
+        memoryLocked = true;
+        setTimeout(() => {
+          memoryOpen.forEach(x => {
+            x.tile.textContent = "❓";
+            x.tile.innerHTML = "❓";
+          });
+          memoryOpen = [];
+          memoryLocked = false;
+        }, 850);
+      }
+    }
+  }
+
+  function startSeriesQuiz() {
+    const root = miniRoot();
+    quizScore = 0;
+    nextSeriesQuestion();
+    root.innerHTML = `
+      <button class="lego-btn lego-back" id="miniBack">← Menu</button>
+      <h2>🎯 Raad de Serie</h2>
+      <p id="quizScore">Goede antwoorden: 0</p>
+      <div class="lego-game-picture"><img id="quizImage"></div>
+      <h3 id="quizQuestion">Bij welke serie hoort dit poppetje?</h3>
+      <div class="lego-answer" id="quizAnswers"></div>
+      <p id="quizFeedback"></p>
+      <button class="lego-btn" id="quizNext" style="display:none">Volgende</button>
+    `;
+    root.querySelector("#miniBack").onclick = buildMiniMenu;
+    root.querySelector("#quizNext").onclick = nextSeriesQuestion;
+    showQuizQuestion();
+  }
+
+  function nextSeriesQuestion() {
+    const s = allSeries[Math.floor(Math.random() * allSeries.length)];
+    const index = Math.floor(Math.random() * series[s].length);
+    quizFigure = {series:s, figure:series[s][index]};
+    quizAnswered = false;
+    showQuizQuestion();
+  }
+
+  function showQuizQuestion() {
+    const root = document.getElementById("newMiniGames");
+    if (!root || !quizFigure) return;
+    const img = root.querySelector("#quizImage");
+    if (!img) return;
+
+    img.src = imagePath(quizFigure.series, quizFigure.figure);
+    root.querySelector("#quizScore").textContent =
+      `Goede antwoorden: ${quizScore}`;
+    root.querySelector("#quizFeedback").textContent = "";
+    root.querySelector("#quizNext").style.display = "none";
+
+    const answers = shuffle([
+      quizFigure.series,
+      ...shuffle(allSeries.filter(s => s !== quizFigure.series)).slice(0,3)
+    ]);
+    const buttons = root.querySelector("#quizAnswers");
+    buttons.innerHTML = "";
+
+    answers.forEach(s => {
+      const btn = document.createElement("button");
+      btn.className = "lego-btn";
+      btn.textContent = `Serie ${s}`;
+      btn.onclick = () => answerSeries(s);
+      buttons.appendChild(btn);
+    });
+  }
+
+  function answerSeries(answer) {
+    if (quizAnswered) return;
+    quizAnswered = true;
+    const root = document.getElementById("newMiniGames");
+    if (!root) return;
+
+    const correct = answer === quizFigure.series;
+    if (correct) {
+      quizScore++;
+      addCoins(10);
+      root.querySelector("#quizFeedback").textContent =
+        "✅ Goed! Je verdient 10 munten.";
+    } else {
+      root.querySelector("#quizFeedback").textContent =
+        `❌ Helaas! Dit was Serie ${quizFigure.series}.`;
+    }
+    root.querySelector("#quizScore").textContent =
+      `Goede antwoorden: ${quizScore}`;
+    root.querySelectorAll("#quizAnswers button").forEach(b => b.disabled = true);
+    root.querySelector("#quizNext").style.display = "inline-block";
+  }
+
+  // Bestaande schermen blijven werken; alleen het minigamescherm wordt vervangen.
+  window.showScreen = function(name) {
+    if (typeof isSpinning !== "undefined" && isSpinning) return;
+
+    ["packs","collection","duplicates","inventory","specials","minigame"].forEach(s => {
+      const screen = document.getElementById(s + "Screen");
+      const nav = document.getElementById(s + "Nav");
+      if (screen) screen.classList.toggle("active", s === name);
+      if (nav) nav.classList.toggle("active", s === name);
+    });
+
+    if (name === "collection") {
+      if (typeof renderCollectionButtons === "function") renderCollectionButtons();
+      if (typeof showAlbum === "function") showAlbum();
+      renderNewAlbum();
+    }
+    if (name === "duplicates" && typeof renderDuplicates === "function") renderDuplicates();
+    if (name === "inventory" && typeof renderInventory === "function") renderInventory();
+    if (name === "specials" && typeof backToSpecials === "function") backToSpecials();
+    if (name === "minigame") buildMiniMenu();
+    if (typeof updateProgress === "function") updateProgress();
+  };
+
+  // Toon het nieuwe album wanneer de verzameling wordt geopend.
+  renderNewAlbum();
+})();()" style="display:none;margin:15px auto">🔄 Nieuw spelletje</button>
  </div>
 
  <div class="progressPanel">
