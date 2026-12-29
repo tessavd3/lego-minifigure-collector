@@ -472,7 +472,7 @@ function getCurrentImage(f){
  return imagePath(currentSeries,f);
 }
 
-/* AANGEPAST: Disney krijgt altijd een silhouet als de afbeelding niet laadt. */
+/* Disney gebruikt de eigen afbeelding als silhouet. */
 function showAlbum(){
  const album=document.getElementById("album");
  album.innerHTML="";
@@ -486,20 +486,17 @@ function showAlbum(){
   const count=getCount(currentSeries,index);
 
   const item=document.createElement("div");
-  item.className="albumFigure"+(count===0?" locked":"")+(isDisney&&count===0?" disneyLocked":"");
+  item.className="albumFigure"+(count===0?" locked":"")+
+   (isDisney&&count===0?" disneyLocked":"");
 
   const img=document.createElement("img");
   img.src=getCurrentImage(f);
   img.alt=count>0?f[0]:"Onbekend LEGO-figuur";
 
   img.onerror=function(){
-   if(isDisney&&count===0){
-    this.onerror=null;
-    const silhouette='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 150"><g fill="#000"><circle cx="60" cy="27" r="22"/><path d="M43 52 Q60 46 77 52 L82 101 L38 101 Z"/><path d="M38 57 L20 61 L12 105 L24 109 L44 76 Z"/><path d="M82 57 L100 61 L108 105 L96 109 L76 76 Z"/><path d="M39 99 L59 99 L55 145 L34 145 Z"/><path d="M61 99 L81 99 L86 145 L65 145 Z"/></g></svg>';
-    this.src="data:image/svg+xml;charset=UTF-8,"+encodeURIComponent(silhouette);
-   }else{
-    this.style.visibility="hidden";
-   }
+   this.onerror=null;
+   this.style.visibility="hidden";
+   console.error("Afbeelding niet gevonden:",getCurrentImage(f));
   };
 
   const name=document.createElement("div");
