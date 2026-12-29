@@ -936,21 +936,51 @@ function setAlbumFilter(filter){
 }
 function renderAlbumOverview(){
  let total=0,found=0;
- getAlbumSeriesEntries().forEach(entry=>entry.figures.forEach((f,i)=>{total++;if(getCount(entry.key,i)>0)found++}));
+ const entries=getAlbumSeriesEntries();
+
+ entries.forEach(entry=>{
+  entry.figures.forEach((f,i)=>{
+   total++;
+   if(getCount(entry.key,i)>0)found++;
+  });
+ });
+
  document.getElementById("albumFound").textContent=found;
  document.getElementById("albumMissing").textContent=total-found;
- document.getElementById("albumPercent").textContent=(total?Math.round(found/total*100):0)+"%";
- const list=document.getElementById("seriesProgressList");list.innerHTML="";
- getAlbumSeriesEntries().forEach(entry=>{
-  const got=entry.figures.reduce((sum,f,i)=>sum+(getCount(entry.key,i)>0?1:0),0);
-  const pct=Math.round(got/entry.figures.length*100);
-  const card=document.createElement("div");card.className="seriesProgressItem";
-  const top=document.createElement("div");top.className="seriesProgressTop";
-  const label=document.createElement("span");label.textContent=entry.label;
-  const value=document.createElement("span");value.textContent=got+"/"+entry.figures.length+" · "+pct+"%";
-  const bar=document.createElement("div");bar.className="seriesMiniBar";
-  const fill=document.createElement("div");fill.className="seriesMiniFill";fill.style.width=pct+"%";
-  bar.appendChild(fill);top.append(label,value);card.append(top,bar);list.appendChild(card);
+
+ const percent=total?Math.round(found/total*100):0;
+ document.getElementById("albumPercent").textContent=percent+"%";
+
+ const list=document.getElementById("seriesProgressList");
+ list.innerHTML="";
+
+ entries.forEach(entry=>{
+  const got=entry.figures.reduce(
+   (sum,f,i)=>sum+(getCount(entry.key,i)>0?1:0),0
+  );
+
+  const amount=entry.figures.length;
+  const pct=amount?Math.round(got/amount*100):0;
+  const complete=got===amount;
+
+  const card=document.createElement("div");
+  card.className="seriesProgressItem"+(complete?" seriesComplete":"");
+
+  card.innerHTML=`
+   <div class="seriesProgressTop">
+    <strong>${entry.label}</strong>
+    <span>${complete?"🏆":pct+"%"}</span>
+   </div>
+   <div class="seriesMiniBar">
+    <div class="seriesMiniFill" style="width:${pct}%"></div>
+   </div>
+   <div class="seriesProgressCount">
+    ${got} van ${amount} poppetjes gevonden
+   </div>
+   ${complete?'<div class="seriesCompleteText">✨ Serie compleet!</div>':""}
+  `;
+
+  list.appendChild(card);
  });
 }
 function showAlbum(){
