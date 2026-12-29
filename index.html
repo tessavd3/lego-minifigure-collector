@@ -1347,14 +1347,25 @@ let memoryMoves=0;
 
 function buildMiniMenu(){
  const screen=document.getElementById("minigameScreen");
- screen.innerHTML=`
- <h2>🎮 Minigames</h2>
- <div class="gameMenu">
-  <button onclick="startMemory()">🧠 LEGO Memory</button>
-  <button onclick="startSeriesQuiz()">🔍 Raad de Serie</button>
- </div>`;
-}
 
+ screen.innerHTML=`
+ <div style="text-align:center;padding:20px">
+  <h2>🎮 Minigames</h2>
+
+  <button id="memoryStartButton"
+   style="display:block;width:100%;padding:20px;margin:15px 0;font-size:18px;cursor:pointer">
+   🧠 LEGO Memory
+  </button>
+
+  <button id="seriesStartButton"
+   style="display:block;width:100%;padding:20px;margin:15px 0;font-size:18px;cursor:pointer">
+   🔍 Raad de Serie
+  </button>
+ </div>`;
+
+ document.getElementById("memoryStartButton").addEventListener("click",startMemory);
+ document.getElementById("seriesStartButton").addEventListener("click",startSeriesQuiz);
+}
 function getStandardGameFigures(){
  return series.flatMap((s,i)=>s.figures.map(f=>({
   name:f.name,
