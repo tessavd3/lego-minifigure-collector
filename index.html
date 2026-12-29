@@ -1339,7 +1339,139 @@ renderDuplicates();
 renderInventory();
 updateGameDailyInfo();
 startMinigame();
+let memoryCards=[];
+let memoryFirst=null;
+let memoryLocked=false;
+let memoryMatches=0;
+let memoryMoves=0;
 
+function buildMiniMenu(){
+ const screen=document.getElementById("minigameScreen");
+ screen.innerHTML=`
+ <h2>🎮 Minigames</h2>
+ <div class="gameMenu">
+  <button onclick="startMemory()">🧠 LEGO Memory</button>
+  <button onclick="startSeriesQuiz()">🔍 Raad de Serie</button>
+ </div>`;
+}
+
+function getStandardGameFigures(){
+ return series.flatMap((s,i)=>s.figures.map(f=>({
+  name:f.name,
+  image:f.image,
+  series:i+1
+ })));
+}
+
+function startMemory(){
+ const figures=getStandardGameFigures();
+ const chosen=[...figures].sort(()=>Math.random()-.5).slice(0,6);
+ memoryCards=[...chosen,...chosen].sort(()=>Math.random()-.5);
+ memoryFirst=null;
+ memoryLocked=false;
+ memoryMatches=0;
+ memoryMoves=0;
+ renderMemory();
+}
+
+function renderMemory(){
+ const screen=document.getElementById("minigameScreen");
+ screen.innerHTML=`
+ <h2>🧠 LEGO Memory</h2>
+ <p>Zoek de zes paren!</p>
+ <p>Gevonden: ${memoryMatches}/6</p>
+ <p>Zetten: ${memoryMoves}</p>
+ <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+ ${memoryCards.map((f,i)=>`
+ <button onclick="flipMemoryCard(${i})" style="min-height:110px;background:#242044;border:2px solid #ffd34e;border-radius:12px;color:white">
+ <span id="memory${i}">❓</span>
+ </button>`).join("")}
+ </div>
+ <button onclick="buildMiniMenu()">Terug</button>`;
+}
+
+function flipMemoryCard(i){
+ if(memoryLocked)return;
+ const card=memoryCards[i];
+ if(document.getElementById("memory"+i).innerHTML!=="❓")return;
+
+ document.getElementById("memory"+i).innerHTML=
+ `<img src="${card.image}" style="width:65px;height:75px;object-fit:contain"><br>${card.name}`;
+
+ if(memoryFirst===null){
+  memoryFirst=i;
+  return;
+ }
+
+ memoryMoves++;
+ const first=memoryFirst;
+ memoryFirst=null;
+
+ if(memoryCards[first].name===card.name &&
+    memoryCards[first].series===card.series){
+  memoryMatches++;
+  if(memoryMatches===6){
+   coins+=50;
+   saveGame();
+   alert("Geweldig! Alle paren gevonden. Je krijgt 50 munten!");
+  }
+  setTimeout(renderMemory,500);
+ }else{
+  memoryLocked=true;
+  setTimeout(()=>{
+   document.getElementById("memory"+first).innerHTML="❓";
+   document.getElementById("memory"+i).innerHTML="❓";
+   memoryLocked=false;
+  },1000);
+ }
+}
+
+let quizFigure=null;
+let quizScore=0;
+
+function startSeriesQuiz(){
+ quizScore=0;
+ nextSeriesQuestion();
+}
+
+function nextSeriesQuestion(){
+ const figures=getStandardGameFigures();
+ quizFigure=figures[Math.floor(Math.random()*figures.length)];
+
+ const screen=document.getElementById("minigameScreen");
+ screen.innerHTML=`
+ <h2>🔍 Raad de Serie</h2>
+ <p>Uit welke serie komt dit poppetje?</p>
+ <img src="${quizFigure.image}" style="height:150px;max-width:100%;object-fit:contain">
+ <p>Score: ${quizScore}</p>
+ <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px">
+ ${Array.from({length:10},(_,i)=>`
+ <button onclick="answerSeriesQuiz(${i+1},this)">
+ Serie ${i+1}
+ </button>`).join("")}
+ </div>
+ <button onclick="buildMiniMenu()">Terug</button>`;
+}
+
+function answerSeriesQuiz(answer,button){
+ document.querySelectorAll("#minigameScreen button").forEach(b=>b.disabled=true);
+
+ if(answer===quizFigure.series){
+  quizScore+=25;
+  coins+=25;
+  button.style.background="#238b45";
+  alert("Goed geraden! +25 munten!");
+ }else{
+  coins+=10;
+  button.style.background="#a83232";
+  alert("Helaas! Dit was Serie "+quizFigure.series+". +10 munten!");
+ }
+
+ saveGame();
+ updateProgress();
+
+ setTimeout(nextSeriesQuestion,1200);
+}
 </script>
 </body>
 </html>
