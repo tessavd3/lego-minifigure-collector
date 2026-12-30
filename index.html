@@ -503,7 +503,7 @@ function showAlbum(){
   const img=document.createElement("img");
   img.src=getCurrentImage(x.f);img.alt=x.f[0];
   img.onerror=function(){this.onerror=null;this.style.visibility="hidden"};
-  const name=document.createElement("div");name.className="figureName";name.textContent=x.count>0?x.f[0]:"???";
+  const name=document.createElement("div");name.className="figureName";name.textContent=x.f[0];
   const amount=document.createElement("div");amount.className="figureCount";amount.textContent=x.count>0?`Aantal: ${x.count}`:"Nog niet gevonden";
   item.append(img,name,amount);holder.appendChild(item);
  });
