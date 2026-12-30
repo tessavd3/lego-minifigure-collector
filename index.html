@@ -196,12 +196,16 @@ button,input{font-family:inherit}button{cursor:pointer}
 </main>
 
 <main id="duplicatesScreen" class="screen">
- <div class="sectionHeading"><h2>🔁 Mijn dubbels</h2><p>Hier staan alle extra exemplaren die je hebt verzameld.</p></div>
+ <div class="sectionHeading"><h2>🔁 Mijn dubbels</h2><p>Bekijk en verkoop je extra exemplaren.</p></div>
  <div class="panel">
   <h2>🔎 Zoek een minifiguur</h2>
   <input id="duplicateSearch" class="searchInput" type="search" placeholder="Zoek een minifiguur..." oninput="renderDuplicates()">
-  <p class="searchHint">Verkoop je extra dubbele figuren voor munten. Je houdt altijd één exemplaar.</p>
+  <p class="searchHint">Je houdt altijd één exemplaar van ieder figuurtje. Gewone dubbels leveren 50 munten per stuk op. Speciale dubbels leveren 100 munten per stuk op.</p>
   <div id="duplicateSummary" class="muted"></div>
+  <div class="albumFilters" style="margin:12px 0">
+   <button id="normalDuplicatesButton" class="albumFilter active" onclick="setDuplicateCategory('normal')">🧱 Gewone minifiguren</button>
+   <button id="specialDuplicatesButton" class="albumFilter" onclick="setDuplicateCategory('special')">🌟 Speciale minifiguren</button>
+  </div>
   <div id="duplicateList" class="duplicateGrid"></div>
  </div>
 </main>
@@ -261,116 +265,6 @@ button,input{font-family:inherit}button{cursor:pointer}
 /* =========================
    FIGURENLIJSTEN
 ========================= */
-
-const series={
-1:[["Tribal Hunter","tribal-hunter-transparant.png"],["Cheerleader","cheerleader-transparant.png"],["Caveman","caveman-transparant.png"],["Circus Clown","circus-clown-transparant.png"],["Zombie","zombie-transparant.png"],["Skater","skater-transparant.png"],["Robot","robot-transparant.png"],["Demolition Dummy","demolition-dummy-transparant.png"],["Magician","magician-transparant.png"],["Super Wrestler","super-wrestler-transparant.png"],["Nurse","nurse-transparant.png"],["Ninja","ninja-transparant.png"],["Spaceman","spaceman-transparant.png"],["Forestman","forestman-transparant.png"],["Deep Sea Diver","deep-sea-diver-transparant.png"],["Cowboy","cowboy-transparant.png"]],
-2:[["Maraca Man","maraca-man-transparant.png"],["Spartan Warrior","spartan-warrior-transparant.png"],["Circus Ringmaster","circus-ringmaster-transparant.png"],["Witch","witch-transparant.png"],["Vampire","vampire-transparant.png"],["Traffic Cop","traffic-cop-transparant.png"],["Explorer","explorer-transparant.png"],["Lifeguard","lifeguard-transparant.png"],["Mime","mime-transparant.png"],["Weightlifter","weightlifter-transparant.png"],["Pop Star","pop-star-transparant.png"],["Skier","skier-transparant.png"],["Disco Dude","disco-dude-transparant.png"],["Karate Master","karate-master-transparant.png"],["Surfer","surfer-transparant.png"],["Pharaoh","pharaoh-transparant.png"]],
-3:[["Fisherman","fisherman-transparant.png"],["Pilot","pilot-transparant.png"],["Tribal Chief","tribal-chief-transparant.png"],["Samurai Warrior","samurai-warrior-transparant.png"],["Snowboarder","snowboarder-transparant.png"],["Space Villain","space-villain-transparant.png"],["Sumo Wrestler","sumo-wrestler-transparant.png"],["Mummy","mummy-transparant.png"],["Elf","elf-transparant.png"],["Tennis Player","tennis-player-transparant.png"],["Race Car Driver","race-car-driver-transparant.png"],["Gorilla Suit Guy","gorilla-suit-guy-transparant.png"],["Space Alien","space-alien-transparant.png"],["Hula Dancer","hula-dancer-transparant.png"],["Rapper","rapper-transparant.png"],["Baseball Player","baseball-player-transparant.png"]],
-4:[["Hazmat Guy","hazmat-guy-transparant.png"],["Kimono Girl","kimono-girl-transparant.png"],["Sailor","sailor-transparant.png"],["Lawn Gnome","lawn-gnome-transparant.png"],["Punk Rocker","punk-rocker-transparant.png"],["Crazy Scientist","crazy-scientist-transparant.png"],["Werewolf","werewolf-transparant.png"],["Musketeer","musketeer-transparant.png"],["Street Skater","street-skater-transparant.png"],["Hockey Player","hockey-player-transparant.png"],["Artist","artist-transparant.png"],["Ice Skater","ice-skater-transparant.png"],["Surfer Girl","surfer-girl-transparant.png"],["Viking","viking-transparant.png"],["The Monster","the-monster-transparant.png"],["Soccer Player","soccer-player-transparant.png"]],
-5:[["Graduate","graduate-transparant.png"],["Gladiator","gladiator-transparant.png"],["Royal Guard","royal-guard-transparant.png"],["Ice Fisherman","ice-fisherman-transparant.png"],["Cave Woman","cave-woman-transparant.png"],["Lizard Man","lizard-man-transparant.png"],["Zookeeper","zookeeper-transparant.png"],["Lumberjack","lumberjack-transparant.png"],["Small Clown","small-clown-transparant.png"],["Fitness Instructor","fitness-instructor-transparant.png"],["Detective","detective-transparant.png"],["Evil Dwarf","evil-dwarf-transparant.png"],["Boxer","boxer-transparant.png"],["Egyptian Queen","egyptian-queen-transparant.png"],["Gangster","gangster-transparant.png"],["Snowboarder","snowboarder-guy-transparant.png"]],
-6:[["Classic Alien","classic-alien-transparant.png"],["Highland Battler","highland-battler-transparant.png"],["Sleepyhead","sleepyhead-transparant.png"],["Lady Liberty","lady-liberty-transparant.png"],["Bandit","bandit-transparant.png"],["Flamenco Dancer","flamenco-dancer-transparant.png"],["Clockwork Robot","clockwork-robot-transparant.png"],["Minotaur","minotaur-transparant.png"],["Leprechaun","leprechaun-transparant.png"],["Roman Soldier","roman-soldier-transparant.png"],["Surgeon","surgeon-transparant.png"],["Skater Girl","skater-girl-transparant.png"],["Intergalactic Girl","intergalactic-girl-transparant.png"],["Butcher","butcher-transparant.png"],["Mechanic","mechanic-transparant.png"],["Genie","genie-transparant.png"]],
-7:[["Swimming Champion","swimming-champion-transparant.png"],["Aztec Warrior","aztec-warrior-transparant.png"],["Bunny Suit Guy","bunny-suit-guy-transparant.png"],["Bride","bride-transparant.png"],["Ocean King","ocean-king-transparant.png"],["Bagpiper","bagpiper-transparant.png"],["Daredevil","daredevil-transparant.png"],["Galaxy Patrol","galaxy-patrol-transparant.png"],["Tennis Ace","tennis-ace-transparant.png"],["Jungle Boy","jungle-boy-transparant.png"],["Hippie","hippie-transparant.png"],["Computer Programmer","computer-programmer-transparant.png"],["Viking Woman","viking-woman-transparant.png"],["Evil Knight","evil-knight-transparant.png"],["Rocker Girl","rocker-girl-transparant.png"],["Grandma Visitor","grandma-visitor-transparant.png"]],
-8:[["Evil Robot","evil-robot-transparant.png"],["Conquistador","conquistador-transparant.png"],["Lederhosen Guy","lederhosen-guy-transparant.png"],["Cowgirl","cowgirl-transparant.png"],["Football Player","football-player-transparant.png"],["Diver","diver-transparant.png"],["Downhill Skier","downhill-skier-transparant.png"],["Businessman","businessman-transparant.png"],["Fairy","fairy-transparant.png"],["Santa","santa-transparant.png"],["Vampire Bat","vampire-bat-transparant.png"],["DJ","dj-transparant.png"],["Red Cheerleader","red-cheerleader-transparant.png"],["Actor","actor-transparant.png"],["Pirate Captain","pirate-captain-transparant.png"],["Alien Villainess","alien-villainess-transparant.png"]],
-9:[["Waiter","waiter-transparant.png"],["Cyclops","cyclops-transparant.png"],["Hollywood Starlet","hollywood-starlet-transparant.png"],["Heroic Knight","heroic-knight-transparant.png"],["Roman Emperor","roman-emperor-transparant.png"],["Policeman","policeman-transparant.png"],["Chicken Suit Guy","chicken-suit-guy-transparant.png"],["Roller Derby Girl","roller-derby-girl-transparant.png"],["Fortune Teller","fortune-teller-transparant.png"],["Judge","judge-transparant.png"],["Alien Avenger","alien-avenger-transparant.png"],["Mermaid","mermaid-transparant.png"],["Battle Mech","battle-mech-transparant.png"],["Mr. Good and Evil","mr-good-and-evil-transparant.png"],["Forest Maiden","forest-maiden-transparant.png"],["Plumber","plumber-transparant.png"]],
-10:[["Librarian","librarian-transparant.png"],["Medusa","medusa-transparant.png"],["Roman Commander","roman-commander-transparant.png"],["Warrior Woman","warrior-woman-transparant.png"],["Tomahawk Warrior","tomahawk-warrior-transparant.png"],["Skydiver","skydiver-transparant.png"],["Bumblebee Girl","bumblebee-girl-transparant.png"],["Grandpa","grandpa-transparant.png"],["Paintball Player","paintball-player-transparant.png"],["Sea Captain","sea-captain-transparant.png"],["Sad Clown","sad-clown-transparant.png"],["Revolutionary Soldier","revolutionary-soldier-transparant.png"],["Baseball Fielder","baseball-fielder-transparant.png"],["Trendsetter","trendsetter-transparant.png"],["Decorator","decorator-transparant.png"],["Motorcycle Mechanic","motorcycle-mechanic-transparant.png"],["Mr. Gold","mr-gold-transparant.png"]],
-11:[["Barbarian","barbarian-transparant.png"],["Scarecrow","scarecrow-transparant.png"],["Pretzel Girl","pretzel-girl-transparant.png"],["Evil Mech","evil-mech-transparant.png"],["Island Warrior","island-warrior-transparant.png"],["Gingerbread Man","gingerbread-man-transparant.png"],["Holiday Elf","holiday-elf-transparant.png"],["Yeti","yeti-transparant.png"],["Mountain Climber","mountain-climber-transparant.png"],["Welder","welder-transparant.png"],["Scientist","scientist-transparant.png"],["Saxophone Player","saxophone-player-transparant.png"],["Diner Waitress","diner-waitress-transparant.png"],["Grandma","grandma-transparant.png"],["Constable","constable-transparant.png"],["Lady Robot","lady-robot-transparant.png"]],
-12:[["Wizard","wizard-transparant.png"],["Hun Warrior","hun-warrior-transparant.png"],["Fairytale Princess","fairytale-princess-transparant.png"],["Video Game Guy","video-game-guy-transparant.png"],["Battle Goddess","battle-goddess-transparant.png"],["Space Miner","space-miner-transparant.png"],["Lifeguard","lifeguard-transparant.png"],["Prospector","prospector-transparant.png"],["Jester","jester-transparant.png"],["Dino Tracker","dino-tracker-transparant.png"],["Pizza Delivery guy","pizza-delivery-guy-transparant.png"],["Rock Star","rock-star-transparant.png"],["Swashbuckler","swashbuckler-transparant.png"],["Piggy Guy","piggy-guy-transparant.png"],["Genie Girl","genie-girl-transparant.png"],["Spooky Girl","spooky-girl-transparant.png"]],
-13:[["Classic King","classic-king-transparant.png"],["Sheriff","sheriff-transparant.png"],["Unicorn Girl","unicorn-girl-transparant.png"],["Snake Charmer","snake-charmer-transparant.png"],["Goblin","goblin-transparant.png"],["Paleontologist","paleontologist-transparant.png"],["Alien Trooper","alien-trooper-transparant.png"],["Egyptian Warrior","egyptian-warrior-transparant.png"],["Carpenter","carpenter-transparant.png"],["Evil Wizard","evil-wizard-transparant.png"],["Fencer","fencer-transparant.png"],["Samurai","samurai-transparant.png"],["Disco Diva","disco-diva-transparant.png"],["Hot Dog guy","hot-dog-guy-transparant.png"],["Lady Cyclops","lady-cyclops-transparant.png"],["Galaxy Trooper","galaxy-trooper-transparant.png"]],
-14:[["Werewolf","werewolf-transparant.png"],["Zombie Pirate","zombie-pirate-transparant.png"],["Monster Scientist","monster-scientist-transparant.png"],["Wacky Witch","wacky-witch-transparant.png"],["Gargoyle","gargoyle-transparant.png"],["Monster Rocker","monster-rocker-transparant.png"],["Spider Lady","spider-lady-transparant.png"],["Banshee","banshee-transparant.png"],["Spectre","spectre-transparant.png"],["Skeleton suit guy","skeleton-suit-guy-transparant.png"],["Square Foot","square-foot-transparant.png"],["Tiger Woman","tiger-woman-transparant.png"],["Zombie Cheerleader","zombie-cheerleader-transparant.png"],["Zombie Businessman","zombie-businessman-transparant.png"],["Plant Monster","plant-monster-transparant.png"],["Fly Monster","fly-monster-transparant.png"]]
-};
-
-const marvelFigures=[["Scarlet Witch","the-scarlet-witch-transparant.png"],["The Vision","the-vision-transparant.png"],["Monica Rambeau","monica-rambeau-transparant.png"],["Winter Soldier","winter-soldier-transparant.png"],["Captain America","captain-america-transparant.png"],["Loki","loki-transparant.png"],["Sylvie","sylvie-transparant.png"],["Zombie Hunter Spidey","zombie-hunter-spidey-transparant.png"],["Zombie Captain America","zombie-captain-america-transparant.png"],["Captain Carter","captain-carter-transparant.png"],["T’Challa Star-Lord","tchalla-star-lord-transparant.png"],["Gamora","gamora-transparant.png"]];
-const marvel2Figures=[["Agatha Harkness","agatha-harkness-transparant.png"],["Moon Knight","moon-knight-transparant.png"],["Mr. Knight","mr-knight-transparant.png"],["Werewolf","werewolf-transparant.png"],["She-Hulk","she-hulk-transparant.png"],["Hawkeye","hawkeye-transparant.png"],["Kate Bishop","kate-bishop-transparant.png"],["Goliath","goliath-transparant.png"],["Echo","echo-transparant.png"],["Beast","beast-transparant.png"],["Storm","storm-transparant.png"],["Wolverine","wolverine-transparant.png"]];
-const shrekFigures=[["Shrek","shrek-transparant.png"],["Fiona & Donkey","fiona-en-donkey-transparant.png"],["Big Bad Wolf","big-bad-wolf-transparant.png"],["Dragon","dragon-transparant.png"],["Fairy Godmother","fairy-godmother-transparant.png"],["Gingy","gingy-transparant.png"],["Lord Farquaad","lord-farquaad-transparant.png"],["Merlin","merlin-transparant.png"],["Pinocchio","pinocchio-transparant.png"],["Prince Charming","prince-charming-transparant.png"],["Puss in Boots","puss-in-boots-transparant.png"],["Thelonious","thelonious-transparant.png"]];
-
-const disneyFigures={
-disney1:[["Aladdin","aladdin-transparant.png"],["Alice in Wonderland","alice-in-wonderland-transparant.png"],["Ariel","ariel-transparant.png"],["Buzz Lightyear","buzz-lightyear-transparant.png"],["Captain Hook","captain-hook-transparant.png"],["Cheshire Cat","cheshire-cat-transparant.png"],["Daisy Duck","daisy-duck-transparant.png"],["Donald Duck","donald-duck-transparant.png"],["Genie","genie-transparant.png"],["Maleficent","maleficent-transparant.png"],["Mickey Mouse","mickey-mouse-transparant.png"],["Minnie Mouse","minnie-mouse-transparant.png"],["Mr. Incredible","mr-incredible-transparant.png"],["Peter Pan","peter-pan-transparant.png"],["Pizza Planet Alien","pizza-planet-alien-transparant.png"],["Stitch","stitch-transparant.png"],["Syndrome","syndrome-transparant.png"],["Ursula","ursula-transparant.png"]],
-disney2:[["Anna","anna-transparant.png"],["Chip","chip-transparant.png"],["Dale","dale-transparant.png"],["Dewey","dewey-transparant.png"],["Edna Mode","edna-mode-transparant.png"],["Elsa","elsa-transparant.png"],["Frozone","frozone-transparant.png"],["Hades","hades-transparant.png"],["Hercules","hercules-transparant.png"],["Huey","huey-transparant.png"],["Jack Skellington","jack-skellington-transparant.png"],["Jafar","jafar-transparant.png"],["Jasmine","jasmine-transparant.png"],["Louie","louie-transparant.png"],["Sally","sally-transparant.png"],["Scrooge McDuck","scrooge-mcduck-transparant.png"],["Vintage Mickey","vintage-mickey-transparant.png"],["Vintage Minnie","vintage-minnie-transparant.png"]],
-disney100:[["Aurora","aurora-transparant.png"],["Baymax","baymax-transparant.png"],["Cruella de Vil","cruella-de-vil-transparant.png"],["Dr. Facilier","dr-facilier-transparant.png"],["Ernesto de la Cruz","ernesto-de-la-cruz-transparant.png"],["Jiminy Cricket","jiminy-cricket-transparant.png"],["Miguel","miguel-transparant.png"],["Mulan","mulan-transparant.png"],["Oswald the Lucky Rabbit","oswald-the-lucky-rabbit-transparant.png"],["Pinocchio","pinocchio-transparant.png"],["Pocahontas","pocahontas-transparant.png"],["Prince John","prince-john-transparant.png"],["Queen of Hearts","queen-of-hearts-transparant.png"],["Robin Hood","robin-hood-transparant.png"],["Sorcerer's Apprentice Mickey","sorcerers-apprentice-mickey-transparant.png"],["Stitch 626","stitch-626-transparant.png"],["The Queen","the-queen-transparant.png"],["Tiana","tiana-transparant.png"]]
-};
-const simpsons1Figures=[
-["Apu Nahasapeemapetilon","apu-nahasapeemapetilon-transparant.png"],
-["Bart Simpson","bart-simpson-transparant.png"],
-["Chief Wiggum","chief-wiggum-transparant.png"],
-["Grandpa Simpson","grandpa-simpson-transparant.png"],
-["Homer Simpson","homer-simpson-transparant.png"],
-["Itchy","itchy-transparant.png"],
-["Krusty the Clown","krusty-the-clown-transparant.png"],
-["Lisa Simpson","lisa-simpson-transparant.png"],
-["Maggie Simpson","maggie-simpson-transparant.png"],
-["Marge Simpson","marge-simpson-transparant.png"],
-["Milhouse Van Houten","milhouse-van-houten-transparant.png"],
-["Mr. Burns","mr-burns-transparant.png"],
-["Ned Flanders","ned-flanders-transparant.png"],
-["Nelson Muntz","nelson-muntz-transparant.png"],
-["Ralph Wiggum","ralph-wiggum-transparant.png"],
-["Scratchy","scratchy-transparant.png"]
-];
-const simpsons2Figures=[
-["Bart Simpson","bart-simpson-transparant.png"],
-["Comic Book Guy","comic-book-guy-transparant.png"],
-["Dr. Hibbert","dr-hibbert-transparant.png"],
-["Edna Krabappel","edna-krabappel-transparant.png"],
-["Groundskeeper Willie","groundskeeper-willie-transparant.png"],
-["Hans Moleman","hans-moleman-transparant.png"],
-["Homer Simpson","homer-simpson-transparant.png"],
-["Lisa Simpson","lisa-simpson-transparant.png"],
-["Maggie Simpson","maggie-simpson-transparant.png"],
-["Marge Simpson","marge-simpson-transparant.png"],
-["Martin Prince","martin-prince-transparant.png"],
-["Milhouse Van Houten","milhouse-van-houten-transparant.png"],
-["Patty","patty-transparant.png"],
-["Professor Frink","professor-frink-transparant.png"],
-["Selma","selma-transparant.png"],
-["Waylon Smithers","waylon-smithers-transparant.png"]
-];
- 
- const batman1Figures=[
-["Arkham Asylum Joker","arkham-asylum-joker-transparant.png"],
-["Barbara Gordon","barbara-gordon-transparant.png"],
-["Calculator","calculator-transparant.png"],
-["Catman","catman-transparant.png"],
-["Clan of the Cave Batman","clan-of-the-cave-batman-transparant.png"],
-["Commissioner Gordon","commissioner-gordon-transparant.png"],
-["Dick Grayson","dick-grayson-transparant.png"],
-["Eraser","eraser-transparant.png"],
-["Fairy Batman","fairy-batman-transparant.png"],
-["Glam Metal Batman","glam-metal-batman-transparant.png"],
-["King Tut","king-tut-transparant.png"],
-["Lobster-Lovin' Batman","lobster-lovin-batman-transparant.png"],
-["March Harriet","march-harriet-transparant.png"],
-["Mime","mime-transparant.png"],
-["Nurse Harley Quinn","nurse-harley-quinn-transparant.png"],
-["Orca","orca-transparant.png"],
-["Pink Power Batgirl","pink-power-batgirl-transparant.png"],
-["Red Hood","red-hood-transparant.png"],
-["Vacation Batman","vacation-batman-transparant.png"],
-["Zodiac Master","zodiac-master-transparant.png"]
-];
-
-const batman2Figures=[
-["Apache Chief","apache-chief-transparant.png"],
-["Black Canary","black-canary-transparant.png"],
-["Black Vulcan","black-vulcan-transparant.png"],
-["Clock King","clock-king-transparant.png"],
-["Disco Alfred Pennyworth","disco-alfred-pennyworth-transparant.png"],
-["Doctor Phosphorus","doctor-phosphorus-transparant.png"],
-["General Zod","general-zod-transparant.png"],
-["Harley Quinn","harley-quinn-transparant.png"],
-["Jor-El","jor-ei-transparant.png"],
-["Killer Moth","killer-moth-transparant.png"],
-["Mermaid Batman","mermaid-batman-transparant.png"],
-["Professor Hugo Strange","professor-hugo-strange-transparant.png"],
-["Soccer Mom Batgirl","soccer-mom-batgirl-transparant.png"],
-["Swimming Pool Batman","swimming-pool-batman-transparant.png"],
-["Tropical Joker","tropical-joker-transparant.png"],
-["Vacation Alfred","vacation-alfred-transparant.png"],
-["Vacation Batgirl","vacation-batgirl-transparant.png"],
-["Vacation Robin","vacation-robin-transparant.png"],
-["Wonder Twin Jayna","wonder-twin-jayna-transparant.png"],
-["Wonder Twin Zan","wonder-twin-zan-transparant.png"]
-];
- 
 /* =========================
    OPSLAG EN SPELSTATUS
 ========================= */
@@ -394,15 +288,42 @@ function readJSON(key,fallback){
 }
 
 let collection=readJSON(STORAGE_KEY,{});
+
 const savedCoins=localStorage.getItem(COIN_KEY);
 let coins=savedCoins===null?500:Number(savedCoins);
 if(!Number.isFinite(coins))coins=500;
+
 let marvelCollection=readJSON(MARVEL_KEY,{});
 let marvel2Collection=readJSON(MARVEL2_KEY,{});
 let shrekCollection=readJSON(SHREK_KEY,{});
-let disneyCollection=readJSON(DISNEY_KEY,{disney1:{},disney2:{},disney100:{}});
+
+let disneyCollection=readJSON(DISNEY_KEY,{});
+
+if(!disneyCollection || typeof disneyCollection!=="object" || Array.isArray(disneyCollection)){
+ disneyCollection={};
+}
+
+[
+ "disney1",
+ "disney2",
+ "disney100",
+ "simpsons1",
+ "simpsons2",
+ "batman1",
+ "batman2"
+].forEach(key=>{
+ if(!disneyCollection[key] || typeof disneyCollection[key]!=="object"){
+  disneyCollection[key]={};
+ }
+});
+
 let packCount=Number(localStorage.getItem(PACK_COUNT_KEY))||0;
 let inventory=readJSON(INVENTORY_KEY,{marvel1:0,marvel2:0});
+
+if(!inventory || typeof inventory!=="object") inventory={marvel1:0,marvel2:0};
+if(typeof inventory.marvel1!=="number") inventory.marvel1=0;
+if(typeof inventory.marvel2!=="number") inventory.marvel2=0;
+
 let dailyDate=localStorage.getItem(DAILY_KEY)||"";
 let gameDailyDate=localStorage.getItem(GAME_DAILY_KEY)||"";
 
@@ -411,6 +332,7 @@ let currentPage=0;
 let albumFilter="all";
 let isSpinning=false;
 let currentSpecial=null;
+let currentDuplicateCategory="normal";
 
 function saveGame(){
  localStorage.setItem(STORAGE_KEY,JSON.stringify(collection));
@@ -424,16 +346,20 @@ function saveGame(){
  localStorage.setItem(DAILY_KEY,dailyDate);
  localStorage.setItem(GAME_DAILY_KEY,gameDailyDate);
 }
-
 function imagePath(s,f){
  const folder=s===1?"Serie 1":`serie ${s}`;
  return `Images/${folder}/${f[1]}`;
 }
+
 function marvelImagePath(f,n){
  if(n===2&&f[0]==="Moon Knight")return "/lego-minifigure-collector/Images/marvel%20serie%202/moon-knight-transparant.png";
  return `Images/marvel serie ${n}/${f[1]}`;
 }
-function shrekImagePath(f){return `Images/shrek/${f[1]}`}
+
+function shrekImagePath(f){
+ return `Images/shrek/${f[1]}`;
+}
+
 function disneyImagePath(key,f){
  const folders={
   disney1:"disney serie 1",
@@ -446,6 +372,7 @@ function disneyImagePath(key,f){
  };
  return `Images/${folders[key]}/${f[1]}`;
 }
+
 function getSpecialFigures(key){
  if(key==="marvel1")return marvelFigures;
  if(key==="marvel2")return marvel2Figures;
@@ -456,16 +383,14 @@ function getSpecialFigures(key){
  if(key==="batman2")return batman2Figures;
  return disneyFigures[key]||[];
 }
-function getSpecialFigures(key){
- if(key==="marvel1")return marvelFigures;
- if(key==="marvel2")return marvel2Figures;
- if(key==="shrek")return shrekFigures;
- if(key==="simpsons1")return simpsons1Figures;
- if(key==="simpsons2")return simpsons2Figures;
- if(key==="batman1")return batman1Figures;
- if(key==="batman2")return batman2Figures;
- return disneyFigures[key]||[];
+
+function getSpecialCollection(key){
+ if(!disneyCollection[key] || typeof disneyCollection[key]!=="object"){
+  disneyCollection[key]={};
+ }
+ return disneyCollection[key];
 }
+
 function getSpecialLabel(key){
  return {
   marvel1:"Marvel Serie 1",
@@ -480,6 +405,7 @@ function getSpecialLabel(key){
   batman2:"Batman Movie 2"
  }[key]||key;
 }
+
 /* =========================
    SCHERMEN EN NAVIGATIE
 ========================= */
@@ -487,11 +413,19 @@ function getSpecialLabel(key){
 function showScreen(name){
  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
  document.querySelectorAll(".navButton").forEach(b=>b.classList.remove("active"));
+
  const screen=document.getElementById(name+"Screen");
  const nav=document.getElementById(name+"Nav");
+
  if(screen)screen.classList.add("active");
  if(nav)nav.classList.add("active");
- if(name==="collection"){renderAlbumOverview();renderCollectionButtons();showAlbum()}
+
+ if(name==="collection"){
+  renderAlbumOverview();
+  renderCollectionButtons();
+  showAlbum();
+ }
+
  if(name==="duplicates")renderDuplicates();
  if(name==="inventory")renderInventory();
  if(name==="minigame")buildMiniMenu();
@@ -499,29 +433,53 @@ function showScreen(name){
 
 function showSpecialPack(key){
  currentSpecial=key;
+
  document.getElementById("specialMenu").style.display="none";
+
  const holder=document.getElementById("specialCards");
  holder.innerHTML="";
+
  const figures=getSpecialFigures(key);
  const count=figures.length;
+
  const card=document.createElement("div");
  card.className="specialCard selected";
+
  card.innerHTML=`
   <button class="backSpecials" onclick="backToSpecials()">← Terug naar specials</button>
   <span class="specialIcon">🌟</span>
   <h3>${getSpecialLabel(key)}</h3>
   <p>${count} figuren in deze collectie.</p>
+
   <div class="marvelStage" id="specialStage">
-   <div class="marvelBag visible" id="specialBag"><div class="bagTop"></div><div class="bagBody"><div class="bagText">SPECIAL EDITION</div></div><div class="bagBottom"></div></div>
+   <div class="marvelBag visible" id="specialBag">
+    <div class="bagTop"></div>
+    <div class="bagBody">
+     <div class="bagText">SPECIAL EDITION</div>
+    </div>
+    <div class="bagBottom"></div>
+   </div>
    <img id="specialFigure" class="marvelFigure" src="" alt="Speciale minifiguur">
   </div>
-  <div id="specialResult" class="resultText" style="color:white">Open een speciaal zakje!</div>
-  <button class="openButton" id="specialOpenButton" onclick="openSpecialPack('${key}')">✨ OPEN SPECIAAL ZAKJE · 100 🪙</button>
+
+  <div id="specialResult" class="resultText" style="color:white">
+   Open een speciaal zakje!
+  </div>
+
+  <button class="openButton" id="specialOpenButton" onclick="openSpecialPack('${key}')">
+   ✨ OPEN SPECIAAL ZAKJE · 100 🪙
+  </button>
+
   <p>Nieuw figuurtje: geen bonus · Dubbel: +50 munten</p>
-  <button class="smallButton" onclick="showScreen('collection')">Bekijk verzameling</button>
+
+  <button class="smallButton" onclick="showScreen('collection')">
+   Bekijk verzameling
+  </button>
  `;
+
  holder.appendChild(card);
 }
+
 function backToSpecials(){
  document.getElementById("specialMenu").style.display="flex";
  document.getElementById("specialCards").innerHTML="";
@@ -535,123 +493,276 @@ function backToSpecials(){
 function renderCollectionButtons(){
  const holder=document.getElementById("collectionSeriesButtons");
  holder.innerHTML="";
- Object.keys(series).forEach(n=>addSeriesButton(Number(n),`Serie ${n}`));
- ["marvel1","marvel2","disney1","disney2","disney100","shrek"].forEach(key=>addSeriesButton(key,getSpecialLabel(key)));
+
+ Object.keys(series).forEach(n=>{
+  addSeriesButton(Number(n),`Serie ${n}`);
+ });
+
+ [
+  "marvel1",
+  "marvel2",
+  "disney1",
+  "disney2",
+  "disney100",
+  "shrek",
+  "simpsons1",
+  "simpsons2",
+  "batman1",
+  "batman2"
+ ].forEach(key=>{
+  addSeriesButton(key,getSpecialLabel(key));
+ });
 }
+
 function addSeriesButton(value,label){
  const b=document.createElement("button");
+
  b.className="seriesButton"+(value===currentSeries?" active":"");
  b.textContent=label;
- b.onclick=()=>{currentSeries=value;currentPage=0;renderCollectionButtons();showAlbum()};
+
+ b.onclick=()=>{
+  currentSeries=value;
+  currentPage=0;
+  renderCollectionButtons();
+  showAlbum();
+ };
+
  document.getElementById("collectionSeriesButtons").appendChild(b);
 }
-function getCount(s,i){return Number(collection[s]?.[i]||0)}
+
+function getCount(s,i){
+ return Number(collection[s]?.[i]||0);
+}
+
 function getCurrentFigures(){
- if(typeof currentSeries==="number")return series[currentSeries]||[];
+ if(typeof currentSeries==="number"){
+  return series[currentSeries]||[];
+ }
+
  return getSpecialFigures(currentSeries);
 }
+
 function getCurrentImage(f){
- if(typeof currentSeries==="number")return imagePath(currentSeries,f);
+ if(typeof currentSeries==="number"){
+  return imagePath(currentSeries,f);
+ }
+
  if(currentSeries==="marvel1")return marvelImagePath(f,1);
  if(currentSeries==="marvel2")return marvelImagePath(f,2);
  if(currentSeries==="shrek")return shrekImagePath(f);
+
  return disneyImagePath(currentSeries,f);
 }
+
 function getAlbumSeriesEntries(){
  const entries=[];
 
- Object.keys(series).forEach(n=>entries.push({
-  key:Number(n),
-  label:`Serie ${n}`,
-  figures:series[n],
-  counts:collection[n]||{}
- }));
-
- entries.push({key:"marvel1",label:"Marvel Serie 1",figures:marvelFigures,counts:marvelCollection});
- entries.push({key:"marvel2",label:"Marvel Serie 2",figures:marvel2Figures,counts:marvel2Collection});
- entries.push({key:"shrek",label:"Shrek",figures:shrekFigures,counts:shrekCollection});
-
- Object.keys(disneyFigures).forEach(k=>entries.push({
-  key:k,
-  label:getSpecialLabel(k),
-  figures:disneyFigures[k],
-  counts:disneyCollection[k]||{}
- }));
-
- entries.push({
-  key:"simpsons1",
-  label:"The Simpsons Serie 1",
-  figures:simpsons1Figures,
-  counts:getSpecialCollection("simpsons1")
+ Object.keys(series).forEach(n=>{
+  entries.push({
+   key:Number(n),
+   label:`Serie ${n}`,
+   figures:series[n],
+   counts:collection[n]||{}
+  });
  });
 
  entries.push({
-  key:"simpsons2",
-  label:"The Simpsons Serie 2",
-  figures:simpsons2Figures,
-  counts:getSpecialCollection("simpsons2")
+  key:"marvel1",
+  label:"Marvel Serie 1",
+  figures:marvelFigures,
+  counts:marvelCollection
+ });
+
+ entries.push({
+  key:"marvel2",
+  label:"Marvel Serie 2",
+  figures:marvel2Figures,
+  counts:marvel2Collection
+ });
+
+ entries.push({
+  key:"shrek",
+  label:"Shrek",
+  figures:shrekFigures,
+  counts:shrekCollection
+ });
+
+ Object.keys(disneyFigures).forEach(k=>{
+  entries.push({
+   key:k,
+   label:getSpecialLabel(k),
+   figures:disneyFigures[k],
+   counts:getSpecialCollection(k)
+  });
+ });
+
+ [
+  "simpsons1",
+  "simpsons2",
+  "batman1",
+  "batman2"
+ ].forEach(key=>{
+  entries.push({
+   key:key,
+   label:getSpecialLabel(key),
+   figures:getSpecialFigures(key),
+   counts:getSpecialCollection(key)
+  });
  });
 
  return entries;
 }
+
 function renderAlbumOverview(){
  const entries=getAlbumSeriesEntries();
- let total=0,found=0;
- entries.forEach(e=>e.figures.forEach((f,i)=>{total++;if(Number(e.counts[i]||0)>0)found++}));
+
+ let total=0;
+ let found=0;
+
+ entries.forEach(e=>{
+  e.figures.forEach((f,i)=>{
+   total++;
+   if(Number(e.counts[i]||0)>0)found++;
+  });
+ });
+
  const missing=total-found;
  const percent=total?Math.round(found/total*100):0;
+
  document.getElementById("albumFound").textContent=found;
  document.getElementById("albumMissing").textContent=missing;
  document.getElementById("albumPercent").textContent=percent+"%";
+
  const holder=document.getElementById("seriesProgressList");
  holder.innerHTML="";
+
  entries.forEach(e=>{
   let got=0;
-  e.figures.forEach((f,i)=>{if(Number(e.counts[i]||0)>0)got++});
-  const p=Math.round(got/e.figures.length*100);
+
+  e.figures.forEach((f,i)=>{
+   if(Number(e.counts[i]||0)>0)got++;
+  });
+
+  const p=e.figures.length?Math.round(got/e.figures.length*100):0;
+
   const card=document.createElement("div");
   card.className="seriesProgressItem";
-  card.innerHTML=`<div class="seriesProgressTop"><span>${e.label}</span><span>${got}/${e.figures.length}</span></div><div class="seriesMiniBar"><div class="seriesMiniFill" style="width:${p}%"></div></div>`;
+
+  card.innerHTML=`
+   <div class="seriesProgressTop">
+    <span>${e.label}</span>
+    <span>${got}/${e.figures.length}</span>
+   </div>
+   <div class="seriesMiniBar">
+    <div class="seriesMiniFill" style="width:${p}%"></div>
+   </div>
+  `;
+
   card.title="Klik om deze serie te bekijken";
+
   card.onclick=()=>{
-   currentSeries=e.key;currentPage=0;albumFilter="all";
-   document.querySelectorAll(".albumFilter").forEach(b=>b.classList.toggle("active",b.dataset.filter==="all"));
+   currentSeries=e.key;
+   currentPage=0;
+   albumFilter="all";
+
+   document.querySelectorAll(".albumFilter").forEach(b=>{
+    b.classList.toggle("active",b.dataset.filter==="all");
+   });
+
    document.getElementById("albumSearch").value="";
-   renderCollectionButtons();showAlbum();
-   document.getElementById("album").scrollIntoView({behavior:"smooth",block:"start"});
+
+   renderCollectionButtons();
+   showAlbum();
+
+   document.getElementById("album").scrollIntoView({
+    behavior:"smooth",
+    block:"start"
+   });
   };
+
   holder.appendChild(card);
  });
 }
+
 function setAlbumFilter(filter){
- albumFilter=filter;currentPage=0;
- document.querySelectorAll(".albumFilter").forEach(b=>b.classList.toggle("active",b.dataset.filter===filter));
+ albumFilter=filter;
+ currentPage=0;
+
+ document.querySelectorAll(".albumFilter").forEach(b=>{
+  b.classList.toggle("active",b.dataset.filter===filter);
+ });
+
  showAlbum();
 }
+function getSpecialCounts(key){
+ if(key==="marvel1")return marvelCollection;
+ if(key==="marvel2")return marvel2Collection;
+ if(key==="shrek")return shrekCollection;
+ return getSpecialCollection(key);
+}
+
 function showAlbum(){
  const figures=getCurrentFigures();
  const holder=document.getElementById("album");
  const search=(document.getElementById("albumSearch")?.value||"").toLowerCase();
- let visible=figures.map((f,i)=>({f,i,count:typeof currentSeries==="number"?getCount(currentSeries,i):Number(getSpecialCollection(currentSeries)[i]||0)}));
- visible=visible.filter(x=>(albumFilter==="all"||(albumFilter==="found"?x.count>0:x.count===0))&&x.f[0].toLowerCase().includes(search));
+
+ let visible=figures.map((f,i)=>({
+  f,
+  i,
+  count:typeof currentSeries==="number"
+   ?getCount(currentSeries,i)
+   :Number(getSpecialCounts(currentSeries)[i]||0)
+ }));
+
+ visible=visible.filter(x=>
+  (albumFilter==="all"||
+   (albumFilter==="found"?x.count>0:x.count===0))&&
+  x.f[0].toLowerCase().includes(search)
+ );
+
  const pages=Math.max(1,Math.ceil(visible.length/6));
  currentPage=Math.max(0,Math.min(currentPage,pages-1));
+
  holder.innerHTML="";
+
  visible.slice(currentPage*6,currentPage*6+6).forEach(x=>{
   const item=document.createElement("div");
   item.className="albumFigure "+(x.count>0?"found":"locked");
+
   const img=document.createElement("img");
-  img.src=getCurrentImage(x.f);img.alt=x.f[0];
-  img.onerror=function(){this.onerror=null;this.style.visibility="hidden"};
-  const name=document.createElement("div");name.className="figureName";name.textContent=x.f[0];
-  const amount=document.createElement("div");amount.className="figureCount";amount.textContent=x.count>0?`Aantal: ${x.count}`:"Nog niet gevonden";
-  item.append(img,name,amount);holder.appendChild(item);
+  img.src=getCurrentImage(x.f);
+  img.alt=x.f[0];
+  img.onerror=function(){
+   this.onerror=null;
+   this.style.visibility="hidden";
+  };
+
+  const name=document.createElement("div");
+  name.className="figureName";
+  name.textContent=x.f[0];
+
+  const amount=document.createElement("div");
+  amount.className="figureCount";
+  amount.textContent=x.count>0?`Aantal: ${x.count}`:"Nog niet gevonden";
+
+  item.append(img,name,amount);
+  holder.appendChild(item);
  });
- document.getElementById("pageInfo").textContent=`Pagina ${currentPage+1} / ${pages}`;
- document.querySelector("#pageButtons button:first-child").disabled=currentPage===0;
- document.querySelector("#pageButtons button:last-child").disabled=currentPage>=pages-1;
+
+ document.getElementById("pageInfo").textContent=
+  `Pagina ${currentPage+1} / ${pages}`;
+
+ document.querySelector("#pageButtons button:first-child").disabled=
+  currentPage===0;
+
+ document.querySelector("#pageButtons button:last-child").disabled=
+  currentPage>=pages-1;
 }
-function changePage(amount){currentPage+=amount;showAlbum()}
+
+function changePage(amount){
+ currentPage+=amount;
+ showAlbum();
+}
 
 /* =========================
    MUNTEN EN DAGELIJKSE BONUS
@@ -660,53 +771,104 @@ function changePage(amount){currentPage+=amount;showAlbum()}
 function updateProgress(){
  document.getElementById("coinCount").textContent=coins;
  document.getElementById("packCounter").textContent=packCount%100;
+
  let total=0,found=0,owned=0;
- getAlbumSeriesEntries().forEach(e=>e.figures.forEach((f,i)=>{
-  total++;const c=Number(e.counts[i]||0);if(c>0)found++;owned+=c;
- }));
+
+ getAlbumSeriesEntries().forEach(e=>{
+  e.figures.forEach((f,i)=>{
+   total++;
+   const c=Number(e.counts[i]||0);
+   if(c>0)found++;
+   owned+=c;
+  });
+ });
+
  const percent=total?Math.round(found/total*100):0;
+
  document.getElementById("totalOwned").textContent=owned;
  document.getElementById("progressNumber").textContent=percent+"%";
  document.getElementById("progressFill").style.width=percent+"%";
- document.getElementById("progressDetails").textContent=`${found} van de ${total} verschillende figuren gevonden.`;
+ document.getElementById("progressDetails").textContent=
+  `${found} van de ${total} verschillende figuren gevonden.`;
+
  const a=document.getElementById("collectionProgressNumber");
  const b=document.getElementById("collectionProgressFill");
  const c=document.getElementById("collectionProgressDetails");
- if(a){a.textContent=percent+"%";b.style.width=percent+"%";c.textContent=`${found} van de ${total} verschillende figuren gevonden.`}
+
+ if(a&&b&&c){
+  a.textContent=percent+"%";
+  b.style.width=percent+"%";
+  c.textContent=`${found} van de ${total} verschillende figuren gevonden.`;
+ }
+
  renderAlbumOverview();
 }
-function todayKey(){return new Date().toLocaleDateString("en-CA")}
+
+function todayKey(){
+ return new Date().toLocaleDateString("en-CA");
+}
+
 function claimDailyBonus(){
- if(dailyDate===todayKey()){alert("Je hebt je dagelijkse bonus vandaag al opgehaald!");return}
- coins+=500;dailyDate=todayKey();saveGame();updateProgress();updateDailyBonusDisplay();
+ if(dailyDate===todayKey()){
+  alert("Je hebt je dagelijkse bonus vandaag al opgehaald!");
+  return;
+ }
+
+ coins+=500;
+ dailyDate=todayKey();
+
+ saveGame();
+ updateProgress();
+ updateDailyBonusDisplay();
+
  alert("🎉 Je hebt 500 gratis munten ontvangen!");
 }
+
 function updateDailyBonusDisplay(){
  const claimed=dailyDate===todayKey();
  const button=document.getElementById("dailyBonusButton");
+
  button.disabled=claimed;
- button.textContent=claimed?"✅ BONUS AL OPGEHAALD":"🎁 CLAIM 500 GRATIS MUNTEN";
- document.getElementById("dailyBonusInfo").textContent=claimed?"Kom morgen terug voor een nieuwe bonus!":"Je kunt deze bonus één keer per dag ophalen.";
+ button.textContent=claimed
+  ?"✅ BONUS AL OPGEHAALD"
+  :"🎁 CLAIM 500 GRATIS MUNTEN";
+
+ document.getElementById("dailyBonusInfo").textContent=claimed
+  ?"Kom morgen terug voor een nieuwe bonus!"
+  :"Je kunt deze bonus één keer per dag ophalen.";
 }
+
 function recordPaidPack(){
  packCount++;
+
  if(packCount%100===0){
   const key=packCount/100%2===1?"marvel1":"marvel2";
+
   inventory[key]=(inventory[key]||0)+1;
+
   alert(`🎉 Gefeliciteerd! Je hebt een gratis ${getSpecialLabel(key)}-pakje verdiend!`);
  }
- saveGame();updateProgress();renderInventory();
+
+ saveGame();
+ updateProgress();
+ renderInventory();
 }
+
 /* =========================
    GEWONE LEGO-PAKJES OPENEN
 ========================= */
 
 function openPack(){
  if(isSpinning)return;
- if(coins<100){alert("Je hebt niet genoeg munten!");return}
+
+ if(coins<100){
+  alert("Je hebt niet genoeg munten!");
+  return;
+ }
 
  isSpinning=true;
  coins-=100;
+
  recordPaidPack();
  saveGame();
 
@@ -730,13 +892,15 @@ function openPack(){
   const f=figures[index];
 
   const oldCount=getCount(number,index);
+
   collection[number]??={};
   collection[number][index]=oldCount+1;
 
   let message="";
+
   if(oldCount===0){
    coins+=100;
-   message=`🎉 Nieuw figuurtje! +100 munten`;
+   message="🎉 Nieuw figuurtje! +100 munten";
    result.classList.add("newResult");
   }else{
    coins+=200;
@@ -753,14 +917,18 @@ function openPack(){
 
   setTimeout(()=>{
    bag.classList.remove("visible","opening");
+
    figure.src=imagePath(number,f);
    figure.alt=f[0];
    figure.classList.add("visible");
+
    stage.classList.add("flash");
 
    result.innerHTML=`${f[0]} <small>Serie ${number} · ${message}</small>`;
+
    button.disabled=false;
    button.textContent="✨ OPEN NOG EEN ZAKJE · 100 🪙";
+
    isSpinning=false;
    updateProgress();
 
@@ -772,10 +940,12 @@ function openPack(){
 /* =========================
    SPECIALE PAKJES OPENEN
 ========================= */
-
 function openSpecialPack(key,free=false,inventoryIndex=-1){
  if(isSpinning)return;
- if(!free&&coins<100){alert("Je hebt niet genoeg munten!");return}
+ if(!free&&coins<100){
+  alert("Je hebt niet genoeg munten!");
+  return;
+ }
 
  const figures=getSpecialFigures(key);
  if(!figures.length)return;
@@ -804,7 +974,7 @@ function openSpecialPack(key,free=false,inventoryIndex=-1){
  setTimeout(()=>{
   const index=Math.floor(Math.random()*figures.length);
   const f=figures[index];
-  const counts=getSpecialCollection(key);
+  const counts=getSpecialCounts(key);
   const oldCount=Number(counts[index]||0);
 
   counts[index]=oldCount+1;
@@ -812,8 +982,8 @@ function openSpecialPack(key,free=false,inventoryIndex=-1){
   if(oldCount===0){
    result.innerHTML=`🎉 Nieuw figuurtje: ${f[0]}!<small>Je hebt deze voor het eerst gevonden.</small>`;
   }else{
-   coins+=key.startsWith("marvel")?75:100;
-   result.innerHTML=`🔁 Dubbel: ${f[0]}!<small>Je hebt extra munten ontvangen.</small>`;
+   coins+=100;
+   result.innerHTML=`🔁 Dubbel: ${f[0]}!<small>Je hebt 100 extra munten ontvangen.</small>`;
   }
 
   saveGame();
@@ -825,14 +995,18 @@ function openSpecialPack(key,free=false,inventoryIndex=-1){
 
   setTimeout(()=>{
    bag.classList.remove("visible","opening");
+
    figure.src=key==="marvel1"?marvelImagePath(f,1):
     key==="marvel2"?marvelImagePath(f,2):
     key==="shrek"?shrekImagePath(f):
     disneyImagePath(key,f);
+
    figure.alt=f[0];
    figure.classList.add("visible");
+
    button.disabled=false;
    button.textContent="✨ OPEN NOG EEN SPECIAAL ZAKJE";
+
    isSpinning=false;
    updateProgress();
   },650);
@@ -846,65 +1020,108 @@ function openSpecialPack(key,free=false,inventoryIndex=-1){
 function getDuplicateEntries(){
  const entries=[];
 
+ // Gewone LEGO-series
  Object.keys(series).forEach(n=>{
   series[n].forEach((f,i)=>{
    const count=Number(collection[n]?.[i]||0);
-   if(count>1)entries.push({
-    type:"standard",key:Number(n),index:i,figure:f,count,
-    price:100,label:`Serie ${n}`
-   });
+
+   if(count>1){
+    entries.push({
+     type:"standard",
+     category:"normal",
+     key:Number(n),
+     index:i,
+     figure:f,
+     count,
+     price:50,
+     label:`Serie ${n}`
+    });
+   }
   });
  });
 
- marvelFigures.forEach((f,i)=>{
-  const count=Number(marvelCollection[i]||0);
-  if(count>1)entries.push({
-   type:"marvel1",key:"marvel1",index:i,figure:f,count,price:75,label:"Marvel Serie 1"
-  });
- });
+ // Alle speciale collecties
+ const specialKeys=[
+  "marvel1",
+  "marvel2",
+  "shrek",
+  "disney1",
+  "disney2",
+  "disney100",
+  "simpsons1",
+  "simpsons2",
+  "batman1",
+  "batman2"
+ ];
 
- marvel2Figures.forEach((f,i)=>{
-  const count=Number(marvel2Collection[i]||0);
-  if(count>1)entries.push({
-   type:"marvel2",key:"marvel2",index:i,figure:f,count,price:75,label:"Marvel Serie 2"
-  });
- });
+ specialKeys.forEach(key=>{
+  const figures=getSpecialFigures(key);
+  const counts=getSpecialCounts(key);
 
- shrekFigures.forEach((f,i)=>{
-  const count=Number(shrekCollection[i]||0);
-  if(count>1)entries.push({
-   type:"shrek",key:"shrek",index:i,figure:f,count,price:100,label:"Shrek"
-  });
- });
+  figures.forEach((f,i)=>{
+   const count=Number(counts[i]||0);
 
- Object.keys(disneyFigures).forEach(key=>{
-  disneyFigures[key].forEach((f,i)=>{
-   const count=Number(disneyCollection[key]?.[i]||0);
-   if(count>1)entries.push({
-    type:key,key,index:i,figure:f,count,price:100,label:getSpecialLabel(key)
-   });
+   if(count>1){
+    entries.push({
+     type:"special",
+     category:"special",
+     key,
+     index:i,
+     figure:f,
+     count,
+     price:100,
+     label:getSpecialLabel(key)
+    });
+   }
   });
  });
 
  return entries;
 }
 
+function setDuplicateCategory(category){
+ currentDuplicateCategory=category;
+
+ document.getElementById("normalDuplicatesButton")
+  ?.classList.toggle("active",category==="normal");
+
+ document.getElementById("specialDuplicatesButton")
+  ?.classList.toggle("active",category==="special");
+
+ renderDuplicates();
+}
+
 function renderDuplicates(){
  const holder=document.getElementById("duplicateList");
  if(!holder)return;
+
  holder.innerHTML="";
 
  const search=(document.getElementById("duplicateSearch")?.value||"").toLowerCase();
- const entries=getDuplicateEntries().filter(e=>
+
+ const allEntries=getDuplicateEntries();
+
+ const entries=allEntries.filter(e=>
+  e.category===currentDuplicateCategory&&
   e.figure[0].toLowerCase().includes(search)
  );
 
  const total=entries.reduce((sum,e)=>sum+e.count-1,0);
- document.getElementById("duplicateSummary").textContent=
-  `${total} dubbele figuren · ${entries.length} verschillende figuren met dubbels`;
+
+ const summary=document.getElementById("duplicateSummary");
+
+ if(summary){
+  summary.textContent=
+   `${total} dubbele figuren · ${entries.length} verschillende figuren met dubbels`;
+ }
 
  if(!entries.length){
-  holder.innerHTML='<div class="emptyMessage" style="grid-column:1/-1">Je hebt momenteel geen dubbele figuren. Open meer pakjes om dubbels te verzamelen!</div>';
+  holder.innerHTML=`
+   <div class="emptyMessage" style="grid-column:1/-1">
+    Je hebt in deze categorie momenteel geen dubbele figuren.
+    Open meer pakjes om dubbels te verzamelen!
+   </div>
+  `;
   return;
  }
 
@@ -913,19 +1130,35 @@ function renderDuplicates(){
   card.className="duplicateFigure";
 
   let src="";
-  if(e.type==="standard")src=imagePath(e.key,e.figure);
-  else if(e.type==="marvel1")src=marvelImagePath(e.figure,1);
-  else if(e.type==="marvel2")src=marvelImagePath(e.figure,2);
-  else if(e.type==="shrek")src=shrekImagePath(e.figure);
-  else src=disneyImagePath(e.key,e.figure);
+
+  if(e.type==="standard"){
+   src=imagePath(e.key,e.figure);
+  }else if(e.key==="marvel1"){
+   src=marvelImagePath(e.figure,1);
+  }else if(e.key==="marvel2"){
+   src=marvelImagePath(e.figure,2);
+  }else if(e.key==="shrek"){
+   src=shrekImagePath(e.figure);
+  }else{
+   src=disneyImagePath(e.key,e.figure);
+  }
 
   const img=document.createElement("img");
-  img.src=src;img.alt=e.figure[0];
-  img.onerror=function(){this.onerror=null;this.style.visibility="hidden"};
+  img.src=src;
+  img.alt=e.figure[0];
+
+  img.onerror=function(){
+   this.onerror=null;
+   this.style.visibility="hidden";
+  };
 
   const name=document.createElement("div");
   name.className="figureName";
   name.textContent=e.figure[0];
+
+  const label=document.createElement("div");
+  label.className="figureCount";
+  label.textContent=e.label;
 
   const count=document.createElement("div");
   count.className="figureCount";
@@ -934,9 +1167,10 @@ function renderDuplicates(){
   const button=document.createElement("button");
   button.className="sellButton";
   button.textContent=`VERKOOP 1 · +${e.price} 🪙`;
+
   button.onclick=()=>sellDuplicate(e.type,e.key,e.index);
 
-  card.append(img,name,count,button);
+  card.append(img,name,label,count,button);
   holder.appendChild(card);
  });
 }
@@ -949,33 +1183,26 @@ function sellDuplicate(type,key,index){
  if(type==="standard"){
   counts=collection[key];
   figure=series[key][index];
-  price=100;
- }else if(type==="marvel1"){
-  counts=marvelCollection;
-  figure=marvelFigures[index];
-  price=75;
- }else if(type==="marvel2"){
-  counts=marvel2Collection;
-  figure=marvel2Figures[index];
-  price=75;
- }else if(type==="shrek"){
-  counts=shrekCollection;
-  figure=shrekFigures[index];
-  price=100;
+  price=50;
  }else{
-  counts=disneyCollection[key];
-  figure=disneyFigures[key][index];
+  counts=getSpecialCounts(key);
+  figure=getSpecialFigures(key)[index];
   price=100;
  }
 
  const amount=Number(counts?.[index]||0);
+
  if(amount<=1){
   alert("Je moet minimaal één exemplaar bewaren.");
   return;
  }
 
  const accepted=confirm(
-  `Dubbel verkopen?\n\n${figure[0]}\nAantal te verkopen: 1\nJe ontvangt: ${price} munten\n\nJe houdt minimaal één exemplaar.`
+  `Dubbel verkopen?\n\n`+
+  `${figure[0]}\n`+
+  `Aantal te verkopen: 1\n`+
+  `Je ontvangt: ${price} munten\n\n`+
+  `Je houdt minimaal één exemplaar.`
  );
 
  if(!accepted)return;
@@ -997,13 +1224,28 @@ function sellDuplicate(type,key,index){
 function renderInventory(){
  const holder=document.getElementById("inventoryList");
  if(!holder)return;
+
  holder.innerHTML="";
 
  let total=0;
 
- ["marvel1","marvel2"].forEach(key=>{
+ const specialKeys=[
+  "marvel1",
+  "marvel2",
+  "shrek",
+  "disney1",
+  "disney2",
+  "disney100",
+  "simpsons1",
+  "simpsons2",
+  "batman1",
+  "batman2"
+ ];
+
+ specialKeys.forEach(key=>{
   const amount=Number(inventory[key]||0);
   total+=amount;
+
   if(amount<=0)return;
 
   const card=document.createElement("div");
@@ -1011,7 +1253,7 @@ function renderInventory(){
 
   const emoji=document.createElement("div");
   emoji.className="packEmoji";
-  emoji.textContent="🦸";
+  emoji.textContent="🌟";
 
   const title=document.createElement("strong");
   title.textContent=getSpecialLabel(key);
@@ -1022,10 +1264,11 @@ function renderInventory(){
 
   const button=document.createElement("button");
   button.textContent="OPEN GRATIS";
+
   button.onclick=()=>{
    showScreen("specials");
    showSpecialPack(key);
-   openSpecialPack(key,true);
+   openSpecialPack(key,true,0);
   };
 
   card.append(emoji,title,count,button);
@@ -1036,12 +1279,21 @@ function renderInventory(){
   `${total} gratis speciale pakjes beschikbaar.`;
 
  if(total===0){
-  holder.innerHTML='<div class="emptyMessage" style="grid-column:1/-1">Je hebt nog geen gratis speciale pakjes. Bij iedere 100 betaalde pakjes ontvang je er één!</div>';
+  holder.innerHTML=`
+   <div class="emptyMessage" style="grid-column:1/-1">
+    Je hebt nog geen gratis speciale pakjes.
+    Bij iedere 100 betaalde pakjes ontvang je er één!
+   </div>
+  `;
  }
 
  const progress=packCount%100;
- document.getElementById("packProgressNumber").textContent=`${progress}/100`;
- document.getElementById("packProgressFill").style.width=progress+"%";
+
+ document.getElementById("packProgressNumber").textContent=
+  `${progress}/100`;
+
+ document.getElementById("packProgressFill").style.width=
+  progress+"%";
 }
 
 /* =========================
@@ -1053,6 +1305,7 @@ function claimGameDailyBonus(){
 
  gameDailyDate=todayKey();
  coins+=150;
+
  saveGame();
  updateProgress();
 
@@ -1070,7 +1323,9 @@ function buildMiniMenu(){
  const claimed=gameDailyDate===todayKey();
 
  document.getElementById("gameDailyInfo").textContent=
-  claimed?"✅ Je dagelijkse minigamebonus is al opgehaald.":"Je dagelijkse bonus staat nog klaar!";
+  claimed
+   ?"✅ Je dagelijkse minigamebonus is al opgehaald."
+   :"Je dagelijkse bonus staat nog klaar!";
 
  holder.innerHTML=`
   <h2>🎮 Kies een minigame</h2>
@@ -1087,6 +1342,7 @@ function buildMiniMenu(){
   <p class="muted" style="text-align:center;margin-top:18px">
    Goed antwoord: +25 munten · Fout antwoord: +10 munten
   </p>
+
   <button class="smallButton" onclick="showScreen('packs')">← Terug naar het spel</button>
  `;
 }
@@ -1104,20 +1360,28 @@ let memoryRewarded=false;
 
 function shuffleArray(array){
  const result=[...array];
+
  for(let i=result.length-1;i>0;i--){
   const j=Math.floor(Math.random()*(i+1));
   [result[i],result[j]]=[result[j],result[i]];
  }
+
  return result;
 }
 
 function getStandardGameFigures(){
  const result=[];
+
  Object.keys(series).forEach(n=>{
   series[n].forEach((f,i)=>{
-   result.push({figure:f,series:Number(n),index:i});
+   result.push({
+    figure:f,
+    series:Number(n),
+    index:i
+   });
   });
  });
+
  return result;
 }
 
@@ -1147,11 +1411,15 @@ function renderMemory(){
  holder.innerHTML=`
   <h2>🧠 Memory</h2>
   <p class="muted">Zoek de zes bij elkaar horende LEGO-figuren.</p>
+
   <p style="color:#24466f;font-weight:bold">
    Gevonden: ${memoryMatches}/6 · Beurten: ${memoryMoves}
   </p>
+
   <div class="gameGrid" id="memoryGrid"></div>
+
   <div id="memoryMessage" style="color:#24466f;text-align:center;font-weight:bold;margin:15px 0"></div>
+
   <button class="smallButton" onclick="startMemory()">🔄 Opnieuw spelen</button>
   <button class="smallButton" onclick="buildMiniMenu()">← Menu</button>
  `;
@@ -1176,6 +1444,7 @@ function renderMemory(){
   }
 
   if(isDone)button.classList.add("done");
+
   button.disabled=isDone||memoryLocked||isOpen;
   button.onclick=()=>flipMemoryCard(index);
 
@@ -1200,6 +1469,7 @@ function flipMemoryCard(index){
   if(memoryCards[first].id===memoryCards[second].id){
    memoryCards[first].done=true;
    memoryCards[second].done=true;
+
    memoryMatches++;
    memoryOpen=[];
 
@@ -1207,12 +1477,16 @@ function flipMemoryCard(index){
     if(!memoryRewarded){
      coins+=50;
      memoryRewarded=true;
+
      saveGame();
      updateProgress();
     }
+
     renderMemory();
+
     document.getElementById("memoryMessage").textContent=
      "🎉 Gewonnen! Alle paren gevonden. Je krijgt 50 munten!";
+
     return;
    }
 
@@ -1237,20 +1511,72 @@ let quizFigure=null;
 let quizScore=0;
 let quizAnswered=false;
 
+function getAllGameFigures(){
+ const result=[];
+
+ // Gewone series
+ Object.keys(series).forEach(n=>{
+  series[n].forEach((f,i)=>{
+   result.push({
+    figure:f,
+    key:Number(n),
+    label:`Serie ${n}`,
+    image:imagePath(Number(n),f)
+   });
+  });
+ });
+
+ // Speciale series
+ const specialKeys=[
+  "marvel1",
+  "marvel2",
+  "shrek",
+  "disney1",
+  "disney2",
+  "disney100",
+  "simpsons1",
+  "simpsons2",
+  "batman1",
+  "batman2"
+ ];
+
+ specialKeys.forEach(key=>{
+  getSpecialFigures(key).forEach(f=>{
+   const img=key==="marvel1"?marvelImagePath(f,1):
+    key==="marvel2"?marvelImagePath(f,2):
+    key==="shrek"?shrekImagePath(f):
+    disneyImagePath(key,f);
+
+   result.push({
+    figure:f,
+    key,
+    label:getSpecialLabel(key),
+    image:img
+   });
+  });
+ });
+
+ return result;
+}
+
 function startSeriesQuiz(){
  quizScore=0;
  nextSeriesQuestion();
 }
 
 function nextSeriesQuestion(){
- const figures=getStandardGameFigures();
+ const figures=getAllGameFigures();
+
+ if(!figures.length)return;
+
  quizFigure=figures[Math.floor(Math.random()*figures.length)];
  quizAnswered=false;
 
- const allSeries=Object.keys(series).map(Number);
+ const allLabels=[...new Set(figures.map(f=>f.label))];
+
  const choices=shuffleArray([
-  quizFigure.series,
-  ...shuffleArray(allSeries.filter(n=>n!==quizFigure.series)).slice(0,3)
+  quizFigure.label,
+  ...shuffleArray(allLabels.filter(label=>label!==quizFigure.label)).slice(0,3)
  ]);
 
  const holder=document.getElementById("minigameContent");
@@ -1260,7 +1586,7 @@ function nextSeriesQuestion(){
   <p class="muted">Bij welke LEGO-serie hoort dit figuurtje?</p>
 
   <div style="background:#e8f1ff;border-radius:15px;padding:15px;text-align:center;margin:15px 0">
-   <img src="${imagePath(quizFigure.series,quizFigure.figure)}"
+   <img src="${quizFigure.image}"
     alt="Welk figuurtje?"
     style="height:170px;max-width:100%;object-fit:contain">
    <h3 style="color:#24466f">${quizFigure.figure[0]}</h3>
@@ -1271,24 +1597,27 @@ function nextSeriesQuestion(){
   </div>
 
   <div class="quizAnswers" id="quizAnswers"></div>
+
   <div id="quizFeedback" style="text-align:center;color:#24466f;font-weight:bold;margin:15px 0"></div>
 
   <button id="quizNext" class="openButton" style="display:none" onclick="nextSeriesQuestion()">Volgende vraag →</button>
+
   <button class="smallButton" onclick="buildMiniMenu()">← Menu</button>
  `;
 
  const answers=document.getElementById("quizAnswers");
 
- choices.forEach(number=>{
+ choices.forEach(label=>{
   const button=document.createElement("button");
-  button.textContent=`Serie ${number}`;
-  button.onclick=()=>answerSeriesQuiz(number);
+  button.textContent=label;
+  button.onclick=()=>answerSeriesQuiz(label);
   answers.appendChild(button);
  });
 }
 
-function answerSeriesQuiz(number){
+function answerSeriesQuiz(label){
  if(quizAnswered)return;
+
  quizAnswered=true;
 
  const feedback=document.getElementById("quizFeedback");
@@ -1296,27 +1625,31 @@ function answerSeriesQuiz(number){
 
  buttons.forEach(button=>{
   button.disabled=true;
-  if(button.textContent===`Serie ${quizFigure.series}`){
+
+  if(button.textContent===quizFigure.label){
    button.style.background="#a7e6a2";
+  }else if(button.textContent===label){
+   button.style.background="#f2aaaa";
   }
  });
 
- if(number===quizFigure.series){
+ let bonusMessage="";
+
+ if(label===quizFigure.label){
   quizScore++;
   coins+=25;
+
   feedback.textContent="🎉 Helemaal goed! +25 munten!";
   feedback.style.color="#167a36";
- }else{
-  coins+=10;
-  feedback.textContent=`Helaas! Het juiste antwoord was Serie ${quizFigure.series}. +10 munten.`;
-  feedback.style.color="#b34444";
- }
 
- let bonusMessage="";
- if(number===quizFigure.series){
   if(claimGameDailyBonus()){
    bonusMessage=" Je hebt ook je dagelijkse bonus van 150 munten ontvangen!";
   }
+ }else{
+  coins+=10;
+
+  feedback.textContent=`Helaas! Het juiste antwoord was ${quizFigure.label}. +10 munten.`;
+  feedback.style.color="#b34444";
  }
 
  saveGame();
@@ -1325,6 +1658,7 @@ function answerSeriesQuiz(number){
  feedback.textContent+=bonusMessage;
 
  document.getElementById("quizNext").style.display="block";
+
  document.getElementById("gameDailyInfo").textContent=
   gameDailyDate===todayKey()
    ?"✅ Je dagelijkse minigamebonus is opgehaald."
