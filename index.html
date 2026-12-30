@@ -490,11 +490,39 @@ function getCurrentImage(f){
 }
 function getAlbumSeriesEntries(){
  const entries=[];
- Object.keys(series).forEach(n=>entries.push({key:Number(n),label:`Serie ${n}`,figures:series[n],counts:collection[n]||{}}));
+
+ Object.keys(series).forEach(n=>entries.push({
+  key:Number(n),
+  label:`Serie ${n}`,
+  figures:series[n],
+  counts:collection[n]||{}
+ }));
+
  entries.push({key:"marvel1",label:"Marvel Serie 1",figures:marvelFigures,counts:marvelCollection});
  entries.push({key:"marvel2",label:"Marvel Serie 2",figures:marvel2Figures,counts:marvel2Collection});
  entries.push({key:"shrek",label:"Shrek",figures:shrekFigures,counts:shrekCollection});
- Object.keys(disneyFigures).forEach(k=>entries.push({key:k,label:getSpecialLabel(k),figures:disneyFigures[k],counts:disneyCollection[k]||{}}));
+
+ Object.keys(disneyFigures).forEach(k=>entries.push({
+  key:k,
+  label:getSpecialLabel(k),
+  figures:disneyFigures[k],
+  counts:disneyCollection[k]||{}
+ }));
+
+ entries.push({
+  key:"simpsons1",
+  label:"The Simpsons Serie 1",
+  figures:simpsons1Figures,
+  counts:getSpecialCollection("simpsons1")
+ });
+
+ entries.push({
+  key:"simpsons2",
+  label:"The Simpsons Serie 2",
+  figures:simpsons2Figures,
+  counts:getSpecialCollection("simpsons2")
+ });
+
  return entries;
 }
 function renderAlbumOverview(){
