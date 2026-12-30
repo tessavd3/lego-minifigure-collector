@@ -284,7 +284,43 @@ disney1:[["Aladdin","aladdin-transparant.png"],["Alice in Wonderland","alice-in-
 disney2:[["Anna","anna-transparant.png"],["Chip","chip-transparant.png"],["Dale","dale-transparant.png"],["Dewey","dewey-transparant.png"],["Edna Mode","edna-mode-transparant.png"],["Elsa","elsa-transparant.png"],["Frozone","frozone-transparant.png"],["Hades","hades-transparant.png"],["Hercules","hercules-transparant.png"],["Huey","huey-transparant.png"],["Jack Skellington","jack-skellington-transparant.png"],["Jafar","jafar-transparant.png"],["Jasmine","jasmine-transparant.png"],["Louie","louie-transparant.png"],["Sally","sally-transparant.png"],["Scrooge McDuck","scrooge-mcduck-transparant.png"],["Vintage Mickey","vintage-mickey-transparant.png"],["Vintage Minnie","vintage-minnie-transparant.png"]],
 disney100:[["Aurora","aurora-transparant.png"],["Baymax","baymax-transparant.png"],["Cruella de Vil","cruella-de-vil-transparant.png"],["Dr. Facilier","dr-facilier-transparant.png"],["Ernesto de la Cruz","ernesto-de-la-cruz-transparant.png"],["Jiminy Cricket","jiminy-cricket-transparant.png"],["Miguel","miguel-transparant.png"],["Mulan","mulan-transparant.png"],["Oswald the Lucky Rabbit","oswald-the-lucky-rabbit-transparant.png"],["Pinocchio","pinocchio-transparant.png"],["Pocahontas","pocahontas-transparant.png"],["Prince John","prince-john-transparant.png"],["Queen of Hearts","queen-of-hearts-transparant.png"],["Robin Hood","robin-hood-transparant.png"],["Sorcerer's Apprentice Mickey","sorcerers-apprentice-mickey-transparant.png"],["Stitch 626","stitch-626-transparant.png"],["The Queen","the-queen-transparant.png"],["Tiana","tiana-transparant.png"]]
 };
-
+const simpsons1Figures=[
+["Apu Nahasapeemapetilon","apu-nahasapeemapetilon-transparant.png"],
+["Bart Simpson","bart-simpson-transparant.png"],
+["Chief Wiggum","chief-wiggum-transparant.png"],
+["Grandpa Simpson","grandpa-simpson-transparant.png"],
+["Homer Simpson","homer-simpson-transparant.png"],
+["Itchy","itchy-transparant.png"],
+["Krusty the Clown","krusty-the-clown-transparant.png"],
+["Lisa Simpson","lisa-simpson-transparant.png"],
+["Maggie Simpson","maggie-simpson-transparant.png"],
+["Marge Simpson","marge-simpson-transparant.png"],
+["Milhouse Van Houten","milhouse-van-houten-transparant.png"],
+["Mr. Burns","mr-burns-transparant.png"],
+["Ned Flanders","ned-flanders-transparant.png"],
+["Nelson Muntz","nelson-muntz-transparant.png"],
+["Ralph Wiggum","ralph-wiggum-transparant.png"],
+["Scratchy","scratchy-transparant.png"]
+];
+const simpsons2Figures=[
+["Bart Simpson","bart-simpson-transparant.png"],
+["Comic Book Guy","comic-book-guy-transparant.png"],
+["Dr. Hibbert","dr-hibbert-transparant.png"],
+["Edna Krabappel","edna-krabappel-transparant.png"],
+["Groundskeeper Willie","groundskeeper-willie-transparant.png"],
+["Hans Moleman","hans-moleman-transparant.png"],
+["Homer Simpson","homer-simpson-transparant.png"],
+["Lisa Simpson","lisa-simpson-transparant.png"],
+["Maggie Simpson","maggie-simpson-transparant.png"],
+["Marge Simpson","marge-simpson-transparant.png"],
+["Martin Prince","martin-prince-transparant.png"],
+["Milhouse Van Houten","milhouse-van-houten-transparant.png"],
+["Patty","patty-transparant.png"],
+["Professor Frink","professor-frink-transparant.png"],
+["Selma","selma-transparant.png"],
+["Waylon Smithers","waylon-smithers-transparant.png"]
+];
+ 
 /* =========================
    OPSLAG EN SPELSTATUS
 ========================= */
@@ -348,14 +384,21 @@ function marvelImagePath(f,n){
 }
 function shrekImagePath(f){return `Images/shrek/${f[1]}`}
 function disneyImagePath(key,f){
- const folders={disney1:"disney serie 1",disney2:"disney serie 2",disney100:"disney 100"};
- return `Images/${folders[key]}/${f[1]}`;
+ const folders={
+ disney1:"disney serie 1",
+ disney2:"disney serie 2",
+ disney100:"disney 100",
+ simpsons1:"Simpsons serie 1",
+ simpsons2:"Simpsons serie 2"
+};
+return `Images/${folders[key]}/${f[1]}`;
 }
-
 function getSpecialFigures(key){
  if(key==="marvel1")return marvelFigures;
  if(key==="marvel2")return marvel2Figures;
  if(key==="shrek")return shrekFigures;
+ if(key==="simpsons1")return simpsons1Figures;
+ if(key==="simpsons2")return simpsons2Figures;
  return disneyFigures[key]||[];
 }
 function getSpecialCollection(key){
