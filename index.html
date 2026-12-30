@@ -408,9 +408,17 @@ function getSpecialCollection(key){
  return disneyCollection[key]||(disneyCollection[key]={});
 }
 function getSpecialLabel(key){
- return {marvel1:"Marvel Serie 1",marvel2:"Marvel Serie 2",shrek:"Shrek",disney1:"Disney Serie 1",disney2:"Disney Serie 2",disney100:"Disney 100"}[key]||key;
+ return {
+  marvel1:"Marvel Serie 1",
+  marvel2:"Marvel Serie 2",
+  shrek:"Shrek",
+  disney1:"Disney Serie 1",
+  disney2:"Disney Serie 2",
+  disney100:"Disney 100",
+  simpsons1:"The Simpsons Serie 1",
+  simpsons2:"The Simpsons Serie 2"
+ }[key]||key;
 }
-
 /* =========================
    SCHERMEN EN NAVIGATIE
 ========================= */
