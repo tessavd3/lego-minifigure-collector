@@ -230,6 +230,10 @@ button,input{font-family:inherit}button{cursor:pointer}
   <button class="specialMenuButton" onclick="showSpecialPack('disney2')">🏰 Disney Serie 2 <small>18 nieuwe Disney-figuren</small> ›</button>
   <button class="specialMenuButton" onclick="showSpecialPack('disney100')">✨ Disney 100 <small>18 speciale Disney-figuren</small> ›</button>
   <button class="specialMenuButton" onclick="showSpecialPack('shrek')">🟢 Shrek <small>12 Shrek-personages</small> ›</button>
+  <button class="specialMenuButton" onclick="showSpecialPack('simpsons1')">📺 The Simpsons Serie 1 <small>16 Simpsons-figuren</small> ›</button>
+  <button class="specialMenuButton" onclick="showSpecialPack('simpsons2')">📺 The Simpsons Serie 2 <small>16 nieuwe Simpsons-figuren</small> ›</button>
+  <button class="specialMenuButton" onclick="showSpecialPack('batman1')">🖤 Batman Movie 1 <small>20 Batman-figuren</small> ›</button>
+  <button class="specialMenuButton" onclick="showSpecialPack('batman2')">🖤 Batman Movie 2 <small>20 nieuwe Batman-figuren</small> ›</button>
  </div>
  <div id="specialCards"></div>
 </main>
@@ -270,9 +274,9 @@ const series={
 9:[["Waiter","waiter-transparant.png"],["Cyclops","cyclops-transparant.png"],["Hollywood Starlet","hollywood-starlet-transparant.png"],["Heroic Knight","heroic-knight-transparant.png"],["Roman Emperor","roman-emperor-transparant.png"],["Policeman","policeman-transparant.png"],["Chicken Suit Guy","chicken-suit-guy-transparant.png"],["Roller Derby Girl","roller-derby-girl-transparant.png"],["Fortune Teller","fortune-teller-transparant.png"],["Judge","judge-transparant.png"],["Alien Avenger","alien-avenger-transparant.png"],["Mermaid","mermaid-transparant.png"],["Battle Mech","battle-mech-transparant.png"],["Mr. Good and Evil","mr-good-and-evil-transparant.png"],["Forest Maiden","forest-maiden-transparant.png"],["Plumber","plumber-transparant.png"]],
 10:[["Librarian","librarian-transparant.png"],["Medusa","medusa-transparant.png"],["Roman Commander","roman-commander-transparant.png"],["Warrior Woman","warrior-woman-transparant.png"],["Tomahawk Warrior","tomahawk-warrior-transparant.png"],["Skydiver","skydiver-transparant.png"],["Bumblebee Girl","bumblebee-girl-transparant.png"],["Grandpa","grandpa-transparant.png"],["Paintball Player","paintball-player-transparant.png"],["Sea Captain","sea-captain-transparant.png"],["Sad Clown","sad-clown-transparant.png"],["Revolutionary Soldier","revolutionary-soldier-transparant.png"],["Baseball Fielder","baseball-fielder-transparant.png"],["Trendsetter","trendsetter-transparant.png"],["Decorator","decorator-transparant.png"],["Motorcycle Mechanic","motorcycle-mechanic-transparant.png"],["Mr. Gold","mr-gold-transparant.png"]],
 11:[["Barbarian","barbarian-transparant.png"],["Scarecrow","scarecrow-transparant.png"],["Pretzel Girl","pretzel-girl-transparant.png"],["Evil Mech","evil-mech-transparant.png"],["Island Warrior","island-warrior-transparant.png"],["Gingerbread Man","gingerbread-man-transparant.png"],["Holiday Elf","holiday-elf-transparant.png"],["Yeti","yeti-transparant.png"],["Mountain Climber","mountain-climber-transparant.png"],["Welder","welder-transparant.png"],["Scientist","scientist-transparant.png"],["Saxophone Player","saxophone-player-transparant.png"],["Diner Waitress","diner-waitress-transparant.png"],["Grandma","grandma-transparant.png"],["Constable","constable-transparant.png"],["Lady Robot","lady-robot-transparant.png"]],
-12:[["Wizard","wizard-transparant.png"],["Hun Warrior","hun-warrior-transparant.png"],["Fairytale Princess","fairytale-princess-transparant.png"],["Video Game Guy","video-game-guy-transparant.png"],["Battle Goddess","battle-goddess-transparant.png"],["Space Miner","space-miner-transparant.png"],["Lifeguard","lifeguard-transparant.png"],["Prospector","prospector-transparant.png"],["Jester","jester-transparant.png"],["Dino Tracker","dino-tracker-transparant.png"],["Pizza Delivery guy","pizza-delivery-man-transparant.png"],["Rock Star","rock-star-transparant.png"],["Swashbuckler","swashbuckler-transparant.png"],["Piggy Guy","piggy-guy-transparant.png"],["Genie Girl","genie-girl-transparant.png"],["Spooky Girl","spooky-girl-transparant.png"]],
-13:[["Classic King","classic-king-transparant.png"],["Sheriff","sheriff-transparant.png"],["Unicorn Girl","unicorn-girl-transparant.png"],["Snake Charmer","snake-charmer-transparant.png"],["Goblin","goblin-transparant.png"],["Paleontologist","paleontologist-transparant.png"],["Alien Trooper","alien-trooper-transparant.png"],["Egyptian Warrior","egyptian-warrior-transparant.png"],["Carpenter","carpenter-transparant.png"],["Evil Wizard","evil-wizard-transparant.png"],["Fencer","fencer-transparant.png"],["Samurai","samurai-transparant.png"],["Disco Diva","disco-diva-transparant.png"],["Hot Dog guy","hot-dog-man-transparant.png"],["Lady Cyclops","lady-cyclops-transparant.png"],["Galaxy Trooper","galaxy-trooper-transparant.png"]],
-14:[["Werewolf","wolf-guy-transparant.png"],["Zombie Pirate","zombie-pirate-transparant.png"],["Monster Scientist","monster-scientist-transparant.png"],["Wacky Witch","wacky-witch-transparant.png"],["Gargoyle","gargoyle-transparant.png"],["Monster Rocker","monster-rocker-transparant.png"],["Spider Lady","spider-lady-transparant.png"],["Banshee","banshee-transparant.png"],["Spectre","specter-transparant.png"],["Skeleton suit guy","skeleton-guy-transparant.png"],["Square Foot","square-foot-transparant.png"],["Tiger Woman","tiger-woman-transparant.png"],["Zombie Cheerleader","zombie-cheerleader-transparant.png"],["Zombie Businessman","zombie-businessman-transparant.png"],["Plant Monster","plant-monster-transparant.png"],["Fly Monster","fly-monster-transparant.png"]]
+12:[["Wizard","wizard-transparant.png"],["Hun Warrior","hun-warrior-transparant.png"],["Fairytale Princess","fairytale-princess-transparant.png"],["Video Game Guy","video-game-guy-transparant.png"],["Battle Goddess","battle-goddess-transparant.png"],["Space Miner","space-miner-transparant.png"],["Lifeguard","lifeguard-transparant.png"],["Prospector","prospector-transparant.png"],["Jester","jester-transparant.png"],["Dino Tracker","dino-tracker-transparant.png"],["Pizza Delivery guy","pizza-delivery-guy-transparant.png"],["Rock Star","rock-star-transparant.png"],["Swashbuckler","swashbuckler-transparant.png"],["Piggy Guy","piggy-guy-transparant.png"],["Genie Girl","genie-girl-transparant.png"],["Spooky Girl","spooky-girl-transparant.png"]],
+13:[["Classic King","classic-king-transparant.png"],["Sheriff","sheriff-transparant.png"],["Unicorn Girl","unicorn-girl-transparant.png"],["Snake Charmer","snake-charmer-transparant.png"],["Goblin","goblin-transparant.png"],["Paleontologist","paleontologist-transparant.png"],["Alien Trooper","alien-trooper-transparant.png"],["Egyptian Warrior","egyptian-warrior-transparant.png"],["Carpenter","carpenter-transparant.png"],["Evil Wizard","evil-wizard-transparant.png"],["Fencer","fencer-transparant.png"],["Samurai","samurai-transparant.png"],["Disco Diva","disco-diva-transparant.png"],["Hot Dog guy","hot-dog-guy-transparant.png"],["Lady Cyclops","lady-cyclops-transparant.png"],["Galaxy Trooper","galaxy-trooper-transparant.png"]],
+14:[["Werewolf","werewolf-transparant.png"],["Zombie Pirate","zombie-pirate-transparant.png"],["Monster Scientist","monster-scientist-transparant.png"],["Wacky Witch","wacky-witch-transparant.png"],["Gargoyle","gargoyle-transparant.png"],["Monster Rocker","monster-rocker-transparant.png"],["Spider Lady","spider-lady-transparant.png"],["Banshee","banshee-transparant.png"],["Spectre","spectre-transparant.png"],["Skeleton suit guy","skeleton-suit-guy-transparant.png"],["Square Foot","square-foot-transparant.png"],["Tiger Woman","tiger-woman-transparant.png"],["Zombie Cheerleader","zombie-cheerleader-transparant.png"],["Zombie Businessman","zombie-businessman-transparant.png"],["Plant Monster","plant-monster-transparant.png"],["Fly Monster","fly-monster-transparant.png"]]
 };
 
 const marvelFigures=[["Scarlet Witch","the-scarlet-witch-transparant.png"],["The Vision","the-vision-transparant.png"],["Monica Rambeau","monica-rambeau-transparant.png"],["Winter Soldier","winter-soldier-transparant.png"],["Captain America","captain-america-transparant.png"],["Loki","loki-transparant.png"],["Sylvie","sylvie-transparant.png"],["Zombie Hunter Spidey","zombie-hunter-spidey-transparant.png"],["Zombie Captain America","zombie-captain-america-transparant.png"],["Captain Carter","captain-carter-transparant.png"],["T’Challa Star-Lord","tchalla-star-lord-transparant.png"],["Gamora","gamora-transparant.png"]];
@@ -321,6 +325,52 @@ const simpsons2Figures=[
 ["Waylon Smithers","waylon-smithers-transparant.png"]
 ];
  
+ const batman1Figures=[
+["Arkham Asylum Joker","arkham-asylum-joker-transparant.png"],
+["Barbara Gordon","barbara-gordon-transparant.png"],
+["Calculator","calculator-transparant.png"],
+["Catman","catman-transparant.png"],
+["Clan of the Cave Batman","clan-of-the-cave-batman-transparant.png"],
+["Commissioner Gordon","commissioner-gordon-transparant.png"],
+["Dick Grayson","dick-grayson-transparant.png"],
+["Eraser","eraser-transparant.png"],
+["Fairy Batman","fairy-batman-transparant.png"],
+["Glam Metal Batman","glam-metal-batman-transparant.png"],
+["King Tut","king-tut-transparant.png"],
+["Lobster-Lovin' Batman","lobster-lovin-batman-transparant.png"],
+["March Harriet","march-harriet-transparant.png"],
+["Mime","mime-transparant.png"],
+["Nurse Harley Quinn","nurse-harley-quinn-transparant.png"],
+["Orca","orca-transparant.png"],
+["Pink Power Batgirl","pink-power-batgirl-transparant.png"],
+["Red Hood","red-hood-transparant.png"],
+["Vacation Batman","vacation-batman-transparant.png"],
+["Zodiac Master","zodiac-master-transparant.png"]
+];
+
+const batman2Figures=[
+["Apache Chief","apache-chief-transparant.png"],
+["Black Canary","black-canary-transparant.png"],
+["Black Vulcan","black-vulcan-transparant.png"],
+["Clock King","clock-king-transparant.png"],
+["Disco Alfred Pennyworth","disco-alfred-pennyworth-transparant.png"],
+["Doctor Phosphorus","doctor-phosphorus-transparant.png"],
+["General Zod","general-zod-transparant.png"],
+["Harley Quinn","harley-quinn-transparant.png"],
+["Jor-El","jor-ei-transparant.png"],
+["Killer Moth","killer-moth-transparant.png"],
+["Mermaid Batman","mermaid-batman-transparant.png"],
+["Professor Hugo Strange","professor-hugo-strange-transparant.png"],
+["Soccer Mom Batgirl","soccer-mom-batgirl-transparant.png"],
+["Swimming Pool Batman","swimming-pool-batman-transparant.png"],
+["Tropical Joker","tropical-joker-transparant.png"],
+["Vacation Alfred","vacation-alfred-transparant.png"],
+["Vacation Batgirl","vacation-batgirl-transparant.png"],
+["Vacation Robin","vacation-robin-transparant.png"],
+["Wonder Twin Jayna","wonder-twin-jayna-transparant.png"],
+["Wonder Twin Zan","wonder-twin-zan-transparant.png"]
+];
+ 
 /* =========================
    OPSLAG EN SPELSTATUS
 ========================= */
@@ -344,7 +394,8 @@ function readJSON(key,fallback){
 }
 
 let collection=readJSON(STORAGE_KEY,{});
-let coins=Number(localStorage.getItem(COIN_KEY));
+const savedCoins=localStorage.getItem(COIN_KEY);
+let coins=savedCoins===null?500:Number(savedCoins);
 if(!Number.isFinite(coins))coins=500;
 let marvelCollection=readJSON(MARVEL_KEY,{});
 let marvel2Collection=readJSON(MARVEL2_KEY,{});
@@ -385,13 +436,15 @@ function marvelImagePath(f,n){
 function shrekImagePath(f){return `Images/shrek/${f[1]}`}
 function disneyImagePath(key,f){
  const folders={
- disney1:"disney serie 1",
- disney2:"disney serie 2",
- disney100:"disney 100",
- simpsons1:"Simpsons serie 1",
- simpsons2:"Simpsons serie 2"
-};
-return `Images/${folders[key]}/${f[1]}`;
+  disney1:"disney serie 1",
+  disney2:"disney serie 2",
+  disney100:"disney 100",
+  simpsons1:"Simpsons serie 1",
+  simpsons2:"Simpsons serie 2",
+  batman1:"Batman movie 1",
+  batman2:"Batman movie 2"
+ };
+ return `Images/${folders[key]}/${f[1]}`;
 }
 function getSpecialFigures(key){
  if(key==="marvel1")return marvelFigures;
@@ -401,11 +454,15 @@ function getSpecialFigures(key){
  if(key==="simpsons2")return simpsons2Figures;
  return disneyFigures[key]||[];
 }
-function getSpecialCollection(key){
- if(key==="marvel1")return marvelCollection;
- if(key==="marvel2")return marvel2Collection;
- if(key==="shrek")return shrekCollection;
- return disneyCollection[key]||(disneyCollection[key]={});
+function getSpecialFigures(key){
+ if(key==="marvel1")return marvelFigures;
+ if(key==="marvel2")return marvel2Figures;
+ if(key==="shrek")return shrekFigures;
+ if(key==="simpsons1")return simpsons1Figures;
+ if(key==="simpsons2")return simpsons2Figures;
+ if(key==="batman1")return batman1Figures;
+ if(key==="batman2")return batman2Figures;
+ return disneyFigures[key]||[];
 }
 function getSpecialLabel(key){
  return {
@@ -416,7 +473,9 @@ function getSpecialLabel(key){
   disney2:"Disney Serie 2",
   disney100:"Disney 100",
   simpsons1:"The Simpsons Serie 1",
-  simpsons2:"The Simpsons Serie 2"
+  simpsons2:"The Simpsons Serie 2",
+  batman1:"Batman Movie 1",
+  batman2:"Batman Movie 2"
  }[key]||key;
 }
 /* =========================
