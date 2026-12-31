@@ -1052,15 +1052,33 @@ function startSeriesQuestion(){
  const answers=document.getElementById("seriesAnswers");
  answers.innerHTML="";
 
- Object.keys(series).forEach(s=>{
-  const button=document.createElement("button");
-  button.className="gameButton";
-  button.textContent="Serie "+s;
+const choices=[currentSeriesAnswer];
 
-  button.onclick=()=>checkSeriesAnswer(Number(s));
+const otherSeries=Object.keys(series)
+ .map(Number)
+ .filter(s=>s!==currentSeriesAnswer);
 
-  answers.appendChild(button);
- });
+otherSeries.sort(()=>Math.random()-0.5);
+
+choices.push(...otherSeries.slice(0,5));
+
+choices.sort(()=>Math.random()-0.5);
+
+answers.style.display="grid";
+answers.style.gridTemplateColumns="repeat(2, 1fr)";
+answers.style.gap="10px";
+
+choices.forEach(s=>{
+ const button=document.createElement("button");
+ button.className="gameButton";
+ button.textContent="Serie "+s;
+ button.style.width="100%";
+ button.style.padding="15px 8px";
+
+ button.onclick=()=>checkSeriesAnswer(s);
+
+ answers.appendChild(button);
+});
 }
 
 function checkSeriesAnswer(answer){
