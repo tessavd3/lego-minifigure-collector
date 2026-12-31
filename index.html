@@ -171,16 +171,19 @@ button,input{font-family:inherit}button{cursor:pointer}
  </div>
 </main>
 
-<main id="specialsScreen" class="screen">
- <div class="sectionHeading"><h2>🌟 Special Editions</h2><p>Kies een collectie om het bijbehorende zakje te openen.</p></div>
- <div id="specialMenu" class="specialMenu">
+<div id="specialMenu" class="specialMenu">
   <button class="specialMenuButton" onclick="showSpecialPack('marvel1')"><span class="specialMenuIcon">🦸</span><span>Marvel Serie 1<small>12 Marvel-minifiguren verzamelen</small></span><span class="specialMenuArrow">›</span></button>
   <button class="specialMenuButton" onclick="showSpecialPack('marvel2')"><span class="specialMenuIcon">🦸‍♀️</span><span>Marvel Serie 2<small>12 nieuwe Marvel-minifiguren verzamelen</small></span><span class="specialMenuArrow">›</span></button>
   <button class="specialMenuButton" onclick="showSpecialPack('disney1')"><span class="specialMenuIcon">🏰</span><span>Disney Serie 1<small>18 Disney-figuren verzamelen</small></span><span class="specialMenuArrow">›</span></button>
   <button class="specialMenuButton" onclick="showSpecialPack('disney2')"><span class="specialMenuIcon">🏰</span><span>Disney Serie 2<small>18 nieuwe Disney-figuren verzamelen</small></span><span class="specialMenuArrow">›</span></button>
   <button class="specialMenuButton" onclick="showSpecialPack('disney100')"><span class="specialMenuIcon">✨</span><span>Disney 100<small>18 speciale Disney-figuren verzamelen</small></span><span class="specialMenuArrow">›</span></button>
   <button class="specialMenuButton" onclick="showSpecialPack('shrek')"><span class="specialMenuIcon">🟢</span><span>Shrek<small>Verzamel alle 12 Shrek-personages</small></span><span class="specialMenuArrow">›</span></button>
- </div>
+
+  <button class="specialMenuButton" onclick="showSpecialPack('batman1')"><span class="specialMenuIcon">🦇</span><span>Batman Movie 1<small>20 Batman-figuren verzamelen</small></span><span class="specialMenuArrow">›</span></button>
+  <button class="specialMenuButton" onclick="showSpecialPack('batman2')"><span class="specialMenuIcon">🦇</span><span>Batman Movie 2<small>20 nieuwe Batman-figuren verzamelen</small></span><span class="specialMenuArrow">›</span></button>
+  <button class="specialMenuButton" onclick="showSpecialPack('simpsons1')"><span class="specialMenuIcon">🍩</span><span>The Simpsons Serie 1<small>16 Simpsons-figuren verzamelen</small></span><span class="specialMenuArrow">›</span></button>
+  <button class="specialMenuButton" onclick="showSpecialPack('simpsons2')"><span class="specialMenuIcon">🍩</span><span>The Simpsons Serie 2<small>16 nieuwe Simpsons-figuren verzamelen</small></span><span class="specialMenuArrow">›</span></button>
+</div>
 
  <div id="marvel1Card" class="specialCard">
   <button class="backSpecials" onclick="backToSpecials()">← Terug naar Specials</button><span class="specialIcon">🦸</span>
@@ -209,34 +212,61 @@ button,input{font-family:inherit}button{cursor:pointer}
   <button id="disney1Button" class="openButton" onclick="openSpecialPack('disney1')">🏰 KOOP &amp; OPEN · 100 🪙</button>
  </div>
 
- <div id="disney2Card" class="specialCard">
-  <button class="backSpecials" onclick="backToSpecials()">← Terug naar Specials</button><span class="specialIcon">🏰</span>
-  <h3>Disney Serie 2</h3><p>Verzamel alle 18 Disney-figuren uit Serie 2!</p>
+ <div id="batman1Card" class="specialCard">
+  <button class="backSpecials" onclick="backToSpecials()">← Terug naar Specials</button>
+  <span class="specialIcon">🦇</span>
+  <h3>Batman Movie 1</h3>
+  <p>Verzamel alle 20 Batman-figuren!</p>
   <p><strong>Zakje: 100 munten</strong><br>Nieuw figuurtje: geen munten terug<br>Dubbel figuurtje: +50 munten · Verkoop extra dubbels: 100 munten per stuk</p>
-  <div class="marvelStage" id="disney2Stage"><div class="marvelBag" id="disney2Bag"><div class="bagTop"></div><div class="bagBody"><div class="bagText">DISNEY · SERIE 2</div></div><div class="bagBottom"></div></div><img class="marvelFigure" id="disney2Figure" src="" alt="Disney Serie 2"></div>
-  <div id="disney2Result" class="resultText">Koop een Disney Serie 2-zakje!</div>
-  <button id="disney2Button" class="openButton" onclick="openSpecialPack('disney2')">🏰 KOOP &amp; OPEN · 100 🪙</button>
- </div>
+  <div class="marvelStage" id="batman1Stage">
+    <div class="marvelBag" id="batman1Bag"><div class="bagTop"></div><div class="bagBody"><div class="bagText">BATMAN · MOVIE 1</div></div><div class="bagBottom"></div></div>
+    <img class="marvelFigure" id="batman1Figure" src="" alt="Batman Movie 1">
+  </div>
+  <div id="batman1Result" class="resultText">Koop een Batman Movie 1-zakje!</div>
+  <button id="batman1Button" class="openButton" onclick="openSpecialPack('batman1')">🦇 KOOP &amp; OPEN · 100 🪙</button>
+</div>
 
- <div id="disney100Card" class="specialCard">
-  <button class="backSpecials" onclick="backToSpecials()">← Terug naar Specials</button><span class="specialIcon">✨</span>
-  <h3>Disney 100</h3><p>Verzamel alle 18 speciale Disney 100-figuren!</p>
+<div id="batman2Card" class="specialCard">
+  <button class="backSpecials" onclick="backToSpecials()">← Terug naar Specials</button>
+  <span class="specialIcon">🦇</span>
+  <h3>Batman Movie 2</h3>
+  <p>Verzamel alle 20 Batman-figuren!</p>
   <p><strong>Zakje: 100 munten</strong><br>Nieuw figuurtje: geen munten terug<br>Dubbel figuurtje: +50 munten · Verkoop extra dubbels: 100 munten per stuk</p>
-  <div class="marvelStage" id="disney100Stage"><div class="marvelBag" id="disney100Bag"><div class="bagTop"></div><div class="bagBody"><div class="bagText">DISNEY · 100</div></div><div class="bagBottom"></div></div><img class="marvelFigure" id="disney100Figure" src="" alt="Disney 100"></div>
-  <div id="disney100Result" class="resultText">Koop een Disney 100-zakje!</div>
-  <button id="disney100Button" class="openButton" onclick="openSpecialPack('disney100')">✨ KOOP &amp; OPEN · 100 🪙</button>
- </div>
+  <div class="marvelStage" id="batman2Stage">
+    <div class="marvelBag" id="batman2Bag"><div class="bagTop"></div><div class="bagBody"><div class="bagText">BATMAN · MOVIE 2</div></div><div class="bagBottom"></div></div>
+    <img class="marvelFigure" id="batman2Figure" src="" alt="Batman Movie 2">
+  </div>
+  <div id="batman2Result" class="resultText">Koop een Batman Movie 2-zakje!</div>
+  <button id="batman2Button" class="openButton" onclick="openSpecialPack('batman2')">🦇 KOOP &amp; OPEN · 100 🪙</button>
+</div>
 
- <div id="shrekCard" class="specialCard">
-  <button class="backSpecials" onclick="backToSpecials()">← Terug naar Specials</button><span class="specialIcon">🟢</span>
-  <h3>Shrek</h3><p>Verzamel alle 12 Shrek-personages!</p>
+<div id="simpsons1Card" class="specialCard">
+  <button class="backSpecials" onclick="backToSpecials()">← Terug naar Specials</button>
+  <span class="specialIcon">🍩</span>
+  <h3>The Simpsons Serie 1</h3>
+  <p>Verzamel alle 16 Simpsons-figuren!</p>
   <p><strong>Zakje: 100 munten</strong><br>Nieuw figuurtje: geen munten terug<br>Dubbel figuurtje: +50 munten · Verkoop extra dubbels: 100 munten per stuk</p>
-  <div class="marvelStage" id="shrekStage"><div class="marvelBag" id="shrekBag"><div class="bagTop"></div><div class="bagBody"><div class="bagText">SHREK · MINIFIGURE</div></div><div class="bagBottom"></div></div><img class="marvelFigure" id="shrekFigure" src="" alt="Shrek"></div>
-  <div id="shrekResult" class="resultText">Koop een Shrek-zakje!</div>
-  <button id="shrekButton" class="openButton" onclick="openSpecialPack('shrek')">🟢 KOOP &amp; OPEN · 100 🪙</button>
- </div>
-</main>
+  <div class="marvelStage" id="simpsons1Stage">
+    <div class="marvelBag" id="simpsons1Bag"><div class="bagTop"></div><div class="bagBody"><div class="bagText">SIMPSONS · SERIE 1</div></div><div class="bagBottom"></div></div>
+    <img class="marvelFigure" id="simpsons1Figure" src="" alt="The Simpsons Serie 1">
+  </div>
+  <div id="simpsons1Result" class="resultText">Koop een Simpsons Serie 1-zakje!</div>
+  <button id="simpsons1Button" class="openButton" onclick="openSpecialPack('simpsons1')">🍩 KOOP &amp; OPEN · 100 🪙</button>
+</div>
 
+<div id="simpsons2Card" class="specialCard">
+  <button class="backSpecials" onclick="backToSpecials()">← Terug naar Specials</button>
+  <span class="specialIcon">🍩</span>
+  <h3>The Simpsons Serie 2</h3>
+  <p>Verzamel alle 16 Simpsons-figuren!</p>
+  <p><strong>Zakje: 100 munten</strong><br>Nieuw figuurtje: geen munten terug<br>Dubbel figuurtje: +50 munten · Verkoop extra dubbels: 100 munten per stuk</p>
+  <div class="marvelStage" id="simpsons2Stage">
+    <div class="marvelBag" id="simpsons2Bag"><div class="bagTop"></div><div class="bagBody"><div class="bagText">SIMPSONS · SERIE 2</div></div><div class="bagBottom"></div></div>
+    <img class="marvelFigure" id="simpsons2Figure" src="" alt="The Simpsons Serie 2">
+  </div>
+  <div id="simpsons2Result" class="resultText">Koop een Simpsons Serie 2-zakje!</div>
+  <button id="simpsons2Button" class="openButton" onclick="openSpecialPack('simpsons2')">🍩 KOOP &amp; OPEN · 100 🪙</button>
+</div>
 <!-- MINIGAME -->
 <main id="minigameScreen" class="screen">
  <div class="sectionHeading">
@@ -438,6 +468,86 @@ disney100:[
 ["Stitch 626","stitch-626-transparant.png"],
 ["The Queen","the-queen-transparant.png"],
 ["Tiana","tiana-transparant.png"]
+],
+batman1:[
+["Arkham Asylum Joker","arkham-asylum-joker-transparant.png"],
+["Barbara Gordon","barbara-gordon-transparant.png"],
+["Calculator","calculator-transparant.png"],
+["Catman","catman-transparant.png"],
+["Clan of the Cave Batman","clan-of-the-cave-batman-transparant.png"],
+["Commissioner Gordon","commissioner-gordon-transparant.png"],
+["Dick Grayson","dick-grayson-transparant.png"],
+["Eraser","eraser-transparant.png"],
+["Fairy Batman","fairy-batman-transparant.png"],
+["Glam Metal Batman","glam-metal-batman-transparant.png"],
+["King Tut","king-tut-transparant.png"],
+["Lobster-Lovin Batman","lobster-lovin-batman-transparant.png"],
+["March Harriet","march-harriet-transparant.png"],
+["Mime","mime-transparant.png"],
+["Nurse Harley Quinn","nurse-harley-quinn-transparant.png"],
+["Orca","orca-transparant.png"],
+["Pink Power Batgirl","pink-power-batgirl-transparant.png"],
+["Red Hood","red-hood-transparant.png"],
+["Vacation Batman","vacation-batman-transparant.png"],
+["Zodiac Master","zodiac-master-transparant.png"]
+],
+batman2:[
+["Apache Chief","apache-chief-transparant.png"],
+["Black Canary","black-canary-transparant.png"],
+["Black Vulcan","black-vulcan-transparant.png"],
+["Clock King","clock-king-transparant.png"],
+["Disco Alfred Pennyworth","disco-alfred-pennyworth-transparant.png"],
+["Doctor Phosphorus","doctor-phosphorus-transparant.png"],
+["General Zod","general-zod-transparant.png"],
+["Harley Quinn","harley-quinn-transparant.png"],
+["Jor-El","jor-ei-transparant.png"],
+["Killer Moth","killer-moth-transparant.png"],
+["Mermaid Batman","mermaid-batman-transparant.png"],
+["Professor Hugo Strange","professor-hugo-strange-transparant.png"],
+["Soccer Mom Batgirl","soccer-mom-batgirl-transparant.png"],
+["Swimming Pool Batman","swimming-pool-batman-transparant.png"],
+["Tropical Joker","tropical-joker-transparant.png"],
+["Vacation Alfred","vacation-alfred-transparant.png"],
+["Vacation Batgirl","vacation-batgirl-transparant.png"],
+["Vacation Robin","vacation-robin-transparant.png"],
+["Wonder Twin Jayna","wonder-twin-jayna-transparant.png"],
+["Wonder Twin Zan","wonder-twin-zan-transparant.png"]
+],
+simpsons1:[
+["Apu Nahasapeemapetilon","apu-nahasapeemapetilon-transparant.png"],
+["Bart Simpson","bart-simpson-transparant.png"],
+["Chief Wiggum","chief-wiggum-transparant.png"],
+["Grandpa Simpson","grandpa-simpson-transparant.png"],
+["Homer Simpson","homer-simpson-transparant.png"],
+["Itchy","itchy-transparant.png"],
+["Krusty the Clown","krusty-the-clown-transparant.png"],
+["Lisa Simpson","lisa-simpson-transparant.png"],
+["Maggie Simpson","maggie-simpson-transparant.png"],
+["Marge Simpson","marge-simpson-transparant.png"],
+["Milhouse Van Houten","milhouse-van-houten-transparant.png"],
+["Mr. Burns","mr-burns-transparant.png"],
+["Ned Flanders","ned-flanders-transparant.png"],
+["Nelson Muntz","nelson-muntz-transparant.png"],
+["Ralph Wiggum","ralph-wiggum-transparant.png"],
+["Scratchy","scratchy-transparant.png"]
+],
+simpsons2:[
+["Bart Simpson","bart-simpson-transparant.png"],
+["Comic Book Guy","comic-book-guy-transparant.png"],
+["Dr. Hibbert","dr-hibbert-transparant.png"],
+["Edna Krabappel","edna-krabappel-transparant.png"],
+["Groundskeeper Willie","groundskeeper-willie-transparant.png"],
+["Hans Moleman","hans-moleman-transparant.png"],
+["Homer Simpson","homer-simpson-transparant.png"],
+["Lisa Simpson","lisa-simpson-transparant.png"],
+["Maggie Simpson","maggie-simpson-transparant.png"],
+["Marge Simpson","marge-simpson-transparant.png"],
+["Martin Prince","martin-prince-transparant.png"],
+["Milhouse Van Houten","milhouse-van-houten-transparant.png"],
+["Patty","patty-transparant.png"],
+["Professor Frink","professor-frink-transparant.png"],
+["Selma","selma-transparant.png"],
+["Waylon Smithers","waylon-smithers-transparant.png"]
 ]
 };
 
@@ -525,40 +635,58 @@ function specialImagePath(key,f){
  if(key==="marvel1")return marvelImagePath(f,1);
  if(key==="marvel2")return marvelImagePath(f,2);
  if(key==="shrek")return shrekImagePath(f);
- return disneyImagePath(key,f);
+
+ const folders={
+  disney1:"disney serie 1",
+  disney2:"disney serie 2",
+  disney100:"disney 100",
+  batman1:"batman movie 1",
+  batman2:"batman movie 2",
+  simpsons1:"simpsons serie 1",
+  simpsons2:"simpsons serie 2"
+ };
+
+ return `Images/${folders[key]}/${f[1]}`;
 }
 function getSpecialLabel(key){
- return ({marvel1:"Marvel Serie 1",marvel2:"Marvel Serie 2",shrek:"Shrek",disney1:"Disney Serie 1",disney2:"Disney Serie 2",disney100:"Disney 100"})[key];
+ return ({
+  marvel1:"Marvel Serie 1",
+  marvel2:"Marvel Serie 2",
+  shrek:"Shrek",
+  disney1:"Disney Serie 1",
+  disney2:"Disney Serie 2",
+  disney100:"Disney 100",
+  batman1:"Batman Movie 1",
+  batman2:"Batman Movie 2",
+  simpsons1:"The Simpsons Serie 1",
+  simpsons2:"The Simpsons Serie 2"
+ })[key];
 }
 
-function showScreen(name){
- if(isSpinning)return;
- ["packs","collection","duplicates","inventory","specials","minigame"].forEach(s=>{
-  document.getElementById(s+"Screen").classList.toggle("active",s===name);
-  document.getElementById(s+"Nav").classList.toggle("active",s===name);
- });
- if(name==="collection"){renderCollectionButtons();showAlbum()}
- if(name==="duplicates")renderDuplicates();
- if(name==="inventory")renderInventory();
- if(name==="specials")backToSpecials();
- if(name==="minigame"){
-  updateGameDailyInfo();
-  if(gameFinished)startMinigame();
- }
- updateProgress();
-}
 function showSpecialPack(which){
  if(isSpinning)return;
  document.getElementById("specialMenu").style.display="none";
- ["marvel1","marvel2","disney1","disney2","disney100","shrek"].forEach(k=>document.getElementById(k+"Card").classList.remove("selected"));
+ [
+  "marvel1","marvel2",
+  "disney1","disney2","disney100",
+  "shrek",
+  "batman1","batman2",
+  "simpsons1","simpsons2"
+ ].forEach(k=>document.getElementById(k+"Card").classList.remove("selected"));
  document.getElementById(which+"Card").classList.add("selected");
 }
+
 function backToSpecials(){
  if(isSpinning)return;
  document.getElementById("specialMenu").style.display="flex";
- ["marvel1","marvel2","disney1","disney2","disney100","shrek"].forEach(k=>document.getElementById(k+"Card").classList.remove("selected"));
+ [
+  "marvel1","marvel2",
+  "disney1","disney2","disney100",
+  "shrek",
+  "batman1","batman2",
+  "simpsons1","simpsons2"
+ ].forEach(k=>document.getElementById(k+"Card").classList.remove("selected"));
 }
-
 function renderCollectionButtons(){
  const c=document.getElementById("collectionSeriesButtons");c.innerHTML="";
  Object.keys(series).forEach(n=>addSeriesButton(c,Number(n),"Serie "+n));
