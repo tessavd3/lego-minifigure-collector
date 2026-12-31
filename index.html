@@ -52,11 +52,25 @@ button,input{font-family:inherit}button{cursor:pointer}
 #collectionSeriesButtons{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
 .seriesButton{border:1px solid #b5cbe6;background:white;color:#24466f;padding:10px 13px;border-radius:12px;font-weight:bold}
 .seriesButton.active{background:#245c9e;color:white;border-color:#245c9e}
+.albumOverview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.albumMetric{background:#173b70;color:white;border:1px solid #416b9e;border-radius:13px;padding:12px;text-align:center;font-size:12px;font-weight:bold}
+.albumMetric strong{display:block;color:var(--gold);font-size:23px;margin-bottom:3px}
+.albumTools{display:grid;grid-template-columns:1fr;gap:8px;margin:12px 0}
+.albumFilters{display:flex;gap:7px;flex-wrap:wrap}
+.albumFilter{border:1px solid #b5cbe6;background:white;color:#24466f;padding:9px 12px;border-radius:20px;font-weight:bold;font-size:12px}
+.albumFilter.active{background:#245c9e;color:white;border-color:#245c9e}
+.seriesProgressList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}
+.seriesProgressItem{background:#edf4ff;border:1px solid #c8d9ef;border-radius:11px;padding:9px;color:#24466f;font-size:11px}
+.seriesProgressTop{display:flex;justify-content:space-between;gap:6px;font-weight:bold;margin-bottom:6px}
+.seriesMiniBar{height:7px;background:#cbd9eb;border-radius:8px;overflow:hidden}.seriesMiniFill{height:100%;background:linear-gradient(90deg,#e9a91d,#ffe98a)}
+.albumFigure.found{border:2px solid #e8b52e;box-shadow:0 0 8px #ffd34e,0 0 18px #f4c54288}
+.albumFigure.locked{border:2px solid #202b3c;background:linear-gradient(145deg,#dce5f1,#aebdd0)}
+.albumFigure.locked img{filter:brightness(0);opacity:.9}
 #album,.duplicateGrid,.inventoryGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:15px 0}
 .albumFigure,.duplicateFigure,.inventoryCard{min-width:0;min-height:155px;background:white;border:1px solid #d6e4f6;border-radius:14px;padding:8px 5px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#193a62;position:relative;text-align:center}
 .albumFigure img,.duplicateFigure img{width:100%;height:100px;object-fit:contain}
 .albumFigure.locked img{filter:brightness(0);opacity:.65}
-.albumFigure.disneyLocked .figureName{visibility:hidden}
+.albumFigure.disneyLocked .figureName{visibility:visible}
 .figureName{font-weight:bold;font-size:12px;margin-top:5px;text-align:center}
 .figureCount{color:#71829a;font-size:11px;margin-top:4px}
 .newLabel{position:absolute;top:5px;right:5px;color:white;background:#e9a91d;padding:3px 5px;border-radius:5px;font-size:9px;font-weight:bold}
@@ -81,11 +95,17 @@ button,input{font-family:inherit}button{cursor:pointer}
 .bonusButton{width:100%;border:0;border-radius:14px;padding:15px;background:linear-gradient(135deg,#d9f7a5,#8bdc76);color:#164d28;font-size:16px;font-weight:1000;box-shadow:0 4px 0 #4e9a45}
 .bonusButton:disabled{opacity:.5}
 .bonusInfo{font-size:12px;color:#c5d8f1;text-align:center;margin-top:8px}
-.bottomNav{position:fixed;bottom:0;left:0;right:0;z-index:10;background:#08172e;border-top:1px solid #345b8b;display:flex;justify-content:center;padding:7px 3px;gap:3px;box-shadow:0 -7px 22px #0005}
-.navButton{flex:1;max-width:180px;border:1px solid transparent;border-radius:12px;background:transparent;color:#a9c2e3;padding:8px 2px;font-size:10px;font-weight:bold}
-.navIcon{display:block;font-size:19px;margin-bottom:3px}.navButton.active{color:white;background:#1e4c80;border-color:#497db5}
+.bottomNav{position:fixed;bottom:0;left:0;right:0;z-index:10;background:#08172e;border-top:1px solid #345b8b;display:flex;justify-content:center;padding:7px 2px;gap:1px;box-shadow:0 -7px 22px #0005}
+.navButton{flex:1;min-width:0;max-width:180px;border:1px solid transparent;border-radius:12px;background:transparent;color:#a9c2e3;padding:8px 1px;font-size:9px;font-weight:bold}
+.navIcon{display:block;font-size:18px;margin-bottom:3px}.navButton.active{color:white;background:#1e4c80;border-color:#497db5}
 .sellButton{margin-top:9px;border:0;border-radius:9px;padding:10px 7px;background:linear-gradient(135deg,#ffe477,#ffb91d);color:#583800;font-size:10px;font-weight:1000;width:100%}
-@media(max-width:480px){.logo{font-size:20px}#figureStage,.marvelStage{height:285px}#mainFigure,.marvelFigure{max-height:235px}.panel{padding:12px}#album,.duplicateGrid,.inventoryGrid{gap:7px}.albumFigure,.duplicateFigure,.inventoryCard{min-height:130px}.albumFigure img,.duplicateFigure img{height:83px}.figureName{font-size:11px}.navButton{font-size:9px}}
+#minigameScreen .panel{color:#18365e}
+#gameFigureImage{max-width:90%;max-height:230px;object-fit:contain;filter:brightness(0);transition:filter .2s}
+#gameAnswer{text-align:center}
+#gameAttempts{font-size:22px;letter-spacing:5px;color:#24466f;margin:12px}
+#gameFigureStage{height:260px;background:radial-gradient(ellipse at center,#fff,#d7eaff 55%,#8bb9e8);border-radius:18px;display:flex;align-items:center;justify-content:center;margin:15px 0;border:3px solid white;overflow:hidden}
+#gameResult{color:#1d416c}
+@media(max-width:480px){.logo{font-size:20px}#figureStage,.marvelStage{height:285px}#mainFigure,.marvelFigure{max-height:235px}.panel{padding:12px}#album,.duplicateGrid,.inventoryGrid{gap:7px}.albumFigure,.duplicateFigure,.inventoryCard{min-height:130px}.albumFigure img,.duplicateFigure img{height:83px}.figureName{font-size:11px}.navButton{font-size:8px;padding:7px 0}.navIcon{font-size:17px}}
 </style>
 </head>
 <body>
@@ -129,8 +149,25 @@ button,input{font-family:inherit}button{cursor:pointer}
 <main id="collectionScreen" class="screen">
  <div class="sectionHeading"><h2>🏆 Mijn verzameling</h2><p>Bekijk je gevonden figuren en dubbele exemplaren.</p></div>
  <div class="panel">
-  <h2>📚 Verzamelalbum</h2><div id="collectionSeriesButtons"></div><div id="album"></div>
+  <h2>📚 Verzamelalbum</h2>
+  <div class="albumOverview">
+   <div class="albumMetric"><strong id="albumFound">0</strong>Gevonden</div>
+   <div class="albumMetric"><strong id="albumMissing">0</strong>Ontbrekend</div>
+   <div class="albumMetric"><strong id="albumPercent">0%</strong>Voltooid</div>
+  </div>
+  <div id="collectionSeriesButtons"></div>
+  <div class="albumTools">
+   <input id="albumSearch" class="searchInput" type="search" placeholder="🔎 Zoek een figuur..." oninput="currentPage=0;showAlbum()">
+   <div class="albumFilters">
+    <button class="albumFilter active" data-filter="all" onclick="setAlbumFilter('all')">Alles</button>
+    <button class="albumFilter" data-filter="found" onclick="setAlbumFilter('found')">Verzameld</button>
+    <button class="albumFilter" data-filter="missing" onclick="setAlbumFilter('missing')">Nog te verzamelen</button>
+   </div>
+  </div>
+  <div id="album"></div>
   <div id="pageButtons"><button class="smallButton" onclick="changePage(-1)">←</button><span id="pageInfo"></span><button class="smallButton" onclick="changePage(1)">→</button></div>
+  <h3 style="color:#24466f;margin:20px 0 8px">📊 Voortgang per serie</h3>
+  <div id="seriesProgressList" class="seriesProgressList"></div>
  </div>
  <div class="progressPanel">
   <div class="progressTop"><span>⭐ TOTALE VOORTGANG</span><span id="collectionProgressNumber" class="progressNumber">0%</span></div>
@@ -231,12 +268,49 @@ button,input{font-family:inherit}button{cursor:pointer}
  </div>
 </main>
 
+<!-- MINIGAME -->
+<main id="minigameScreen" class="screen">
+ <div class="sectionHeading">
+  <h2>🎮 Minigame</h2>
+  <p>Herken het LEGO-silhouet en verdien extra munten!</p>
+ </div>
+
+ <div class="panel">
+  <h2>🕵️ Raad de minifiguur</h2>
+  <p class="muted">Welk LEGO-poppetje zie je? Je krijgt drie pogingen. Hoe sneller je het raadt, hoe meer munten je verdient!</p>
+
+  <div id="gameFigureStage">
+   <img id="gameFigureImage" src="" alt="Raad het LEGO-figuurtje">
+  </div>
+
+  <div id="gameAttempts">❤️ ❤️ ❤️</div>
+
+  <input id="gameAnswer" class="searchInput" type="text" placeholder="Typ de naam van het figuurtje..." autocomplete="off">
+
+  <button class="openButton" id="gameGuessButton" onclick="guessFigure()">🔍 RAAD!</button>
+
+  <div id="gameResult" class="resultText">Welk figuurtje herken jij?</div>
+
+  <button class="smallButton" id="newGameButton" onclick="startMinigame()" style="display:none;margin:15px auto">🔄 Nieuw spelletje</button>
+ </div>
+
+ <div class="progressPanel">
+  <div class="progressTop">
+   <span>🌟 DAGELIJKSE UITDAGING</span>
+   <span style="color:var(--gold)">+150 🪙</span>
+  </div>
+  <p class="progressDetails">Raad vandaag minstens één figuurtje goed en ontvang een extra bonus van 150 munten. Dit kan één keer per dag!</p>
+  <div id="gameDailyInfo" class="progressDetails"></div>
+ </div>
+</main>
+
 <nav class="bottomNav">
  <button id="packsNav" class="navButton active" onclick="showScreen('packs')"><span class="navIcon">🎁</span>Packs</button>
- <button id="collectionNav" class="navButton" onclick="showScreen('collection')"><span class="navIcon">🏆</span>Collectie</button>
+ <button id="collectionNav" class="navButton" onclick="showScreen('collection')"><span class="navIcon">🏆</span>Verzameling</button>
  <button id="duplicatesNav" class="navButton" onclick="showScreen('duplicates')"><span class="navIcon">🔁</span>Dubbels</button>
- <button id="inventoryNav" class="navButton" onclick="showScreen('inventory')"><span class="navIcon">🎁</span>Bewaren</button>
+ <button id="inventoryNav" class="navButton" onclick="showScreen('inventory')"><span class="navIcon">🎁</span>Verzamelpacks</button>
  <button id="specialsNav" class="navButton" onclick="showScreen('specials')"><span class="navIcon">🌟</span>Specials</button>
+ <button id="minigameNav" class="navButton" onclick="showScreen('minigame')"><span class="navIcon">🎮</span>Minigame</button>
 </nav>
 
 <script>
@@ -335,6 +409,7 @@ const DISNEY_KEY="legoDisneyCollectionsV1";
 const PACK_COUNT_KEY="legoCollectorPackCountV1";
 const INVENTORY_KEY="legoCollectorSpecialPacksV1";
 const DAILY_KEY="legoCollectorDailyBonusV1";
+const GAME_DAILY_KEY="legoMinigameDailyBonusV1";
 
 let collection={},marvelCollection={},marvel2Collection={},shrekCollection={},disneyCollection={disney1:{},disney2:{},disney100:{}},coins=500;
 let packCount=0,specialInventory=[],lastBonusDate="";
@@ -360,6 +435,7 @@ try{
 }
 
 let currentSeries=1,currentPage=0,isSpinning=false;
+let albumFilter="all";
 const figuresPerPage=6;
 
 function saveGame(){
@@ -380,10 +456,16 @@ function marvelImagePath(f,number){
  return `Images/marvel serie ${number}/${f[1]}`;
 }
 function shrekImagePath(f){return `Images/shrek/${f[1]}`}
+
 function disneyImagePath(key,f){
- const folders={disney1:"Disney serie 1",disney2:"Disney serie 2",disney100:"Disney 100"};
+ const folders={
+  disney1:"disney serie 1",
+  disney2:"disney serie 2",
+  disney100:"disney 100"
+ };
  return `Images/${folders[key]}/${f[1]}`;
 }
+
 function getMarvelFigures(number){return number===1?marvelFigures:marvel2Figures}
 function getMarvelCollection(number){return number===1?marvelCollection:marvel2Collection}
 
@@ -411,7 +493,7 @@ function getSpecialLabel(key){
 
 function showScreen(name){
  if(isSpinning)return;
- ["packs","collection","duplicates","inventory","specials"].forEach(s=>{
+ ["packs","collection","duplicates","inventory","specials","minigame"].forEach(s=>{
   document.getElementById(s+"Screen").classList.toggle("active",s===name);
   document.getElementById(s+"Nav").classList.toggle("active",s===name);
  });
@@ -419,6 +501,10 @@ function showScreen(name){
  if(name==="duplicates")renderDuplicates();
  if(name==="inventory")renderInventory();
  if(name==="specials")backToSpecials();
+ if(name==="minigame"){
+  updateGameDailyInfo();
+  if(gameFinished)startMinigame();
+ }
  updateProgress();
 }
 function showSpecialPack(which){
@@ -472,54 +558,62 @@ function getCurrentImage(f){
  return imagePath(currentSeries,f);
 }
 
-/* Disney gebruikt de eigen afbeelding als silhouet. */
-function showAlbum(){
- const album=document.getElementById("album");
- album.innerHTML="";
-
- const figures=getCurrentFigures();
- const start=currentPage*figuresPerPage;
- const isDisney=Boolean(disneyFigures[currentSeries]);
-
- figures.slice(start,start+figuresPerPage).forEach((f,j)=>{
-  const index=start+j;
-  const count=getCount(currentSeries,index);
-
-  const item=document.createElement("div");
-  item.className="albumFigure"+(count===0?" locked":"")+
-   (isDisney&&count===0?" disneyLocked":"");
-
-  const img=document.createElement("img");
-  img.src=getCurrentImage(f);
-  img.alt=count>0?f[0]:"Onbekend LEGO-figuur";
-
-  img.onerror=function(){
-   this.onerror=null;
-   this.style.visibility="hidden";
-   console.error("Afbeelding niet gevonden:",getCurrentImage(f));
-  };
-
-  const name=document.createElement("div");
-  name.className="figureName";
-  name.textContent=f[0];
-
-  const amount=document.createElement("div");
-  amount.className="figureCount";
-  amount.textContent=count===0?"Nog niet gevonden":"Aantal: "+count;
-
-  if(count>0){
-   const label=document.createElement("span");
-   label.className="newLabel";
-   label.textContent="GEVONDEN";
-   item.appendChild(label);
-  }
-
-  item.append(img,name,amount);
-  album.appendChild(item);
+function getAlbumSeriesEntries(){
+ const entries=[];
+ Object.keys(series).forEach(n=>entries.push({key:Number(n),label:"Serie "+n,figures:series[n]}));
+ ["marvel1","marvel2","shrek","disney1","disney2","disney100"].forEach(key=>entries.push({key,label:getSpecialLabel(key),figures:getSpecialFigures(key)}));
+ return entries;
+}
+function setAlbumFilter(filter){
+ albumFilter=filter;currentPage=0;
+ document.querySelectorAll(".albumFilter").forEach(b=>b.classList.toggle("active",b.dataset.filter===filter));
+ showAlbum();
+}
+function renderAlbumOverview(){
+ let total=0,found=0;
+ getAlbumSeriesEntries().forEach(entry=>entry.figures.forEach((f,i)=>{total++;if(getCount(entry.key,i)>0)found++}));
+ document.getElementById("albumFound").textContent=found;
+ document.getElementById("albumMissing").textContent=total-found;
+ document.getElementById("albumPercent").textContent=(total?Math.round(found/total*100):0)+"%";
+ const list=document.getElementById("seriesProgressList");list.innerHTML="";
+ getAlbumSeriesEntries().forEach(entry=>{
+  const got=entry.figures.reduce((sum,f,i)=>sum+(getCount(entry.key,i)>0?1:0),0);
+  const pct=Math.round(got/entry.figures.length*100);
+  const card=document.createElement("div");card.className="seriesProgressItem";
+  const top=document.createElement("div");top.className="seriesProgressTop";
+  const label=document.createElement("span");label.textContent=entry.label;
+  const value=document.createElement("span");value.textContent=got+"/"+entry.figures.length+" · "+pct+"%";
+  const bar=document.createElement("div");bar.className="seriesMiniBar";
+  const fill=document.createElement("div");fill.className="seriesMiniFill";fill.style.width=pct+"%";
+  bar.appendChild(fill);top.append(label,value);card.append(top,bar);list.appendChild(card);
  });
-
- document.getElementById("pageInfo").textContent=
-  `Pagina ${currentPage+1} van ${Math.ceil(figures.length/figuresPerPage)}`;
+}
+function showAlbum(){
+ const album=document.getElementById("album");album.innerHTML="";
+ const figures=getCurrentFigures();
+ const q=(document.getElementById("albumSearch")?.value||"").trim().toLowerCase();
+ const filtered=figures.map((f,i)=>({figure:f,index:i,count:getCount(currentSeries,i)})).filter(x=>{
+  const matchesName=x.figure[0].toLowerCase().includes(q);
+  const matchesFilter=albumFilter==="all"||(albumFilter==="found"?x.count>0:x.count===0);
+  return matchesName&&matchesFilter;
+ });
+ const pages=Math.max(1,Math.ceil(filtered.length/figuresPerPage));
+ currentPage=Math.max(0,Math.min(currentPage,pages-1));
+ filtered.slice(currentPage*figuresPerPage,(currentPage+1)*figuresPerPage).forEach(x=>{
+  const f=x.figure,index=x.index,count=x.count;
+  const item=document.createElement("div");item.className="albumFigure "+(count>0?"found":"locked");
+  const img=document.createElement("img");img.src=getCurrentImage(f);img.alt=f[0];
+  img.onerror=function(){this.onerror=null;this.style.visibility="hidden";};
+  const name=document.createElement("div");name.className="figureName";name.textContent=f[0];
+  const amount=document.createElement("div");amount.className="figureCount";amount.textContent=count===0?"Nog te verzamelen":"Aantal: "+count;
+  if(count>0){const label=document.createElement("span");label.className="newLabel";label.textContent="GEVONDEN";item.appendChild(label)}
+  item.append(img,name,amount);album.appendChild(item);
+ });
+ if(!filtered.length)album.innerHTML='<div class="emptyMessage" style="grid-column:1/-1">Geen figuren gevonden met deze zoekopdracht of filter.</div>';
+ document.getElementById("pageInfo").textContent=`Pagina ${currentPage+1} van ${pages} · ${filtered.length} figuren`;
+ const buttons=document.querySelectorAll("#pageButtons button");
+ buttons[0].disabled=currentPage===0;buttons[1].disabled=currentPage>=pages-1;
+ renderAlbumOverview();
 }
 
 function changePage(d){
@@ -543,6 +637,7 @@ function updateProgress(){
  ["progressNumber","collectionProgressNumber"].forEach(id=>document.getElementById(id).textContent=p+"%");
  document.getElementById("progressDetails").textContent=`${collected} van ${total} verschillende figuren gevonden · ${totalCopies} totaal`;
  document.getElementById("collectionProgressDetails").textContent=`${collected} van ${total} verschillende figuren gevonden`;
+ if(document.getElementById("collectionScreen").classList.contains("active"))renderAlbumOverview();
  document.getElementById("coinCount").textContent=coins;
  document.getElementById("totalOwned").textContent=totalCopies;
  document.getElementById("packCounter").textContent=packCount%100;
@@ -728,7 +823,158 @@ function openSpecialPack(key,free=false,inventoryIndex=-1){
  }
 }
 
-renderCollectionButtons();showAlbum();updateProgress();renderDuplicates();renderInventory();
+/* MINIGAME: RAAD DE MINIFIGUUR */
+
+let gameWinner=null;
+let gameAttemptsLeft=3;
+let gameFinished=true;
+
+function getAllGameFigures(){
+ const all=[];
+
+ Object.keys(series).forEach(s=>{
+  series[s].forEach(f=>{
+   all.push({name:f[0],path:imagePath(Number(s),f)});
+  });
+ });
+
+ marvelFigures.forEach(f=>all.push({name:f[0],path:marvelImagePath(f,1)}));
+ marvel2Figures.forEach(f=>all.push({name:f[0],path:marvelImagePath(f,2)}));
+ shrekFigures.forEach(f=>all.push({name:f[0],path:shrekImagePath(f)}));
+
+ Object.keys(disneyFigures).forEach(key=>{
+  disneyFigures[key].forEach(f=>{
+   all.push({name:f[0],path:disneyImagePath(key,f)});
+  });
+ });
+
+ return all;
+}
+
+function normalizeGameAnswer(value){
+ return value.toLowerCase()
+  .normalize("NFD")
+  .replace(/[\u0300-\u036f]/g,"")
+  .replace(/[^a-z0-9]/g,"");
+}
+
+function startMinigame(){
+ const all=getAllGameFigures();
+ if(!all.length)return;
+
+ gameWinner=all[Math.floor(Math.random()*all.length)];
+ gameAttemptsLeft=3;
+ gameFinished=false;
+
+ const image=document.getElementById("gameFigureImage");
+ image.src=gameWinner.path;
+ image.style.filter="brightness(0)";
+
+ image.onerror=function(){
+  this.onerror=null;
+  document.getElementById("gameResult").textContent="Afbeelding niet gevonden. Probeer een nieuw spelletje!";
+  gameFinished=true;
+  document.getElementById("gameAnswer").disabled=true;
+  document.getElementById("gameGuessButton").disabled=true;
+  document.getElementById("newGameButton").style.display="block";
+ };
+
+ document.getElementById("gameAnswer").value="";
+ document.getElementById("gameAnswer").disabled=false;
+ document.getElementById("gameGuessButton").disabled=false;
+ document.getElementById("gameAttempts").textContent="❤️ ❤️ ❤️";
+ document.getElementById("gameResult").textContent="Welk figuurtje herken jij?";
+ document.getElementById("newGameButton").style.display="none";
+ document.getElementById("gameAnswer").focus();
+}
+
+function guessFigure(){
+ if(gameFinished||!gameWinner)return;
+
+ const input=document.getElementById("gameAnswer");
+ const answer=normalizeGameAnswer(input.value);
+
+ if(!answer){
+  document.getElementById("gameResult").textContent="Typ eerst een naam!";
+  return;
+ }
+
+ if(answer===normalizeGameAnswer(gameWinner.name)){
+  const rewards=[100,75,50];
+  const reward=rewards[3-gameAttemptsLeft];
+
+  coins+=reward;
+
+  let extra="";
+  if(localStorage.getItem(GAME_DAILY_KEY)!==todayKey()){
+   coins+=150;
+   localStorage.setItem(GAME_DAILY_KEY,todayKey());
+   extra="<small>🌟 Dagelijkse uitdaging gehaald! +150 extra munten!</small>";
+  }
+
+  saveGame();
+  updateProgress();
+
+  document.getElementById("gameFigureImage").style.filter="none";
+  document.getElementById("gameResult").innerHTML=
+   `🎉 GOED GERADEN!<br>${gameWinner.name}<small>Je verdient ${reward} munten!</small>${extra}`;
+
+  finishMinigame();
+  return;
+ }
+
+ gameAttemptsLeft--;
+
+ document.getElementById("gameAttempts").textContent=
+  "❤️ ".repeat(gameAttemptsLeft)+"🖤 ".repeat(3-gameAttemptsLeft);
+
+ if(gameAttemptsLeft===0){
+  coins+=10;
+  saveGame();
+  updateProgress();
+
+  document.getElementById("gameFigureImage").style.filter="none";
+  document.getElementById("gameResult").innerHTML=
+   `Helaas! 😅<br>Het was ${gameWinner.name}.<small>Je ontvangt toch 10 munten voor het meedoen!</small>`;
+
+  finishMinigame();
+ }else{
+  document.getElementById("gameResult").textContent=
+   "Helaas, dat is niet goed. Probeer nog eens!";
+  input.value="";
+  input.focus();
+ }
+}
+
+function finishMinigame(){
+ gameFinished=true;
+ document.getElementById("gameAnswer").disabled=true;
+ document.getElementById("gameGuessButton").disabled=true;
+ document.getElementById("newGameButton").style.display="block";
+ updateGameDailyInfo();
+}
+
+function updateGameDailyInfo(){
+ const claimed=localStorage.getItem(GAME_DAILY_KEY)===todayKey();
+
+ document.getElementById("gameDailyInfo").textContent=
+  claimed
+   ?"✅ Je dagelijkse extra bonus is vandaag al verdiend!"
+   :"🎁 Je kunt vandaag nog 150 extra bonusmunten verdienen!";
+}
+
+document.getElementById("gameAnswer").addEventListener("keydown",function(e){
+ if(e.key==="Enter")guessFigure();
+});
+
+renderCollectionButtons();
+showAlbum();
+updateProgress();
+renderDuplicates();
+renderInventory();
+updateGameDailyInfo();
+startMinigame();
+
 </script>
 </body>
 </html>
