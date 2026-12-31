@@ -83,6 +83,8 @@ button,input,select{font-family:inherit}button{cursor:pointer}
 .bottomNav{position:fixed;bottom:0;left:0;right:0;z-index:10;background:#08172e;border-top:1px solid #345b8b;display:flex;justify-content:center;padding:7px 3px;gap:3px;box-shadow:0 -7px 22px #0005}
 .navButton{flex:1;max-width:180px;border:1px solid transparent;border-radius:12px;background:transparent;color:#a9c2e3;padding:8px 2px;font-size:10px;font-weight:bold}
 .navIcon{display:block;font-size:19px;margin-bottom:3px}.navButton.active{color:white;background:#1e4c80;border-color:#497db5}
+.sellButton{margin-top:9px;border:0;border-radius:9px;padding:10px 7px;background:linear-gradient(135deg,#ffe477,#ffb91d);color:#583800;font-size:10px;font-weight:1000;width:100%}
+.sellPrice{color:#16733b;font-weight:bold}
 @media(max-width:480px){.logo{font-size:20px}#figureStage,.marvelStage{height:285px}#mainFigure,.marvelFigure{max-height:235px}.panel{padding:12px}#album,.duplicateGrid,.inventoryGrid{gap:7px}.albumFigure,.duplicateFigure,.inventoryCard{min-height:130px}.albumFigure img,.duplicateFigure img{height:83px}.figureName{font-size:11px}.navButton{font-size:9px}}
 </style>
 </head>
@@ -142,7 +144,7 @@ button,input,select{font-family:inherit}button{cursor:pointer}
  <div class="panel">
   <h2>🔎 Zoek een minifiguur</h2>
   <input id="duplicateSearch" class="searchInput" type="search" placeholder="Zoek bijvoorbeeld Moon Knight..." oninput="renderDuplicates()">
-  <p class="searchHint">Zoek op naam of serie. Je ziet hoeveel extra exemplaren je hebt. Later kunnen we hier verkopen en ruilen aan toevoegen.</p>
+  <p class="searchHint">Verkoop je extra dubbele figuren voor munten. Je houdt altijd één exemplaar.</p>
   <div id="duplicateSummary" class="muted"></div>
   <div id="duplicateList" class="duplicateGrid"></div>
  </div>
@@ -175,7 +177,7 @@ button,input,select{font-family:inherit}button{cursor:pointer}
  <div id="marvel1Card" class="specialCard">
   <button class="backSpecials" onclick="backToSpecials()">← Terug naar Specials</button><span class="specialIcon">🦸</span>
   <h3>Marvel Serie 1</h3><p>Verzamel alle 12 Marvel-minifiguren in je eigen Marvel-album!</p>
-  <p><strong>Zakje: 100 munten</strong><br>Nieuw poppetje: geen munten terug<br>Dubbel poppetje: +50 munten</p>
+  <p><strong>Zakje: 100 munten</strong><br>Nieuw poppetje: geen munten terug<br>Dubbel poppetje: +50 munten bij openen · Verkoop extra dubbels: 100 munten per stuk</p>
   <div class="marvelStage" id="marvelStage"><div class="marvelBag" id="marvelBag"><div class="bagTop"></div><div class="bagBody"><div class="bagText">MARVEL · MINIFIGURE</div></div><div class="bagBottom"></div></div><img class="marvelFigure" id="marvelFigure" src="" alt="Marvel Series 1"></div>
   <div id="marvelResult" class="resultText">Koop een Marvel-zakje en ontdek je superheld!</div>
   <button id="marvelButton" class="openButton" onclick="openMarvelPack(1)">🦸 KOOP & OPEN · 100 🪙</button>
@@ -184,7 +186,7 @@ button,input,select{font-family:inherit}button{cursor:pointer}
  <div id="marvel2Card" class="specialCard">
   <button class="backSpecials" onclick="backToSpecials()">← Terug naar Specials</button><span class="specialIcon">🦸‍♀️</span>
   <h3>Marvel Serie 2</h3><p>Verzamel alle 12 nieuwe Marvel-minifiguren in je eigen tweede Marvel-album!</p>
-  <p><strong>Zakje: 100 munten</strong><br>Nieuw poppetje: geen munten terug<br>Dubbel poppetje: +50 munten</p>
+  <p><strong>Zakje: 100 munten</strong><br>Nieuw poppetje: geen munten terug<br>Dubbel poppetje: +50 munten bij openen · Verkoop extra dubbels: 100 munten per stuk</p>
   <div class="marvelStage" id="marvel2Stage"><div class="marvelBag" id="marvel2Bag"><div class="bagTop"></div><div class="bagBody"><div class="bagText">MARVEL · SERIES 2</div></div><div class="bagBottom"></div></div><img class="marvelFigure" id="marvel2Figure" src="" alt="Marvel Series 2"></div>
   <div id="marvel2Result" class="resultText">Koop een Marvel Series 2-zakje en ontdek je superheld!</div>
   <button id="marvel2Button" class="openButton" onclick="openMarvelPack(2)">🦸‍♀️ KOOP & OPEN · 100 🪙</button>
@@ -360,27 +362,138 @@ function claimDailyBonus(){
  coins+=500;lastBonusDate=todayKey();saveGame();updateProgress();
  alert("🎉 Je hebt 500 gratis munten ontvangen!");
 }
+
 function renderDuplicates(){
  const q=(document.getElementById("duplicateSearch").value||"").trim().toLowerCase();
- const list=document.getElementById("duplicateList");list.innerHTML="";
- let results=[],extraTotal=0;
+ const list=document.getElementById("duplicateList");
+ list.innerHTML="";
+ let results=[];
+
  Object.keys(series).forEach(n=>series[n].forEach((f,i)=>{
-  const count=getCount(Number(n),i);if(count>1){extraTotal+=count-1;results.push({name:f[0],file:f[1],count,series:"Serie "+n,path:imagePath(Number(n),f)})}
+  const count=getCount(Number(n),i);
+  if(count>1){
+   results.push({
+    name:f[0],count,series:"Serie "+n,
+    path:imagePath(Number(n),f),
+    type:"regular",seriesNumber:Number(n),index:i,price:50
+   });
+  }
  }));
- [["Marvel Serie 1",marvelFigures,"marvel1",1],["Marvel Serie 2",marvel2Figures,"marvel2",2]].forEach(([label,figs,key,num])=>figs.forEach((f,i)=>{
-  const count=getCount(key,i);if(count>1){extraTotal+=count-1;results.push({name:f[0],file:f[1],count,series:label,path:marvelImagePath(f,num)})}
- }));
- results=results.filter(x=>(x.name+" "+x.series).toLowerCase().includes(q));
- document.getElementById("duplicateSummary").textContent=`Je hebt ${extraTotal} extra dubbele exemplaren van ${results.length?results.length:0} verschillende figuren.`;
- if(!results.length){list.innerHTML='<div class="emptyMessage" style="grid-column:1/-1">'+(q?"Geen dubbele figuren gevonden met deze zoekopdracht.":"Je hebt nog geen dubbele poppetjes. Zodra je er eentje dubbel vindt, verschijnt die hier!")+'</div>';return}
+
+ [
+  ["Marvel Serie 1",marvelFigures,"marvel1",1],
+  ["Marvel Serie 2",marvel2Figures,"marvel2",2]
+ ].forEach(([label,figs,key,num])=>{
+  figs.forEach((f,i)=>{
+   const count=getCount(key,i);
+   if(count>1){
+    results.push({
+     name:f[0],count,series:label,
+     path:marvelImagePath(f,num),
+     type:"marvel",seriesNumber:num,index:i,price:100
+    });
+   }
+  });
+ });
+
+ results=results.filter(x=>
+  (x.name+" "+x.series).toLowerCase().includes(q)
+ );
+
+ const extraTotal=results.reduce((sum,x)=>sum+x.count-1,0);
+ document.getElementById("duplicateSummary").textContent=
+  `Je hebt ${extraTotal} extra dubbele exemplaren van ${results.length} verschillende figuren.`;
+
+ if(!results.length){
+  list.innerHTML='<div class="emptyMessage" style="grid-column:1/-1">'+
+   (q?"Geen dubbele figuren gevonden met deze zoekopdracht.":"Je hebt nog geen dubbele poppetjes. Zodra je er eentje dubbel vindt, verschijnt die hier!")+
+   '</div>';
+  return;
+ }
+
  results.forEach(x=>{
-  const card=document.createElement("div");card.className="duplicateFigure";
-  const img=document.createElement("img");img.src=x.path;img.alt=x.name;img.onerror=function(){this.style.visibility="hidden"};
-  const name=document.createElement("div");name.className="figureName";name.textContent=x.name;
-  const count=document.createElement("div");count.className="figureCount";count.textContent=x.series+" · "+(x.count-1)+" dubbel";
-  card.append(img,name,count);list.appendChild(card);
+  const card=document.createElement("div");
+  card.className="duplicateFigure";
+
+  const img=document.createElement("img");
+  img.src=x.path;img.alt=x.name;
+  img.onerror=function(){this.style.visibility="hidden"};
+
+  const name=document.createElement("div");
+  name.className="figureName";name.textContent=x.name;
+
+  const count=document.createElement("div");
+  count.className="figureCount";
+  count.textContent=x.series+" · "+(x.count-1)+" extra dubbel";
+
+  const price=document.createElement("div");
+  price.className="figureCount sellPrice";
+  price.textContent="Verkoopprijs: "+x.price+" munten";
+
+  const button=document.createElement("button");
+  button.className="sellButton";
+  button.textContent="VERKOOP 1 DUBBEL · "+x.price+" 🪙";
+  button.onclick=()=>sellDuplicate(x);
+
+  card.append(img,name,count,price,button);
+  list.appendChild(card);
  });
 }
+
+function sellDuplicate(item){
+ if(isSpinning)return;
+
+ let currentCount=0;
+
+ if(item.type==="regular"){
+  currentCount=Number(collection[item.seriesNumber]?.[item.index]||0);
+ }else if(item.seriesNumber===1){
+  currentCount=Number(marvelCollection[item.index]||0);
+ }else{
+  currentCount=Number(marvel2Collection[item.index]||0);
+ }
+
+ if(currentCount<=1){
+  alert("Je kunt het laatste exemplaar niet verkopen. Je houdt altijd één figuurtje!");
+  renderDuplicates();
+  return;
+ }
+
+ const confirmed=confirm(
+  "Wil je dit dubbele poppetje verkopen?\n\n"+
+  "Figuur: "+item.name+"\n"+
+  "Serie: "+item.series+"\n"+
+  "Je verkoopt: 1 extra exemplaar\n"+
+  "Je ontvangt: "+item.price+" munten\n\n"+
+  "Je houdt altijd één exemplaar van dit figuurtje.\n\n"+
+  "Wil je doorgaan?"
+ );
+
+ if(!confirmed)return;
+
+ if(item.type==="regular"){
+  if(!collection[item.seriesNumber])return;
+  const latest=Number(collection[item.seriesNumber][item.index]||0);
+  if(latest<=1)return;
+  collection[item.seriesNumber][item.index]=latest-1;
+ }else if(item.seriesNumber===1){
+  const latest=Number(marvelCollection[item.index]||0);
+  if(latest<=1)return;
+  marvelCollection[item.index]=latest-1;
+ }else{
+  const latest=Number(marvel2Collection[item.index]||0);
+  if(latest<=1)return;
+  marvel2Collection[item.index]=latest-1;
+ }
+
+ coins+=item.price;
+ saveGame();
+ updateProgress();
+ renderDuplicates();
+
+ alert("🎉 Verkocht! Je hebt "+item.price+" munten ontvangen.");
+}
+
 function renderInventory(){
  const list=document.getElementById("inventoryList");list.innerHTML="";
  document.getElementById("inventorySummary").textContent=`Je hebt ${specialInventory.length} gratis speciale pakje(s) bewaard.`;
