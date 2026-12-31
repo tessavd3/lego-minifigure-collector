@@ -164,7 +164,7 @@ button,input{font-family:inherit}button{cursor:pointer}
   </div>
   <div id="collectionSeriesButtons"></div>
   <div class="albumTools">
-   <input id="albumSearch" class="searchInput" type="search" placeholder="🔎 Zoek een figuur..." oninput="currentPage=0;showAlbum()">
+   <input id="albumSearch" class="searchInput" type="search" placeholder="🔎 Zoek een figuur..." oninput="searchCollection()">
    <div class="albumFilters">
     <button class="albumFilter active" data-filter="all" onclick="setAlbumFilter('all')">Alles</button>
     <button class="albumFilter" data-filter="found" onclick="setAlbumFilter('found')">Verzameld</button>
@@ -628,6 +628,38 @@ function renderCollectionButtons(){
  addSeriesButton(c,"disney2","Disney 2");
  addSeriesButton(c,"disney100","Disney 100");
 }
+ function searchCollection(){
+ const q=(document.getElementById("albumSearch").value||"").trim().toLowerCase();
+
+ currentPage=0;
+
+ if(!q){
+  showAlbum();
+  return;
+ }
+
+ const entries=getAlbumSeriesEntries();
+
+ for(const entry of entries){
+  const index=entry.figures.findIndex(f=>f[0].toLowerCase().includes(q));
+
+  if(index!==-1){
+   currentSeries=entry.key;
+   currentPage=Math.floor(index/figuresPerPage);
+   albumFilter="all";
+
+   document.querySelectorAll(".albumFilter").forEach(b=>{
+    b.classList.toggle("active",b.dataset.filter==="all");
+   });
+
+   renderCollectionButtons();
+   showAlbum();
+   return;
+  }
+ }
+
+ showAlbum();
+}
 function addSeriesButton(c,value,label){
  const b=document.createElement("button");
  b.className="seriesButton"+(value===currentSeries?" active":"");
@@ -679,6 +711,29 @@ function renderAlbumOverview(){
   const got=entry.figures.reduce((sum,f,i)=>sum+(getCount(entry.key,i)>0?1:0),0);
   const pct=Math.round(got/entry.figures.length*100);
   const card=document.createElement("div");card.className="seriesProgressItem";
+  card.style.cursor="pointer";
+card.onclick=()=>{
+ if(isSpinning)return;
+
+ currentSeries=entry.key;
+ currentPage=0;
+
+ const search=document.getElementById("albumSearch");
+ if(search)search.value="";
+
+ albumFilter="all";
+
+ document.querySelectorAll(".albumFilter").forEach(b=>{
+  b.classList.toggle("active",b.dataset.filter==="all");
+ });
+
+ renderCollectionButtons();
+ showAlbum();
+ document.getElementById("album").scrollIntoView({
+  behavior:"smooth",
+  block:"start"
+ });
+};
   const top=document.createElement("div");top.className="seriesProgressTop";
   const label=document.createElement("span");label.textContent=entry.label;
   const value=document.createElement("span");value.textContent=got+"/"+entry.figures.length+" · "+pct+"%";
