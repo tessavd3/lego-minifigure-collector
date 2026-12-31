@@ -609,8 +609,14 @@ const PACK_COUNT_KEY="legoCollectorPackCountV1";
 const INVENTORY_KEY="legoCollectorSpecialPacksV1";
 const DAILY_KEY="legoCollectorDailyBonusV1";
 const GAME_DAILY_KEY="legoMinigameDailyBonusV1";
+const BATMAN1_KEY="legoBatman1CollectionV1";
+const BATMAN2_KEY="legoBatman2CollectionV1";
+const SIMPSONS1_KEY="legoSimpsons1CollectionV1";
+const SIMPSONS2_KEY="legoSimpsons2CollectionV1";
 
-let collection={},marvelCollection={},marvel2Collection={},shrekCollection={},disneyCollection={disney1:{},disney2:{},disney100:{}},coins=500;
+let collection={},marvelCollection={},marvel2Collection={},shrekCollection={},disneyCollection={disney1:{},disney2:{},disney100:{}};
+let batman1Collection={},batman2Collection={},simpsons1Collection={},simpsons2Collection={};
+let coins=500;
 let packCount=0,specialInventory=[],lastBonusDate="";
 
 try{
@@ -624,31 +630,22 @@ try{
  disneyCollection.disney1=disneyCollection.disney1||{};
  disneyCollection.disney2=disneyCollection.disney2||{};
  disneyCollection.disney100=disneyCollection.disney100||{};
+
+ batman1Collection=JSON.parse(localStorage.getItem(BATMAN1_KEY))||{};
+ batman2Collection=JSON.parse(localStorage.getItem(BATMAN2_KEY))||{};
+ simpsons1Collection=JSON.parse(localStorage.getItem(SIMPSONS1_KEY))||{};
+ simpsons2Collection=JSON.parse(localStorage.getItem(SIMPSONS2_KEY))||{};
+
  packCount=Number(localStorage.getItem(PACK_COUNT_KEY))||0;
  specialInventory=JSON.parse(localStorage.getItem(INVENTORY_KEY))||[];
  lastBonusDate=localStorage.getItem(DAILY_KEY)||"";
 }catch(e){
  collection={};marvelCollection={};marvel2Collection={};shrekCollection={};
  disneyCollection={disney1:{},disney2:{},disney100:{}};
+ batman1Collection={};batman2Collection={};
+ simpsons1Collection={};simpsons2Collection={};
  coins=500;packCount=0;specialInventory=[];lastBonusDate="";
 }
-
-let currentSeries=1,currentPage=0,isSpinning=false;
-let albumFilter="all";
-const figuresPerPage=6;
-
-function saveGame(){
- localStorage.setItem(STORAGE_KEY,JSON.stringify(collection));
- localStorage.setItem(COIN_KEY,String(coins));
- localStorage.setItem(MARVEL_KEY,JSON.stringify(marvelCollection));
- localStorage.setItem(MARVEL2_KEY,JSON.stringify(marvel2Collection));
- localStorage.setItem(SHREK_KEY,JSON.stringify(shrekCollection));
- localStorage.setItem(DISNEY_KEY,JSON.stringify(disneyCollection));
- localStorage.setItem(PACK_COUNT_KEY,String(packCount));
- localStorage.setItem(INVENTORY_KEY,JSON.stringify(specialInventory));
- localStorage.setItem(DAILY_KEY,lastBonusDate);
-}
-
 function imagePath(s,f){const folder=s===1?"Serie 1":`serie ${s}`;return `Images/${folder}/${f[1]}`}
 function marvelImagePath(f,number){
  if(number===2&&f[0]==="Moon Knight")return "/lego-minifigure-collector/Images/marvel%20serie%202/moon-knight-transparant.png";
@@ -875,7 +872,23 @@ function changePage(d){
  const pages=Math.ceil(getCurrentFigures().length/figuresPerPage);
  currentPage=Math.max(0,Math.min(pages-1,currentPage+d));showAlbum();
 }
+function saveGame(){
+ localStorage.setItem(STORAGE_KEY,JSON.stringify(collection));
+ localStorage.setItem(COIN_KEY,String(coins));
+ localStorage.setItem(MARVEL_KEY,JSON.stringify(marvelCollection));
+ localStorage.setItem(MARVEL2_KEY,JSON.stringify(marvel2Collection));
+ localStorage.setItem(SHREK_KEY,JSON.stringify(shrekCollection));
+ localStorage.setItem(DISNEY_KEY,JSON.stringify(disneyCollection));
 
+ localStorage.setItem(BATMAN1_KEY,JSON.stringify(batman1Collection));
+ localStorage.setItem(BATMAN2_KEY,JSON.stringify(batman2Collection));
+ localStorage.setItem(SIMPSONS1_KEY,JSON.stringify(simpsons1Collection));
+ localStorage.setItem(SIMPSONS2_KEY,JSON.stringify(simpsons2Collection));
+
+ localStorage.setItem(PACK_COUNT_KEY,String(packCount));
+ localStorage.setItem(INVENTORY_KEY,JSON.stringify(specialInventory));
+ localStorage.setItem(DAILY_KEY,lastBonusDate);
+}
 function updateProgress(){
  let total=0,collected=0,totalCopies=0;
  Object.keys(series).forEach(n=>series[n].forEach((f,i)=>{
