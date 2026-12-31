@@ -795,6 +795,10 @@ function getCount(s,i){
  if(s==="marvel1")return Number(marvelCollection[i]||0);
  if(s==="marvel2")return Number(marvel2Collection[i]||0);
  if(s==="shrek")return Number(shrekCollection[i]||0);
+ if(s==="batman1")return Number(batman1Collection[i]||0);
+ if(s==="batman2")return Number(batman2Collection[i]||0);
+ if(s==="simpsons1")return Number(simpsons1Collection[i]||0);
+ if(s==="simpsons2")return Number(simpsons2Collection[i]||0);
  if(disneyFigures[s])return Number(disneyCollection[s][i]||0);
  return Number(collection[s]?.[i]||0);
 }
@@ -802,6 +806,10 @@ function getCurrentFigures(){
  if(currentSeries==="marvel1")return marvelFigures;
  if(currentSeries==="marvel2")return marvel2Figures;
  if(currentSeries==="shrek")return shrekFigures;
+ if(currentSeries==="batman1")return batman1Figures;
+ if(currentSeries==="batman2")return batman2Figures;
+ if(currentSeries==="simpsons1")return simpsons1Figures;
+ if(currentSeries==="simpsons2")return simpsons2Figures;
  if(disneyFigures[currentSeries])return disneyFigures[currentSeries];
  return series[currentSeries];
 }
@@ -809,6 +817,10 @@ function getCurrentImage(f){
  if(currentSeries==="marvel1")return marvelImagePath(f,1);
  if(currentSeries==="marvel2")return marvelImagePath(f,2);
  if(currentSeries==="shrek")return shrekImagePath(f);
+ if(currentSeries==="batman1")return specialImagePath("batman1",f);
+ if(currentSeries==="batman2")return specialImagePath("batman2",f);
+ if(currentSeries==="simpsons1")return specialImagePath("simpsons1",f);
+ if(currentSeries==="simpsons2")return specialImagePath("simpsons2",f);
  if(disneyFigures[currentSeries])return disneyImagePath(currentSeries,f);
  return imagePath(currentSeries,f);
 }
@@ -921,7 +933,7 @@ function updateProgress(){
  Object.keys(series).forEach(n=>series[n].forEach((f,i)=>{
   total++;const c=getCount(Number(n),i);if(c>0)collected++;totalCopies+=c;
  }));
- ["marvel1","marvel2","shrek","disney1","disney2","disney100"].forEach(key=>{
+ [["marvel1","marvel2","shrek","disney1","disney2","disney100","batman1","batman2","simpsons1","simpsons2"].forEach(key=>{
   getSpecialFigures(key).forEach((f,i)=>{
    total++;const c=getCount(key,i);if(c>0)collected++;totalCopies+=c;
   });
@@ -970,7 +982,7 @@ function renderDuplicates(){
   const count=getCount(Number(n),i);
   if(count>1)results.push({name:f[0],count,series:"Serie "+n,path:imagePath(Number(n),f),type:"regular",key:Number(n),index:i,price:50});
  }));
- ["marvel1","marvel2","shrek","disney1","disney2","disney100"].forEach(key=>{
+ ["marvel1","marvel2","shrek","disney1","disney2","disney100","batman1","batman2","simpsons1","simpsons2"].forEach(key=>{
   getSpecialFigures(key).forEach((f,i)=>{
    const count=getCount(key,i);
    if(count>1)results.push({name:f[0],count,series:getSpecialLabel(key),path:specialImagePath(key,f),type:"special",key,index:i,price:100});
@@ -1252,9 +1264,13 @@ function getAllGameFigures(){
   });
  });
 
+ batman1Figures.forEach(f=>all.push({name:f[0],path:specialImagePath("batman1",f)}));
+ batman2Figures.forEach(f=>all.push({name:f[0],path:specialImagePath("batman2",f)}));
+ simpsons1Figures.forEach(f=>all.push({name:f[0],path:specialImagePath("simpsons1",f)}));
+ simpsons2Figures.forEach(f=>all.push({name:f[0],path:specialImagePath("simpsons2",f)}));
+
  return all;
 }
-
 function startMemory(){
  const all=getAllGameFigures();
 
