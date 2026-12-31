@@ -217,7 +217,10 @@ button,input{font-family:inherit}button{cursor:pointer}
   <button class="specialMenuButton" onclick="showSpecialPack('disney1')"><span class="specialMenuIcon">🏰</span><span>Disney Serie 1<small>18 Disney-figuren verzamelen</small></span><span class="specialMenuArrow">›</span></button>
   <button class="specialMenuButton" onclick="showSpecialPack('disney2')"><span class="specialMenuIcon">🏰</span><span>Disney Serie 2<small>18 nieuwe Disney-figuren verzamelen</small></span><span class="specialMenuArrow">›</span></button>
   <button class="specialMenuButton" onclick="showSpecialPack('disney100')"><span class="specialMenuIcon">✨</span><span>Disney 100<small>18 speciale Disney-figuren verzamelen</small></span><span class="specialMenuArrow">›</span></button>
-  <button class="specialMenuButton" onclick="showSpecialPack('shrek')"><span class="specialMenuIcon">🟢</span><span>Shrek<small>Verzamel alle 12 Shrek-personages</small></span><span class="specialMenuArrow">›</span></button>
+  <button class="specialMenuButton" <button class="specialMenuButton" onclick="showSpecialPack('batman1')"><span class="specialMenuIcon">🦇</span><span>Batman Movie 1<small>Verzamel alle 20 Batman-figuren</small></span><span class="specialMenuArrow">›</span></button>
+  <button class="specialMenuButton" onclick="showSpecialPack('batman2')"><span class="specialMenuIcon">🦇</span><span>Batman Movie 2<small>Verzamel alle 20 nieuwe Batman-figuren</small></span><span class="specialMenuArrow">›</span></button>
+  <button class="specialMenuButton" onclick="showSpecialPack('simpsons1')"><span class="specialMenuIcon">🍩</span><span>The Simpsons Serie 1<small>Verzamel alle 16 Simpsons-figuren</small></span><span class="specialMenuArrow">›</span></button>
+  <button class="specialMenuButton" onclick="showSpecialPack('simpsons2')"><span class="specialMenuIcon">🍩</span><span>The Simpsons Serie 2<small>Verzamel alle 16 nieuwe Simpsons-figuren</small></span><span class="specialMenuArrow">›</span></button>
  </div>
 
  <div id="marvel1Card" class="specialCard">
@@ -272,6 +275,41 @@ button,input{font-family:inherit}button{cursor:pointer}
   <div class="marvelStage" id="shrekStage"><div class="marvelBag" id="shrekBag"><div class="bagTop"></div><div class="bagBody"><div class="bagText">SHREK · MINIFIGURE</div></div><div class="bagBottom"></div></div><img class="marvelFigure" id="shrekFigure" src="" alt="Shrek"></div>
   <div id="shrekResult" class="resultText">Koop een Shrek-zakje!</div>
   <button id="shrekButton" class="openButton" onclick="openSpecialPack('shrek')">🟢 KOOP &amp; OPEN · 100 🪙</button>
+ </div>
+ <div id="batman1Card" class="specialCard">
+  <button class="backSpecials" onclick="backToSpecials()">← Terug naar Specials</button><span class="specialIcon">🦇</span>
+  <h3>Batman Movie 1</h3><p>Verzamel alle 20 Batman-figuren!</p>
+  <p><strong>Zakje: 100 munten</strong><br>Nieuw poppetje: geen munten terug<br>Dubbel poppetje: +50 munten · Verkoop extra dubbels: 100 munten per stuk</p>
+  <div class="marvelStage" id="batman1Stage"><div class="marvelBag" id="batman1Bag"><div class="bagTop"></div><div class="bagBody"><div class="bagText">BATMAN · MOVIE 1</div></div><div class="bagBottom"></div></div><img class="marvelFigure" id="batman1Figure" src="" alt="Batman Movie 1"></div>
+  <div id="batman1Result" class="resultText">Koop een Batman-zakje!</div>
+  <button id="batman1Button" class="openButton" onclick="openSpecialPack('batman1')">🦇 KOOP &amp; OPEN · 100 🪙</button>
+ </div>
+
+ <div id="batman2Card" class="specialCard">
+  <button class="backSpecials" onclick="backToSpecials()">← Terug naar Specials</button><span class="specialIcon">🦇</span>
+  <h3>Batman Movie 2</h3><p>Verzamel alle 20 nieuwe Batman-figuren!</p>
+  <p><strong>Zakje: 100 munten</strong><br>Nieuw poppetje: geen munten terug<br>Dubbel poppetje: +50 munten · Verkoop extra dubbels: 100 munten per stuk</p>
+  <div class="marvelStage" id="batman2Stage"><div class="marvelBag" id="batman2Bag"><div class="bagTop"></div><div class="bagBody"><div class="bagText">BATMAN · MOVIE 2</div></div><div class="bagBottom"></div></div><img class="marvelFigure" id="batman2Figure" src="" alt="Batman Movie 2"></div>
+  <div id="batman2Result" class="resultText">Koop een Batman Movie 2-zakje!</div>
+  <button id="batman2Button" class="openButton" onclick="openSpecialPack('batman2')">🦇 KOOP &amp; OPEN · 100 🪙</button>
+ </div>
+
+ <div id="simpsons1Card" class="specialCard">
+  <button class="backSpecials" onclick="backToSpecials()">← Terug naar Specials</button><span class="specialIcon">🍩</span>
+  <h3>The Simpsons Serie 1</h3><p>Verzamel alle 16 Simpsons-figuren!</p>
+  <p><strong>Zakje: 100 munten</strong><br>Nieuw poppetje: geen munten terug<br>Dubbel poppetje: +50 munten · Verkoop extra dubbels: 100 munten per stuk</p>
+  <div class="marvelStage" id="simpsons1Stage"><div class="marvelBag" id="simpsons1Bag"><div class="bagTop"></div><div class="bagBody"><div class="bagText">SIMPSONS · SERIE 1</div></div><div class="bagBottom"></div></div><img class="marvelFigure" id="simpsons1Figure" src="" alt="Simpsons Serie 1"></div>
+  <div id="simpsons1Result" class="resultText">Koop een Simpsons-zakje!</div>
+  <button id="simpsons1Button" class="openButton" onclick="openSpecialPack('simpsons1')">🍩 KOOP &amp; OPEN · 100 🪙</button>
+ </div>
+
+ <div id="simpsons2Card" class="specialCard">
+  <button class="backSpecials" onclick="backToSpecials()">← Terug naar Specials</button><span class="specialIcon">🍩</span>
+  <h3>The Simpsons Serie 2</h3><p>Verzamel alle 16 nieuwe Simpsons-figuren!</p>
+  <p><strong>Zakje: 100 munten</strong><br>Nieuw poppetje: geen munten terug<br>Dubbel poppetje: +50 munten · Verkoop extra dubbels: 100 munten per stuk</p>
+  <div class="marvelStage" id="simpsons2Stage"><div class="marvelBag" id="simpsons2Bag"><div class="bagTop"></div><div class="bagBody"><div class="bagText">SIMPSONS · SERIE 2</div></div><div class="bagBottom"></div></div><img class="marvelFigure" id="simpsons2Figure" src="" alt="Simpsons Serie 2"></div>
+  <div id="simpsons2Result" class="resultText">Koop een Simpsons Serie 2-zakje!</div>
+  <button id="simpsons2Button" class="openButton" onclick="openSpecialPack('simpsons2')">🍩 KOOP &amp; OPEN · 100 🪙</button>
  </div>
 </main>
 
@@ -729,13 +767,13 @@ function showScreen(name){
 function showSpecialPack(which){
  if(isSpinning)return;
  document.getElementById("specialMenu").style.display="none";
- ["marvel1","marvel2","disney1","disney2","disney100","shrek"].forEach(k=>document.getElementById(k+"Card").classList.remove("selected"));
+ ["marvel1","marvel2","disney1","disney2","disney100","shrek","batman1","batman2","simpsons1","simpsons2"].forEach(k=>document.getElementById(k+"Card").classList.remove("selected"));
  document.getElementById(which+"Card").classList.add("selected");
 }
 function backToSpecials(){
  if(isSpinning)return;
  document.getElementById("specialMenu").style.display="flex";
- ["marvel1","marvel2","disney1","disney2","disney100","shrek"].forEach(k=>document.getElementById(k+"Card").classList.remove("selected"));
+ ["marvel1","marvel2","disney1","disney2","disney100","shrek","batman1","batman2","simpsons1","simpsons2"].forEach(k=>document.getElementById(k+"Card").classList.remove("selected"));
 }
 
 function renderCollectionButtons(){
@@ -827,8 +865,34 @@ function getCurrentImage(f){
 
 function getAlbumSeriesEntries(){
  const entries=[];
- Object.keys(series).forEach(n=>entries.push({key:Number(n),label:"Serie "+n,figures:series[n]}));
- ["marvel1","marvel2","shrek","disney1","disney2","disney100"].forEach(key=>entries.push({key,label:getSpecialLabel(key),figures:getSpecialFigures(key)}));
+
+ Object.keys(series).forEach(n=>{
+  entries.push({
+   key:Number(n),
+   label:"Serie "+n,
+   figures:series[n]
+  });
+ });
+
+ [
+  "marvel1",
+  "marvel2",
+  "shrek",
+  "disney1",
+  "disney2",
+  "disney100",
+  "batman1",
+  "batman2",
+  "simpsons1",
+  "simpsons2"
+ ].forEach(key=>{
+  entries.push({
+   key,
+   label:getSpecialLabel(key),
+   figures:getSpecialFigures(key)
+  });
+ });
+
  return entries;
 }
 function setAlbumFilter(filter){
@@ -933,7 +997,7 @@ function updateProgress(){
  Object.keys(series).forEach(n=>series[n].forEach((f,i)=>{
   total++;const c=getCount(Number(n),i);if(c>0)collected++;totalCopies+=c;
  }));
- [["marvel1","marvel2","shrek","disney1","disney2","disney100","batman1","batman2","simpsons1","simpsons2"].forEach(key=>{
+ ["marvel1","marvel2","shrek","disney1","disney2","disney100","batman1","batman2","simpsons1","simpsons2"].forEach(key=>{
   getSpecialFigures(key).forEach((f,i)=>{
    total++;const c=getCount(key,i);if(c>0)collected++;totalCopies+=c;
   });
