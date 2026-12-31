@@ -669,22 +669,45 @@ function getSpecialFigures(key){
  if(key==="marvel1")return marvelFigures;
  if(key==="marvel2")return marvel2Figures;
  if(key==="shrek")return shrekFigures;
+ if(key==="batman1")return batman1Figures;
+ if(key==="batman2")return batman2Figures;
+ if(key==="simpsons1")return simpsons1Figures;
+ if(key==="simpsons2")return simpsons2Figures;
  return disneyFigures[key];
 }
 function getSpecialCollection(key){
  if(key==="marvel1")return marvelCollection;
  if(key==="marvel2")return marvel2Collection;
  if(key==="shrek")return shrekCollection;
+ if(key==="batman1")return batman1Collection;
+ if(key==="batman2")return batman2Collection;
+ if(key==="simpsons1")return simpsons1Collection;
+ if(key==="simpsons2")return simpsons2Collection;
  return disneyCollection[key];
 }
 function specialImagePath(key,f){
  if(key==="marvel1")return marvelImagePath(f,1);
  if(key==="marvel2")return marvelImagePath(f,2);
  if(key==="shrek")return shrekImagePath(f);
+ if(key==="batman1")return "Images/Batman movie 1/"+f[1];
+ if(key==="batman2")return "Images/Batman movie 2/"+f[1];
+ if(key==="simpsons1")return "Images/Simpsons serie 1/"+f[1];
+ if(key==="simpsons2")return "Images/Simpsons serie 2/"+f[1];
  return disneyImagePath(key,f);
 }
 function getSpecialLabel(key){
- return ({marvel1:"Marvel Serie 1",marvel2:"Marvel Serie 2",shrek:"Shrek",disney1:"Disney Serie 1",disney2:"Disney Serie 2",disney100:"Disney 100"})[key];
+ return ({
+  marvel1:"Marvel Serie 1",
+  marvel2:"Marvel Serie 2",
+  shrek:"Shrek",
+  disney1:"Disney Serie 1",
+  disney2:"Disney Serie 2",
+  disney100:"Disney 100",
+  batman1:"Batman Movie 1",
+  batman2:"Batman Movie 2",
+  simpsons1:"The Simpsons Serie 1",
+  simpsons2:"The Simpsons Serie 2"
+ })[key];
 }
 
 function showScreen(name){
@@ -724,6 +747,10 @@ function renderCollectionButtons(){
  addSeriesButton(c,"disney1","Disney 1");
  addSeriesButton(c,"disney2","Disney 2");
  addSeriesButton(c,"disney100","Disney 100");
+ addSeriesButton(c,"batman1","Batman 1");
+ addSeriesButton(c,"batman2","Batman 2");
+ addSeriesButton(c,"simpsons1","Simpsons 1");
+ addSeriesButton(c,"simpsons2","Simpsons 2");
 }
  function searchCollection(){
  const q=(document.getElementById("albumSearch").value||"").trim().toLowerCase();
