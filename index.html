@@ -100,11 +100,18 @@ button,input{font-family:inherit}button{cursor:pointer}
 .navIcon{display:block;font-size:18px;margin-bottom:3px}.navButton.active{color:white;background:#1e4c80;border-color:#497db5}
 .sellButton{margin-top:9px;border:0;border-radius:9px;padding:10px 7px;background:linear-gradient(135deg,#ffe477,#ffb91d);color:#583800;font-size:10px;font-weight:1000;width:100%}
 #minigameScreen .panel{color:#18365e}
-#gameFigureImage{max-width:90%;max-height:230px;object-fit:contain;filter:brightness(0);transition:filter .2s}
-#gameAnswer{text-align:center}
-#gameAttempts{font-size:22px;letter-spacing:5px;color:#24466f;margin:12px}
-#gameFigureStage{height:260px;background:radial-gradient(ellipse at center,#fff,#d7eaff 55%,#8bb9e8);border-radius:18px;display:flex;align-items:center;justify-content:center;margin:15px 0;border:3px solid white;overflow:hidden}
-#gameResult{color:#1d416c}
+.gameChoice{width:100%;padding:18px;margin:9px 0;border:2px solid #8bb9e8;border-radius:15px;background:linear-gradient(135deg,#fff,#dceaff);color:#18365e;text-align:left;font-size:17px;font-weight:bold}
+.gameChoice small{display:block;color:#647d9e;font-size:12px;font-weight:normal;margin-top:5px}
+.memoryGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:15px 0}
+.memoryCard{height:135px;border:2px solid #8bb9e8;border-radius:13px;background:linear-gradient(145deg,#245b99,#102b53);display:flex;align-items:center;justify-content:center;color:white;font-size:34px;font-weight:bold;overflow:hidden;padding:5px}
+.memoryCard img{width:100%;height:100%;object-fit:contain;display:none}
+.memoryCard.revealed,.memoryCard.matched{background:white;border-color:#e9b52e}
+.memoryCard.revealed img,.memoryCard.matched img{display:block}
+.memoryCard.matched{border-color:#50a86a;background:#e8ffed}
+.memoryCard:disabled{opacity:1;cursor:default}
+.memoryInfo{text-align:center;color:#24466f;font-weight:bold;margin:10px 0}
+#gameDailyInfo{margin-top:8px}
+@media(max-width:380px){.memoryCard{height:105px}}
 @media(max-width:480px){.logo{font-size:20px}#figureStage,.marvelStage{height:285px}#mainFigure,.marvelFigure{max-height:235px}.panel{padding:12px}#album,.duplicateGrid,.inventoryGrid{gap:7px}.albumFigure,.duplicateFigure,.inventoryCard{min-height:130px}.albumFigure img,.duplicateFigure img{height:83px}.figureName{font-size:11px}.navButton{font-size:8px;padding:7px 0}.navIcon{font-size:17px}}
 </style>
 </head>
@@ -271,27 +278,45 @@ button,input{font-family:inherit}button{cursor:pointer}
 <!-- MINIGAME -->
 <main id="minigameScreen" class="screen">
  <div class="sectionHeading">
-  <h2>🎮 Minigame</h2>
-  <p>Herken het LEGO-silhouet en verdien extra munten!</p>
+  <h2>🎮 Minigames</h2>
+  <p>Kies welk spelletje je wilt spelen en verdien extra munten!</p>
  </div>
 
- <div class="panel">
-  <h2>🕵️ Raad de minifiguur</h2>
-  <p class="muted">Welk LEGO-poppetje zie je? Je krijgt drie pogingen. Hoe sneller je het raadt, hoe meer munten je verdient!</p>
+ <div id="gameMenu" class="panel">
+  <h2>🎯 Kies je minigame</h2>
 
-  <div id="gameFigureStage">
-   <img id="gameFigureImage" src="" alt="Raad het LEGO-figuurtje">
-  </div>
+  <button class="gameChoice" onclick="showMemoryGame()">
+   🧠 Memory
+   <small>Zoek de zes paren van dezelfde LEGO-poppetjes.</small>
+  </button>
 
-  <div id="gameAttempts">❤️ ❤️ ❤️</div>
+  <button class="gameChoice" onclick="showSeriesGame()">
+   🔎 Raad welke serie
+   <small>Bekijk een LEGO-poppetje en raad uit welke serie het komt.</small>
+  </button>
+ </div>
 
-  <input id="gameAnswer" class="searchInput" type="text" placeholder="Typ de naam van het figuurtje..." autocomplete="off">
+ <div id="memoryGame" class="panel" style="display:none">
+  <button class="smallButton" onclick="showGameMenu()">← Terug</button>
 
-  <button class="openButton" id="gameGuessButton" onclick="guessFigure()">🔍 RAAD!</button>
+  <h2 style="margin-top:15px">🧠 LEGO Memory</h2>
+  <p class="muted">Draai twee kaartjes om. Zoek zes paren van dezelfde LEGO-poppetjes!</p>
 
-  <div id="gameResult" class="resultText">Welk figuurtje herken jij?</div>
+  <div id="memoryInfo" class="memoryInfo">Gevonden paren: 0 van 6</div>
 
-  <button class="smallButton" id="newGameButton" onclick="startMinigame()" style="display:none;margin:15px auto">🔄 Nieuw spelletje</button>
+  <div id="memoryGrid" class="memoryGrid"></div>
+
+  <div id="memoryResult" class="resultText">Veel succes! 🍀</div>
+
+  <button id="memoryNewButton" class="openButton" onclick="startMemory()" style="display:none">
+   🔄 Opnieuw spelen
+  </button>
+ </div>
+
+ <div id="seriesGame" class="panel" style="display:none">
+  <button class="smallButton" onclick="showGameMenu()">← Terug</button>
+  <h2 style="margin-top:15px">🔎 Raad welke serie</h2>
+  <p class="muted">Dit spel voegen we in de volgende stap toe!</p>
  </div>
 
  <div class="progressPanel">
@@ -299,7 +324,7 @@ button,input{font-family:inherit}button{cursor:pointer}
    <span>🌟 DAGELIJKSE UITDAGING</span>
    <span style="color:var(--gold)">+150 🪙</span>
   </div>
-  <p class="progressDetails">Raad vandaag minstens één figuurtje goed en ontvang een extra bonus van 150 munten. Dit kan één keer per dag!</p>
+  <p class="progressDetails">Win een minigame en ontvang vandaag een extra bonus van 150 munten. Dit kan één keer per dag!</p>
   <div id="gameDailyInfo" class="progressDetails"></div>
  </div>
 </main>
@@ -503,7 +528,7 @@ function showScreen(name){
  if(name==="specials")backToSpecials();
  if(name==="minigame"){
   updateGameDailyInfo();
-  if(gameFinished)startMinigame();
+  showGameMenu();
  }
  updateProgress();
 }
@@ -823,11 +848,32 @@ function openSpecialPack(key,free=false,inventoryIndex=-1){
  }
 }
 
-/* MINIGAME: RAAD DE MINIFIGUUR */
+/* MINIGAMES */
 
-let gameWinner=null;
-let gameAttemptsLeft=3;
-let gameFinished=true;
+let memoryCards=[];
+let memoryFirst=null;
+let memoryLocked=false;
+let memoryMatches=0;
+let memoryFinished=true;
+
+function showGameMenu(){
+ document.getElementById("gameMenu").style.display="block";
+ document.getElementById("memoryGame").style.display="none";
+ document.getElementById("seriesGame").style.display="none";
+}
+
+function showMemoryGame(){
+ document.getElementById("gameMenu").style.display="none";
+ document.getElementById("memoryGame").style.display="block";
+ document.getElementById("seriesGame").style.display="none";
+ startMemory();
+}
+
+function showSeriesGame(){
+ document.getElementById("gameMenu").style.display="none";
+ document.getElementById("memoryGame").style.display="none";
+ document.getElementById("seriesGame").style.display="block";
+}
 
 function getAllGameFigures(){
  const all=[];
@@ -851,107 +897,147 @@ function getAllGameFigures(){
  return all;
 }
 
-function normalizeGameAnswer(value){
- return value.toLowerCase()
-  .normalize("NFD")
-  .replace(/[\u0300-\u036f]/g,"")
-  .replace(/[^a-z0-9]/g,"");
-}
-
-function startMinigame(){
+function startMemory(){
  const all=getAllGameFigures();
- if(!all.length)return;
 
- gameWinner=all[Math.floor(Math.random()*all.length)];
- gameAttemptsLeft=3;
- gameFinished=false;
+ if(all.length<6)return;
 
- const image=document.getElementById("gameFigureImage");
- image.src=gameWinner.path;
- image.style.filter="brightness(0)";
+ const chosen=[];
 
- image.onerror=function(){
-  this.onerror=null;
-  document.getElementById("gameResult").textContent="Afbeelding niet gevonden. Probeer een nieuw spelletje!";
-  gameFinished=true;
-  document.getElementById("gameAnswer").disabled=true;
-  document.getElementById("gameGuessButton").disabled=true;
-  document.getElementById("newGameButton").style.display="block";
- };
+ while(chosen.length<6){
+  const figure=all[Math.floor(Math.random()*all.length)];
 
- document.getElementById("gameAnswer").value="";
- document.getElementById("gameAnswer").disabled=false;
- document.getElementById("gameGuessButton").disabled=false;
- document.getElementById("gameAttempts").textContent="❤️ ❤️ ❤️";
- document.getElementById("gameResult").textContent="Welk figuurtje herken jij?";
- document.getElementById("newGameButton").style.display="none";
- document.getElementById("gameAnswer").focus();
-}
-
-function guessFigure(){
- if(gameFinished||!gameWinner)return;
-
- const input=document.getElementById("gameAnswer");
- const answer=normalizeGameAnswer(input.value);
-
- if(!answer){
-  document.getElementById("gameResult").textContent="Typ eerst een naam!";
-  return;
+  if(!chosen.some(x=>x.name===figure.name&&x.path===figure.path)){
+   chosen.push(figure);
+  }
  }
 
- if(answer===normalizeGameAnswer(gameWinner.name)){
-  const rewards=[100,75,50];
-  const reward=rewards[3-gameAttemptsLeft];
+ memoryCards=[...chosen,...chosen].map((figure,index)=>({
+  id:index,
+  name:figure.name,
+  path:figure.path,
+  revealed:false,
+  matched:false
+ }));
 
-  coins+=reward;
+ memoryCards.sort(()=>Math.random()-.5);
 
-  let extra="";
-  if(localStorage.getItem(GAME_DAILY_KEY)!==todayKey()){
-   coins+=150;
-   localStorage.setItem(GAME_DAILY_KEY,todayKey());
-   extra="<small>🌟 Dagelijkse uitdaging gehaald! +150 extra munten!</small>";
+ memoryFirst=null;
+ memoryLocked=false;
+ memoryMatches=0;
+ memoryFinished=false;
+
+ document.getElementById("memoryResult").textContent="Zoek de zes gelijke paren!";
+ document.getElementById("memoryNewButton").style.display="none";
+
+ renderMemory();
+ updateGameDailyInfo();
+}
+
+function renderMemory(){
+ const grid=document.getElementById("memoryGrid");
+ grid.innerHTML="";
+
+ memoryCards.forEach((card,index)=>{
+  const button=document.createElement("button");
+  button.className="memoryCard";
+
+  if(card.matched){
+   button.classList.add("matched");
+  }else if(card.revealed){
+   button.classList.add("revealed");
   }
 
-  saveGame();
-  updateProgress();
+  button.disabled=card.matched||card.revealed||memoryLocked||memoryFinished;
 
-  document.getElementById("gameFigureImage").style.filter="none";
-  document.getElementById("gameResult").innerHTML=
-   `🎉 GOED GERADEN!<br>${gameWinner.name}<small>Je verdient ${reward} munten!</small>${extra}`;
+  if(card.revealed||card.matched){
+   const img=document.createElement("img");
+   img.src=card.path;
+   img.alt=card.name;
+   img.onerror=function(){
+    this.style.display="none";
+   };
+   button.appendChild(img);
+  }else{
+   button.textContent="?";
+  }
 
-  finishMinigame();
+  button.addEventListener("click",()=>flipMemoryCard(index));
+  grid.appendChild(button);
+ });
+
+ document.getElementById("memoryInfo").textContent=
+  "Gevonden paren: "+memoryMatches+" van 6";
+}
+
+function flipMemoryCard(index){
+ if(memoryLocked||memoryFinished)return;
+
+ const card=memoryCards[index];
+
+ if(card.revealed||card.matched)return;
+
+ card.revealed=true;
+ renderMemory();
+
+ if(memoryFirst===null){
+  memoryFirst=index;
   return;
  }
 
- gameAttemptsLeft--;
+ const first=memoryCards[memoryFirst];
 
- document.getElementById("gameAttempts").textContent=
-  "❤️ ".repeat(gameAttemptsLeft)+"🖤 ".repeat(3-gameAttemptsLeft);
+ if(first.name===card.name&&first.path===card.path){
+  first.matched=true;
+  card.matched=true;
+  memoryFirst=null;
+  memoryMatches++;
 
- if(gameAttemptsLeft===0){
-  coins+=10;
-  saveGame();
-  updateProgress();
+  renderMemory();
 
-  document.getElementById("gameFigureImage").style.filter="none";
-  document.getElementById("gameResult").innerHTML=
-   `Helaas! 😅<br>Het was ${gameWinner.name}.<small>Je ontvangt toch 10 munten voor het meedoen!</small>`;
+  if(memoryMatches===6){
+   finishMemory();
+  }
 
-  finishMinigame();
  }else{
-  document.getElementById("gameResult").textContent=
-   "Helaas, dat is niet goed. Probeer nog eens!";
-  input.value="";
-  input.focus();
+  memoryLocked=true;
+  const previous=memoryFirst;
+  memoryFirst=null;
+
+  setTimeout(()=>{
+   memoryCards[previous].revealed=false;
+   memoryCards[index].revealed=false;
+   memoryLocked=false;
+   renderMemory();
+  },900);
  }
 }
 
-function finishMinigame(){
- gameFinished=true;
- document.getElementById("gameAnswer").disabled=true;
- document.getElementById("gameGuessButton").disabled=true;
- document.getElementById("newGameButton").style.display="block";
+function finishMemory(){
+ memoryFinished=true;
+
+ const reward=100;
+ coins+=reward;
+
+ let extra="";
+
+ if(localStorage.getItem(GAME_DAILY_KEY)!==todayKey()){
+  coins+=150;
+  localStorage.setItem(GAME_DAILY_KEY,todayKey());
+  extra="<small>🌟 Dagelijkse bonus verdiend! +150 munten!</small>";
+ }
+
+ saveGame();
+ updateProgress();
  updateGameDailyInfo();
+
+ document.getElementById("memoryResult").innerHTML=
+  "🎉 GEWONNEN!<br>Alle zes paren gevonden!"+
+  "<small>Je verdient "+reward+" munten!</small>"+extra;
+
+ document.getElementById("memoryNewButton").style.display="block";
+
+ renderMemory();
 }
 
 function updateGameDailyInfo(){
@@ -962,10 +1048,6 @@ function updateGameDailyInfo(){
    ?"✅ Je dagelijkse extra bonus is vandaag al verdiend!"
    :"🎁 Je kunt vandaag nog 150 extra bonusmunten verdienen!";
 }
-
-document.getElementById("gameAnswer").addEventListener("keydown",function(e){
- if(e.key==="Enter")guessFigure();
-});
 
 renderCollectionButtons();
 showAlbum();
