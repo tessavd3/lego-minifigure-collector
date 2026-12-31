@@ -314,10 +314,28 @@ button,input{font-family:inherit}button{cursor:pointer}
  </div>
 
  <div id="seriesGame" class="panel" style="display:none">
-  <button class="smallButton" onclick="showGameMenu()">← Terug</button>
-  <h2 style="margin-top:15px">🔎 Raad welke serie</h2>
-  <p class="muted">Dit spel voegen we in de volgende stap toe!</p>
+ <button class="smallButton" onclick="showGameMenu()">← Terug</button>
+
+ <h2 style="margin-top:15px">🔎 Raad welke serie</h2>
+ <p class="muted">Bekijk het LEGO-poppetje en raad uit welke serie het komt!</p>
+
+ <div id="seriesQuestion" style="text-align:center;margin-top:20px">
+  <p id="seriesFigureName"></p>
+  <img id="seriesFigureImage" src="" alt="LEGO-poppetje"
+   style="width:180px;height:220px;object-fit:contain">
  </div>
+
+ <h3 style="text-align:center">Uit welke serie komt dit poppetje?</h3>
+
+ <div id="seriesAnswers" class="gameButtons"></div>
+
+ <p id="seriesResult" style="text-align:center;font-weight:bold"></p>
+
+ <button id="nextSeriesQuestion" class="mainButton"
+  onclick="startSeriesQuestion()" style="display:none">
+  Volgend poppetje
+ </button>
+</div>
 
  <div class="progressPanel">
   <div class="progressTop">
@@ -997,11 +1015,82 @@ function showMemoryGame(){
  document.getElementById("seriesGame").style.display="none";
  startMemory();
 }
+let currentSeriesAnswer=0;
+let seriesQuestionLocked=false;
 
+function startSeriesQuestion(){
+ const all=getAllGameFigures();
+
+ if(!all.length)return;
+
+ const normalFigures=[];
+
+ Object.keys(series).forEach(s=>{
+  series[s].forEach(f=>{
+   normalFigures.push({
+    name:f[0],
+    path:imagePath(Number(s),f),
+    answer:Number(s)
+   });
+  });
+ });
+
+ if(!normalFigures.length)return;
+
+ const chosen=normalFigures[
+  Math.floor(Math.random()*normalFigures.length)
+ ];
+
+ currentSeriesAnswer=chosen.answer;
+ seriesQuestionLocked=false;
+
+ document.getElementById("seriesFigureName").textContent=chosen.name;
+ document.getElementById("seriesFigureImage").src=chosen.path;
+ document.getElementById("seriesResult").textContent="";
+ document.getElementById("nextSeriesQuestion").style.display="none";
+
+ const answers=document.getElementById("seriesAnswers");
+ answers.innerHTML="";
+
+ Object.keys(series).forEach(s=>{
+  const button=document.createElement("button");
+  button.className="gameButton";
+  button.textContent="Serie "+s;
+
+  button.onclick=()=>checkSeriesAnswer(Number(s));
+
+  answers.appendChild(button);
+ });
+}
+
+function checkSeriesAnswer(answer){
+ if(seriesQuestionLocked)return;
+
+ seriesQuestionLocked=true;
+
+ const result=document.getElementById("seriesResult");
+
+ if(answer===currentSeriesAnswer){
+  coins+=50;
+  result.textContent="🎉 Goed gedaan! +50 munten!";
+  result.style.color="#70e890";
+ }else{
+  coins=Math.max(0,coins-10);
+  result.textContent="❌ Helaas! Het was Serie "+currentSeriesAnswer+". -10 munten.";
+  result.style.color="#ff7777";
+ }
+
+ saveGame();
+ updateProgress();
+
+ document.getElementById("nextSeriesQuestion").style.display="block";
+}
 function showSeriesGame(){
  document.getElementById("gameMenu").style.display="none";
  document.getElementById("memoryGame").style.display="none";
  document.getElementById("seriesGame").style.display="block";
+
+ startSeriesQuestion();
 }
 
 function getAllGameFigures(){
